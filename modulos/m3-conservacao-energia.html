@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M3 — Sistemas Conservativos, Dissipativos &amp; Crise Energética • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m3-conservacao-energia.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M3 • Conservação da Energia</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?origem=modulos/m3-conservacao-energia.html&amp;origemNome=M3%20%E2%80%A2%20Conserva%C3%A7%C3%A3o" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 1 • Saggioro (Cap. 4) &amp; Maceti (Aula 3)</span>
+        <h1 class="tela-titulo">M3 — Sistemas Conservativos, Dissipativos &amp; Crise Energética</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Energia mecânica total ($E_m = E_c + E_{pg} + E_{pel}$), sistemas conservativos ($E_{m,i} = E_{m,f}$), sistemas dissipativos com atrito e arrasto ($\Delta E_m = W_{\text{at}} &lt; 0$), perdas térmicas, matriz energética, eficiência e sustentabilidade (ODS 7 e ODS 13).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1: ENERGIA MECÂNICA -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Saggioro Cap. 4</span>
+              <h2 class="card-title">Energia Mecânica Total ($E_m = E_c + E_{pg} + E_{pel}$)</h2>
+              <p class="text-sec">
+                A <strong>energia mecânica</strong> reúne a energia de movimento ($E_c$) e as energias potenciais armazenadas em campos conservativos (gravitacional $E_{pg}$ e elástica $E_{pel}$).
+              </p>
+              <div class="latex-block">
+                $$E_m = \frac{1}{2}mv^2 + mgh + \frac{1}{2}kx^2$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Referencial livre para $h=0$:</strong> você escolhe onde $E_{pg} = 0$ (geralmente o ponto mais baixo do problema), mas mantenha o <em>mesmo</em> referencial em todo o cálculo!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Identifique as parcelas em cada ponto:</strong> há velocidade? ($E_c$). Há altura em relação ao referencial? ($E_{pg}$). Há mola deformada? ($E_{pel}$).</li><li><strong>Energia cinética e elástica:</strong> são sempre $\ge 0$. Já $E_{pg} = mgh$ pode ser negativa se o corpo descer abaixo do nível $h = 0$.</li><li><strong>Unidade no SI:</strong> todas as parcelas devem estar em <strong>joules</strong> ($\text{J}$) antes de somar.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-em" title="Clique para alternar a composição entre E_pg, E_c e E_pel">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Composição da energia mecânica em 3 instantes">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <text x="190" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Mesmo total E_m = 100 J em 3 instantes</text>
+                <!-- Barra empilhada fixa (fundo) -->
+                <rect x="44" y="48" width="292" height="106" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+                <!-- Passo 0: Topo (só E_pg) -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="68" y="64" width="54" height="76" rx="5" fill="#243E6E"/>
+                  <text x="95" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E_pg</text>
+                  <text x="95" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="#DBEAFE">100 J</text>
+                  <text x="95" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">A: topo</text>
+                </g>
+                <!-- Passo 1: Metade (E_pg + E_c) -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="163" y="64" width="54" height="38" rx="4" fill="#243E6E"/>
+                  <text x="190" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">50 J</text>
+                  <rect x="163" y="102" width="54" height="38" rx="4" fill="#15803D"/>
+                  <text x="190" y="125" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">50 J</text>
+                  <text x="190" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">B: meio</text>
+                </g>
+                <!-- Passo 2: Base com mola (E_pel) -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="258" y="64" width="54" height="76" rx="5" fill="#D97706"/>
+                  <text x="285" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E_pel</text>
+                  <text x="285" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="#FEF3C7">100 J</text>
+                  <text x="285" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">C: mola</text>
+                </g>
+                <!-- Legenda -->
+                <rect x="44" y="168" width="12" height="12" rx="3" fill="#243E6E"/><text x="61" y="178" font-size="10" font-weight="700" fill="#334155">E_pg = mgh</text>
+                <rect x="150" y="168" width="12" height="12" rx="3" fill="#15803D"/><text x="167" y="178" font-size="10" font-weight="700" fill="#334155">E_c = ½mv²</text>
+                <rect x="254" y="168" width="12" height="12" rx="3" fill="#D97706"/><text x="271" y="178" font-size="10" font-weight="700" fill="#334155">E_pel = ½kx²</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-em">1. Ponto A (repouso no alto): $E_m = E_{pg} = 100\,\text{J}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-em">▶ Próximo instante</button>
+                <span class="ilustra-passo-ind" id="ind-m3-em">Ponto A (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A energia mecânica muda de forma sem mudar de valor (sem atrito)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: SISTEMAS CONSERVATIVOS -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Saggioro Cap. 4 &amp; Maceti Aula 3</span>
+              <h2 class="card-title">Sistemas Conservativos ($E_{m,i} = E_{m,f}$)</h2>
+              <p class="text-sec">
+                Quando apenas <strong>forças conservativas</strong> (peso e elástica) realizam trabalho — ou forças perpendiculares como a normal — a energia mecânica total permanece rigorosamente constante.
+              </p>
+              <div class="latex-block">
+                $$E_{m,A} = E_{m,B} \implies E_{c,A} + E_{p,A} = E_{c,B} + E_{p,B}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Independência da massa:</strong> na queda ou rampa sem atrito partindo do repouso ($mgh = \frac{1}{2}mv^2$), a massa $m$ cancela e $v = \sqrt{2gh}$!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Verifique a condição conservativa:</strong> desprezam-se atrito cinético e resistência do ar; a força normal é perpendicular à pista ($W_N = 0$).</li><li><strong>Partindo do TEC:</strong> $W_P + W_{el} = \Delta E_c \implies -\Delta E_{pg} - \Delta E_{pel} = \Delta E_c \implies \Delta(E_c + E_{pg} + E_{pel}) = 0$.</li><li><strong>Compare dois pontos estratégicos:</strong> escolha sempre um ponto totalmente conhecido (A) e o ponto com a incógnita (B).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-cons" title="Clique para avançar a esfera na pista curva sem atrito">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Pista curva conservativa com bolinha em A, B e C">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Referencial h_0 -->
+                <line x1="28" y1="54" x2="352" y2="54" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <text x="34" y="46" font-size="9.5" font-weight="800" fill="#243E6E">mesma altura h₀</text>
+                <!-- Pista curva suave em U -->
+                <path d="M46,54 C96,54 118,162 190,162 C262,162 284,54 334,54" fill="none" stroke="#243E6E" stroke-width="4" stroke-linecap="round"/>
+                <!-- Linha de base -->
+                <line x1="28" y1="162" x2="352" y2="162" stroke="#CBD5E1" stroke-width="1.6"/>
+                <!-- Rótulos A, B, C -->
+                <text x="46" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">A</text>
+                <text x="190" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">B (v_máx = √2gh₀)</text>
+                <text x="334" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">C (h = h₀)</text>
+                <!-- Esfera móvel -->
+                <circle id="m3-fig-cball" cx="46" cy="54" r="9" fill="#D97706" stroke="#92400E" stroke-width="2" style="transition:all 0.55s ease;"/>
+                <!-- E_m constante -->
+                <rect x="64" y="189" width="252" height="14" rx="4" fill="#EEF2F9"/>
+                <text x="190" y="199" text-anchor="middle" font-size="9.8" font-weight="800" fill="#243E6E">Sem atrito: E_m(A) = E_m(B) = E_m(C)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-cons">1. Em A: $v_A = 0$, $E_m = mgh_0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-cons">▶ Soltar esfera</button>
+                <span class="ilustra-passo-ind" id="ind-m3-cons">Topo A (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Sem perdas, a esfera alcança exatamente a mesma altura $h_0$ em C</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: SISTEMAS DISSIPATIVOS -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Saggioro Cap. 4 &amp; Maceti Aula 3</span>
+              <h2 class="card-title">Sistemas Não Conservativos / Dissipativos</h2>
+              <p class="text-sec">
+                No mundo real existem <strong>forças dissipativas</strong> (atrito cinético e arrasto do ar). A energia total do universo continua conservada, mas parte da energia mecânica transforma-se em <strong>energia térmica</strong>.
+              </p>
+              <div class="latex-block">
+                $$\Delta E_m = E_{m,f} - E_{m,i} = W_{\text{at}} &lt; 0 \qquad\text{e}\qquad E_{m,i} = E_{m,f} + E_{\text{térm}}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Sinal do atrito:</strong> em qualquer trajeto com atrito, $W_{\text{at}} = -f_{\text{at}}\cdot d &lt; 0$ depende do <em>comprimento total $d$</em> percorrido — por isso não existe energia potencial de atrito!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Balanço com perdas:</strong> $E_{m,i} + W_{\text{nc}} = E_{m,f}$, onde $W_{\text{nc}}$ é o trabalho das forças não conservativas (atrito, arrasto, motor).</li><li><strong>Atrito em plano horizontal:</strong> $f_{\text{at}} = \mu_c mg$, logo $E_{\text{térm}} = |W_{\text{at}}| = \mu_c mgd$.</li><li><strong>Atrito em plano inclinado ($\theta$):</strong> $N = mg\cos\theta$, logo $f_{\text{at}} = \mu_c mg\cos\theta$ e $|W_{\text{at}}| = \mu_c mgd\cos\theta$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-diss" title="Clique para ver o atrito convertendo energia mecânica em calor">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Pista com atrito onde a altura final é menor que a inicial">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="28" y1="50" x2="352" y2="50" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+                <text x="34" y="42" font-size="9.5" font-weight="800" fill="#243E6E">h₀ (inicial)</text>
+                <!-- Pista com faixa áspera no fundo -->
+                <path d="M48,50 C96,50 116,146 168,146 L236,146 C272,146 286,90 326,64" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                <!-- Destaque de atrito no trecho plano -->
+                <line x1="158" y1="146" x2="246" y2="146" stroke="#B91C1C" stroke-width="6" stroke-dasharray="5,4"/>
+                <text x="202" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">trecho com atrito μ</text>
+                <!-- Altura final reduzida -->
+                <line id="m3-fig-hf-line" x1="298" y1="90" x2="352" y2="90" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <text x="352" y="84" text-anchor="end" font-size="9.5" font-weight="800" fill="#B45309">h_f &lt; h₀</text>
+                <!-- Esfera móvel -->
+                <circle id="m3-fig-dball" cx="48" cy="50" r="8.5" fill="#243E6E" stroke="#1E293B" stroke-width="1.6" style="transition:all 0.55s ease;"/>
+                <!-- Barra inferior E_m vs E_térm -->
+                <text x="34" y="182" font-size="9.5" font-weight="800" fill="#243E6E">E_m</text>
+                <rect x="64" y="173" width="276" height="12" rx="4" fill="#E2E8F0"/>
+                <rect id="m3-fig-em-rest" x="64" y="173" width="276" height="12" rx="4" fill="#243E6E" style="transition:width 0.55s ease;"/>
+                <rect id="m3-fig-eth-bar" x="340" y="173" width="0" height="12" rx="4" fill="#B91C1C" style="transition:all 0.55s ease;"/>
+                <text id="m3-fig-diss-lbl" x="190" y="200" text-anchor="middle" font-size="9.8" font-weight="800" fill="#B91C1C">E_m + E_térm = constante (energia total conservada)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-diss">1. Partida em $h_0$: $E_{\text{térm}} = 0$, $E_m = mgh_0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-diss">▶ Deslizar com atrito</button>
+                <span class="ilustra-passo-ind" id="ind-m3-diss">Partida (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O atrito não destrói energia: converte $E_m$ em calor ($E_{\text{térm}}$)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: CRISE ENERGÉTICA & MATRIZ -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Maceti Aula 3 (ODS 7 &amp; ODS 13)</span>
+              <h2 class="card-title">Crise Energética, Matriz &amp; Eficiência Sustentável</h2>
+              <p class="text-sec">
+                Entender sistemas dissipativos ilumina o maior desafio da engenharia atual: <strong>reduzir perdas</strong> e migrar de fontes fósseis esgotáveis para uma <strong>matriz renovável e eficiente</strong>.
+              </p>
+              <div class="latex-block">
+                $$\text{Energia Primária} = \text{Energia Útil} + \text{Perdas Térmicas}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Destaque brasileiro:</strong> o Brasil tem ~85%–89% da matriz <em>elétrica</em> renovável (hidrelétrica, eólica, solar e biomassa), muito acima da média global (~30%).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Matriz elétrica × energética:</strong> a matriz <em>elétrica</em> inclui apenas eletricidade; a <em>energética</em> inclui também transportes e indústria (petróleo, gás, etanol, carvão).</li><li><strong>Eficiência = menor perda:</strong> substituir lâmpada incandescente ($\eta \approx 5\%$) por LED ($\eta \approx 40\%$–$50\%$) ou motor a combustão por elétrico reduz dramaticamente a energia primária exigida.</li><li><strong>ODS 7 e ODS 13:</strong> energia limpa/acessível e ação contra a mudança climática dependem de projetos de engenharia orientados pela Física.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-matriz" title="Clique para alternar entre Matriz Elétrica, Eficiência e Estratégias ODS">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Comparativo de matriz elétrica renovável e eficiência">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Passo 0: Matriz elétrica Brasil vs Mundo -->
+                <g class="svg-step on" data-step="0">
+                  <text x="190" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Matriz Elétrica: Renováveis vs. Fósseis</text>
+                  <text x="36" y="72" font-size="10.5" font-weight="800" fill="#15803D">Brasil (~88% renovável)</text>
+                  <rect x="36" y="80" width="268" height="24" rx="5" fill="#15803D"/>
+                  <rect x="304" y="80" width="40" height="24" rx="5" fill="#64748B"/>
+                  <text x="170" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">Hidro + Eólica + Solar + Biomassa</text>
+                  <text x="36" y="132" font-size="10.5" font-weight="800" fill="#B91C1C">Mundo (~30% renovável)</text>
+                  <rect x="36" y="140" width="92" height="24" rx="5" fill="#15803D"/>
+                  <rect x="128" y="140" width="216" height="24" rx="5" fill="#64748B"/>
+                  <text x="236" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">Carvão + Gás + Petróleo (~70%)</text>
+                  <text x="190" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">Valores didáticos aproximados (EPE / IEA)</text>
+                </g>
+                <!-- Passo 1: Eficiência energética -->
+                <g class="svg-step dim" data-step="1">
+                  <text x="190" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Comparativo de Rendimento (η útil)</text>
+                  <text x="36" y="66" font-size="10" font-weight="800" fill="#334155">Motor Elétrico</text>
+                  <rect x="148" y="56" width="176" height="16" rx="4" fill="#15803D"/><text x="332" y="68" font-size="10" font-weight="800" fill="#15803D">~88%</text>
+                  <text x="36" y="98" font-size="10" font-weight="800" fill="#334155">Hidrelétrica</text>
+                  <rect x="148" y="88" width="160" height="16" rx="4" fill="#243E6E"/><text x="316" y="100" font-size="10" font-weight="800" fill="#243E6E">~80%</text>
+                  <text x="36" y="130" font-size="10" font-weight="800" fill="#334155">Motor Combustão</text>
+                  <rect x="148" y="120" width="60" height="16" rx="4" fill="#D97706"/><text x="216" y="132" font-size="10" font-weight="800" fill="#B45309">~30%</text>
+                  <text x="36" y="162" font-size="10" font-weight="800" fill="#334155">Incandescente</text>
+                  <rect x="148" y="152" width="12" height="16" rx="4" fill="#B91C1C"/><text x="168" y="164" font-size="10" font-weight="800" fill="#B91C1C">~5%</text>
+                  <text x="190" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">O restante vira calor dissipado!</text>
+                </g>
+                <!-- Passo 2: 3 pilares sustentáveis -->
+                <g class="svg-step dim" data-step="2">
+                  <text x="190" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">3 Pilares da Transição Energética</text>
+                  <rect x="22" y="56" width="104" height="106" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+                  <text x="74" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">1. Eficiência</text>
+                  <text x="74" y="110" text-anchor="middle" font-size="9.2" fill="#334155">LED, motores IE4,</text>
+                  <text x="74" y="124" text-anchor="middle" font-size="9.2" fill="#334155">menor atrito</text>
+                  <rect x="138" y="56" width="104" height="106" rx="9" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.8"/>
+                  <text x="190" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">2. Renováveis</text>
+                  <text x="190" y="110" text-anchor="middle" font-size="9.2" fill="#334155">solar, eólica,</text>
+                  <text x="190" y="124" text-anchor="middle" font-size="9.2" fill="#334155">biomassa, hidro</text>
+                  <rect x="254" y="56" width="104" height="106" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+                  <text x="306" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">3. Armazenar</text>
+                  <text x="306" y="110" text-anchor="middle" font-size="9.2" fill="#334155">baterias, reversíveis,</text>
+                  <text x="306" y="124" text-anchor="middle" font-size="9.2" fill="#334155">hidrogênio verde</text>
+                  <text x="190" y="186" text-anchor="middle" font-size="9.8" font-weight="800" fill="#243E6E">ODS 7 (Energia Limpa) &amp; ODS 13 (Clima)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-matriz">1. Brasil destaca-se em renováveis (~88% da matriz elétrica)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-matriz">▶ Próximo painel</button>
+                <span class="ilustra-passo-ind" id="ind-m3-matriz">Matriz (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Reduzir perdas dissipativas é a forma mais barata de gerar energia</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS HERO) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M3">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="pista">
+            <strong class="lab-sel-tit">1. Pista Conservativa</strong>
+            <span class="lab-sel-sub">Sem vs. com atrito $\mu$ ao vivo</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="mola_bloco">
+            <strong class="lab-sel-tit">2. Mola + Rampa</strong>
+            <span class="lab-sel-sub">$h_{\max}$ e energia dissipada</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="pendulo">
+            <strong class="lab-sel-tit">3. Pêndulo Simples</strong>
+            <span class="lab-sel-sub">Troca $E_c \leftrightarrow E_{pg}$</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: PISTA / MONTANHA-RUSSA -->
+          <div class="lab-hero-stage" data-lab-pane="pista">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m3p-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m3p-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Atrito</span>
+                <button type="button" class="lab-chip ativo" data-m3p-fric="off">Sem atrito (μ=0)</button>
+                <button type="button" class="lab-chip" data-m3p-fric="on">Com atrito (μ&gt;0)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m3p-play">▶ Soltar Esfera</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3p-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3p-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pista" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m3-pista" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m3p-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m3p-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a velocidade máxima no fundo $v_{\max}$ (m/s):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m3p-chute" class="input-cfis" type="number" step="0.1" placeholder="v_max (m/s)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m3p-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m3p-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m3p-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Altura inicial $h_0$</span><span class="slider-val" id="m3p-h-lbl">8,0 m</span></div>
+                <input id="m3p-h" type="range" min="2" max="14" step="0.5" value="8" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Massa $m$</span><span class="slider-val" id="m3p-m-lbl">2,0 kg</span></div>
+                <input id="m3p-m" type="range" min="1" max="10" step="0.5" value="2" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Atrito $\mu_c$</span><span class="slider-val" id="m3p-mu-lbl">0,00</span></div>
+                <input id="m3p-mu" type="range" min="0" max="0.25" step="0.01" value="0" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_c$</span><span class="lab-kpi-val" id="m3p-out-ec" style="color:var(--green);">—</span><span class="lab-kpi-sub">cinética</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_{pg}$</span><span class="lab-kpi-val" id="m3p-out-ep" style="color:var(--primary);">—</span><span class="lab-kpi-sub">potencial</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_{\text{térm}}$</span><span class="lab-kpi-val" id="m3p-out-eth" style="color:var(--red);">—</span><span class="lab-kpi-sub">dissipada</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_{\text{total}}$</span><span class="lab-kpi-val" id="m3p-out-etot">—</span><span class="lab-kpi-sub">constante</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Velocidade $v$</span><span class="lab-kpi-val" id="m3p-out-v">—</span><span class="lab-kpi-sub">atual</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: MOLA + RAMPA COM ATRITO -->
+          <div class="lab-hero-stage" data-lab-pane="mola_bloco" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m3m-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m3m-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m3m-preset="ideal">Ideal (μ=0)</button>
+                <button type="button" class="lab-chip" data-m3m-preset="atrito">Com Atrito</button>
+                <button type="button" class="lab-chip" data-m3m-preset="forte">Mola Forte</button>
+                <button type="button" class="lab-chip" data-m3m-preset="ingreme">Rampa 45°</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m3m-play">▶ Disparar Bloco</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3m-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3m-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="mola_bloco" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m3-molabloco" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m3m-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m3m-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a altura máxima $h_{\max}$ (m):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m3m-chute" class="input-cfis" type="number" step="0.05" placeholder="h_max (m)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m3m-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m3m-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m3m-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:130px;">
+                <div class="slider-label"><span>Mola $k$</span><span class="slider-val" id="m3m-k-lbl">800 N/m</span></div>
+                <input id="m3m-k" type="range" min="200" max="1600" step="100" value="800" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:130px;">
+                <div class="slider-label"><span>Compr. $x$</span><span class="slider-val" id="m3m-x-lbl">0,40 m</span></div>
+                <input id="m3m-x" type="range" min="0.1" max="0.6" step="0.05" value="0.4" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:120px;">
+                <div class="slider-label"><span>Massa $m$</span><span class="slider-val" id="m3m-m-lbl">2,0 kg</span></div>
+                <input id="m3m-m" type="range" min="1" max="8" step="0.5" value="2" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:120px;">
+                <div class="slider-label"><span>Rampa $\theta$</span><span class="slider-val" id="m3m-th-lbl">30°</span></div>
+                <input id="m3m-th" type="range" min="15" max="60" step="5" value="30" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:120px;">
+                <div class="slider-label"><span>Atrito $\mu_c$</span><span class="slider-val" id="m3m-mu-lbl">0,15</span></div>
+                <input id="m3m-mu" type="range" min="0" max="0.5" step="0.05" value="0.15" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_{p,el}$ inicial</span><span class="lab-kpi-val" id="m3m-out-ep0">—</span><span class="lab-kpi-sub">$\frac{1}{2}kx^2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$h_{\max}$</span><span class="lab-kpi-val" id="m3m-out-hmax">—</span><span class="lab-kpi-sub">altura atingida</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Dist. na rampa</span><span class="lab-kpi-val" id="m3m-out-s">—</span><span class="lab-kpi-sub">$h_{\max}/\sin\theta$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Dissipada</span><span class="lab-kpi-val" id="m3m-out-diss" style="color:var(--red);">—</span><span class="lab-kpi-sub">calor (atrito)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Rendimento $\eta$</span><span class="lab-kpi-val" id="m3m-out-eta">—</span><span class="lab-kpi-sub">$E_{pg}/E_{p,el}$</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: PÊNDULO SIMPLES -->
+          <div class="lab-hero-stage" data-lab-pane="pendulo" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m3q-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m3q-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Meio</span>
+                <button type="button" class="lab-chip ativo" data-m3q-damp="off">Vácuo (ideal)</button>
+                <button type="button" class="lab-chip" data-m3q-damp="on">Com ar (amortecido)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m3q-play">▶ Oscilar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3q-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m3q-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pendulo" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m3-pendulo" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m3q-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m3q-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a velocidade máxima no ponto mais baixo $v_{\max}$ (m/s):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m3q-chute" class="input-cfis" type="number" step="0.1" placeholder="v_max (m/s)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m3q-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m3q-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m3q-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Comprimento $L$</span><span class="slider-val" id="m3q-l-lbl">2,0 m</span></div>
+                <input id="m3q-l" type="range" min="0.8" max="4" step="0.2" value="2.0" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Ângulo inicial $\theta_0$</span><span class="slider-val" id="m3q-th-lbl">45°</span></div>
+                <input id="m3q-th" type="range" min="10" max="80" step="5" value="45" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Massa $m$</span><span class="slider-val" id="m3q-m-lbl">2,0 kg</span></div>
+                <input id="m3q-m" type="range" min="0.5" max="8" step="0.5" value="2.0" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$h_0 = L(1-\cos\theta_0)$</span><span class="lab-kpi-val" id="m3q-out-h0">—</span><span class="lab-kpi-sub">desnível máx.</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_c$ atual</span><span class="lab-kpi-val" id="m3q-out-ec" style="color:var(--green);">—</span><span class="lab-kpi-sub">no movimento</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$E_{pg}$ atual</span><span class="lab-kpi-val" id="m3q-out-ep" style="color:var(--primary);">—</span><span class="lab-kpi-sub">na altura</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_{\max}$ (base)</span><span class="lab-kpi-val" id="m3q-out-vmax">—</span><span class="lab-kpi-sub">$\sqrt{2gh_0}$</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Conservação &amp; Perdas por Atrito</span>
+              <h2 class="card-title">Balanço de Energia Mecânica em Rampa &amp; Pêndulo Simples</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M3</button>
+              <a href="../lab-dados.html?origem=modulos/m3-conservacao-energia.html&amp;origemNome=M3%20%E2%80%A2%20Conserva%C3%A7%C3%A3o" class="btn btn-amber">Abrir Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> em montanhas-russas, tobogãs, turbinas e sistemas de transporte por gravidade, comparar a energia potencial inicial ($E_{pg,0}$) com a energia cinética real na base ($E_{c,\text{base}}$) revela exatamente quanta energia foi perdida por atrito e arrasto!
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Medir experimentalmente $E_{pg,0}$ e $E_{c,f}$ em um plano inclinado ou pêndulo.</li>
+                <li>Quantificar o rendimento mecânico $\eta = E_{c,f}/E_{pg,0}$ e as perdas térmicas $E_{\text{térm}} = E_{pg,0} - E_{c,f}$.</li>
+                <li>Trilho inclinado (ou barbante + esfera de aço para pêndulo), trena e cronômetro / sensor fotoelétrico.</li>
+                <li>Balança digital e vídeo em câmera lenta (smartphone a 120/240 fps) para estimar $v$ na base.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça a massa $m$ da esfera ou carrinho e defina 3 alturas de partida $h_0$ em relação ao nível da base ($h=0$).</li>
+                <li>Solte o corpo do repouso ($v_0 = 0$) e meça $n = 3$ vezes o tempo $\Delta t$ para cruzar um trecho curto $\Delta s$ na base horizontal (ou use sensor/vídeo).</li>
+                <li>Calcule $v_{\text{exp}} = \Delta s / \overline{\Delta t}$ e compare com a previsão conservativa $v_{\text{teór}} = \sqrt{2gh_0}$.</li>
+                <li>Determine a energia dissipada $E_{\text{térm}} = mgh_0 - \frac{1}{2}mv_{\text{exp}}^2$ e o rendimento $\eta$ do sistema.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$v_{\text{teór}} = \sqrt{2gh_0} \qquad\text{e}\qquad E_{\text{térm}} = mgh_0 - \frac{1}{2}mv_{\text{exp}}^2 \qquad \eta = \frac{E_{c,\text{exp}}}{E_{pg,0}}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Altura $h_0$ (m)</th>
+                  <th>$E_{pg,0} = mgh_0$ (J)</th>
+                  <th>$v_{\text{teór}} = \sqrt{2gh_0}$ (m/s)</th>
+                  <th>$v_{\text{exp}}$ (m/s)</th>
+                  <th>$\eta = E_c/E_{pg,0}$ (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}15$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular p/ $m$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}72$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">média de 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">esperar &lt; 100%</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}30$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">2× maior</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$2{,}43$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">média de 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $h_0=0{,}15$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}45$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">3× maior</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$2{,}97$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">média de 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">avaliar perda por arrasto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Energia cinética de rotação:</strong> se usar esfera ou cilindro rolando, parte de $mgh_0$ vai para o giro (e não apenas para a translação!).</li>
+              <li><strong>Atrito e arrasto do ar:</strong> aumentam as perdas $E_{\text{térm}}$ e explicam por que $v_{\text{exp}} &lt; v_{\text{teór}}$.</li>
+              <li><strong>Empurrão involuntário ao soltar:</strong> assegure $v_0 = 0$ usando um batente ou soltando verticalmente.</li>
+              <li><strong>Discussão:</strong> como a eficiência energética deste experimento se compara às perdas em uma usina hidrelétrica (~80%) ou em um carro a combustão (~30%)?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M3',
+      titulo: 'Sistemas Conservativos, Dissipativos & Crise Energética',
+      resumo: 'Energia mecânica total (E_m = E_c + E_pg + E_pel), sistemas conservativos (E_m,i = E_m,f), sistemas dissipativos com atrito e arrasto (ΔE_m = W_at < 0), perdas térmicas, matriz energética, eficiência sustentável e ODS 7/13.',
+      equacoes: ['E_m = E_c + E_pg + E_pel', 'E_m,i = E_m,f', 'v = √(2 g h)', 'ΔE_m = W_at < 0', 'E_m,i = E_m,f + E_térm', 'h = L(1 − cos θ)'],
+      topicos: ['Energia Mecânica', 'Sistemas Conservativos', 'Sistemas Dissipativos', 'Crise Energética & Matriz']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m3-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m3-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M3_QUESTOES, storageKey: 'cfis2_m3_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

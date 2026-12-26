@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M5 — Energia Potencial Gravitacional &amp; Velocidade de Escape • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m5-energia-escape.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 2</span><span>›</span><strong>M5 • Energia &amp; Escape</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?origem=modulos/m5-energia-escape.html&amp;origemNome=M5%20%E2%80%A2%20Energia%20%26%20Escape" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 2 • Gravitação Universal • Saggioro (Cap. 5)</span>
+        <h1 class="tela-titulo">M5 — Energia Potencial Gravitacional &amp; Velocidade de Escape</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Poço de potencial $U = -GMm/r$ com referência no infinito, ponte $U(r) \to mgh$ perto da superfície, energia mecânica de satélites ($E = -GMm/(2r)$, estados ligados vs. livres) e velocidade de escape ($v_{\text{esc}} = \sqrt{2GM/R} = \sqrt{2gR}$).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1: POTENCIAL GERAL -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Campo Conservativo</span>
+              <h2 class="card-title">Energia Potencial Gravitacional Geral ($U = -\frac{GMm}{r}$)</h2>
+              <p class="text-sec">
+                Como a gravidade é uma força conservativa que varia com $1/r^2$, definimos o zero da energia potencial no infinito ($U(\infty) = 0$). Assim, qualquer ponto a distância finita $r$ encontra-se dentro de um <strong>poço de potencial negativo</strong>.
+              </p>
+              <div class="latex-block">
+                $$U(r) = -\frac{GMm}{r} \qquad \text{com} \qquad U(\infty) = 0$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Atenção ao sinal:</strong> ao subir (aumentar $r$), $U(r)$ torna-se <em>menos negativa</em> — portanto a energia potencial <strong>aumenta</strong> ($\Delta U &gt; 0$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Trabalho conservativo:</strong> $W_g = \int_{r_1}^{r_2} (-GMm/r^2)\,dr = GMm\left(\frac{1}{r_2} - \frac{1}{r_1}\right) = -\Delta U$.</li><li><strong>Referência universal:</strong> tomando $r_1 \to \infty$ com $U(\infty) = 0$, obtemos $U(r) = -GMm/r$.</li><li><strong>Expoente de $r$:</strong> a força cai com $1/r^2$, mas a energia potencial cai em módulo com $1/r$ (não eleve ao quadrado!).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-poco" title="Clique para subir ao longo do poço de potencial gravitacional">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Poço de potencial U(r) = -GMm/r">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="52" y1="54" x2="352" y2="54" stroke="#334155" stroke-width="2"/>
+                <line x1="52" y1="24" x2="52" y2="188" stroke="#334155" stroke-width="2"/>
+                <rect x="52" y="28" width="46" height="156" fill="rgba(148,163,184,0.16)"/>
+                <path d="M 98 180 Q 134 128 172 117 Q 246 86 344 68" fill="none" stroke="#243E6E" stroke-width="3"/>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="98" cy="180" r="6" fill="#B91C1C"/>
+                  <text x="112" y="182" font-size="10" font-weight="800" fill="#B91C1C">r = R → U₀ = −GMm/R</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="172" cy="117" r="6" fill="#D97706"/>
+                  <text x="184" y="128" font-size="10" font-weight="800" fill="#B45309">r = 2R → U₀/2</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="336" cy="54" r="5.5" fill="#15803D"/>
+                  <text x="276" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">r → ∞: U = 0 (livre)</text>
+                </g>
+                <text x="44" y="57" text-anchor="end" font-size="10" font-weight="800" fill="#334155">0</text>
+                <text x="44" y="34" text-anchor="end" font-size="10" font-weight="800" fill="#334155">U</text>
+                <text x="98" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">R</text>
+                <text x="172" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">2R</text>
+                <text x="246" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">3R</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-poco">Superfície ($r = R$): fundo do poço, $U_0 = -GMm/R$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-poco">▶ Subir no poço</button>
+                <span class="ilustra-passo-ind" id="ind-m5-poco">r = R (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Sair de $R$ para $2R$ já consome metade da energia até o infinito</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: PONTE U(r) -> mgh -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Limite Local</span>
+              <h2 class="card-title">A Ponte $U(r) \to mgh$ Perto da Superfície</h2>
+              <p class="text-sec">
+                Quando a altura $h$ é muito pequena frente ao raio do planeta ($h \ll R$), a gravidade é praticamente constante e a expressão exata de $\Delta U$ reduz-se exatamente à velha conhecida fórmula $mgh$!
+              </p>
+              <div class="latex-block">
+                $$\Delta U = \frac{GMmh}{R(R+h)} \;\xrightarrow{\;h \ll R\;}\; \left(\frac{GM}{R^2}\right)mh = mgh$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Erro relativo de $mgh$:</strong> $\dfrac{mgh}{\Delta U_{\text{exato}}} = 1 + \dfrac{h}{R}$. A $64\,\text{km}$ de altitude o erro é $1\%$; em $h = R_T$, $mgh$ superestima em <strong>$100\%$</strong>!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Subtrair potenciais:</strong> $\Delta U = U(R+h) - U(R) = GMm\left(\frac{1}{R} - \frac{1}{R+h}\right)$.</li><li><strong>Tirar MMC:</strong> $\frac{1}{R} - \frac{1}{R+h} = \frac{h}{R(R+h)}$.</li><li><strong>Aproximar:</strong> se $h \ll R$, então $R + h \approx R$ e obtemos $\Delta U \approx m g_0 h$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-ponte" title="Clique para comparar a reta mgh com a curva exata ΔU">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Comparação entre ΔU exato e aproximação linear mgh">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="52" y1="172" x2="348" y2="172" stroke="#334155" stroke-width="2"/>
+                <line x1="52" y1="26" x2="52" y2="172" stroke="#334155" stroke-width="2"/>
+                <path d="M 52 172 Q 156 112 332 90" fill="none" stroke="#243E6E" stroke-width="3.2"/>
+                <line x1="52" y1="172" x2="262" y2="34" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6,3"/>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="88" cy="148" r="6" fill="#15803D"/>
+                  <text x="148" y="160" font-size="10" font-weight="800" fill="#15803D">h ≪ R: coincidem!</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="160" y1="101" x2="160" y2="124" stroke="#B45309" stroke-width="2"/>
+                  <circle cx="160" cy="101" r="4.5" fill="#D97706"/><circle cx="160" cy="124" r="4.5" fill="#243E6E"/>
+                  <text x="196" y="102" font-size="10" font-weight="800" fill="#B45309">erro +25%</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="252" y1="41" x2="252" y2="102" stroke="#B91C1C" stroke-width="2.2"/>
+                  <circle cx="252" cy="41" r="4.5" fill="#B91C1C"/><circle cx="252" cy="102" r="4.5" fill="#243E6E"/>
+                  <text x="298" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">h = R:</text>
+                  <text x="298" y="83" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">mgh = 2·ΔU!</text>
+                </g>
+                <text x="44" y="34" text-anchor="end" font-size="10" font-weight="800" fill="#334155">ΔU</text>
+                <text x="346" y="188" text-anchor="end" font-size="10" font-weight="800" fill="#334155">h</text>
+                <text x="128" y="82" font-size="9.5" font-weight="800" fill="#B45309">reta mgh</text>
+                <text x="304" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">curva exata</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-ponte">Perto do solo ($h \ll R$): a curva $U(r)$ coincide com a reta $mgh$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-ponte">▶ Aumentar h</button>
+                <span class="ilustra-passo-ind" id="ind-m5-ponte">h ≪ R (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A Física I ($mgh$) é o caso tangente local da Gravitação Universal</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: ENERGIA MECÂNICA DE SATÉLITES -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Sistemas Orbitais</span>
+              <h2 class="card-title">Energia Mecânica de Satélites ($E = -\frac{GMm}{2r}$)</h2>
+              <p class="text-sec">
+                Em toda <strong>órbita circular</strong>, a energia cinética vale metade do módulo da potencial: $K = -E$ e $U = 2E$. O sinal da energia mecânica total $E = K + U$ decide se o corpo fica <strong>ligado</strong> ou <strong>escapa</strong>!
+              </p>
+              <div class="latex-block">
+                $$K = +\frac{GMm}{2r} \qquad U = -\frac{GMm}{r} \qquad E = -\frac{GMm}{2r}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Três destinos:</strong> $E &lt; 0$ → órbita fechada (elipse/círculo) • $E = 0$ → parábola limite • $E &gt; 0$ → hipérbole (escape com $v_\infty &gt; 0$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Velocidade orbital:</strong> $v^2 = GM/r \implies K = \frac{1}{2}mv^2 = +GMm/(2r)$.</li><li><strong>Soma total:</strong> $E = K + U = \frac{GMm}{2r} - \frac{GMm}{r} = -\frac{GMm}{2r}$.</li><li><strong>Paradoxo do arrasto:</strong> quando o atrito torna $E$ mais negativo, $r$ diminui e $v = \sqrt{GM/r}$ acaba <em>aumentando</em>!</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-orb" title="Clique para alternar entre regimes E < 0, E = 0 e E > 0">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Níveis de energia E no poço gravitacional">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="48" y1="84" x2="352" y2="84" stroke="#334155" stroke-width="1.8"/>
+                <line x1="48" y1="26" x2="48" y2="188" stroke="#334155" stroke-width="1.8"/>
+                <path d="M 80 182 Q 112 126 164 111 Q 248 92 344 88" fill="none" stroke="#243E6E" stroke-width="3"/>
+                <g class="svg-step on" data-step="0">
+                  <line x1="88" y1="142" x2="278" y2="142" stroke="#15803D" stroke-width="3"/>
+                  <text x="286" y="146" font-size="10.5" font-weight="800" fill="#15803D">E &lt; 0</text>
+                  <text x="196" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Órbita ligada (fechada)</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="80" y1="84" x2="344" y2="84" stroke="#D97706" stroke-width="3.2"/>
+                  <text x="252" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">E = 0 • Limite parabólico</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="80" y1="46" x2="344" y2="46" stroke="#B91C1C" stroke-width="3" stroke-dasharray="6,4"/>
+                  <text x="252" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">E &gt; 0 • Escape hiperbólico</text>
+                </g>
+                <text x="40" y="34" text-anchor="end" font-size="10" font-weight="800" fill="#334155">E</text>
+                <text x="350" y="98" text-anchor="end" font-size="10" font-weight="800" fill="#334155">r</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-orb">Estado <strong>ligado</strong> ($E &lt; 0$): órbita circular ou elíptica fechada</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-orb">▶ Próximo regime</button>
+                <span class="ilustra-passo-ind" id="ind-m5-orb">E &lt; 0 (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O sinal de $E = K + U$ define o destino orbital do satélite</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: VELOCIDADE DE ESCAPE -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Libertação Gravitacional</span>
+              <h2 class="card-title">Velocidade de Escape ($v_{\text{esc}} = \sqrt{2GM/R}$)</h2>
+              <p class="text-sec">
+                Para escapar definitivamente do campo gravitacional de um astro (sem atrito e sem propulsão adicional), a energia total deve ser no mínimo nula ($E = 0$). A velocidade exigida <strong>não depende da massa do foguete</strong>!
+              </p>
+              <div class="latex-block">
+                $$v_{\text{esc}} = \sqrt{\frac{2GM}{R}} = \sqrt{2g_0 R} = \sqrt{2}\,v_1$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Valores reais:</strong> Lua $\approx 2{,}38\,\text{km/s}$ • Marte $\approx 5{,}03\,\text{km/s}$ • Terra $\approx <strong>11{,}19\,\text{km/s}</strong>$ • Júpiter $\approx 59{,}5\,\text{km/s}$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Conservação de energia:</strong> $\frac{1}{2}mv_{\text{esc}}^2 - \frac{GMm}{R} = 0 + 0 \implies v_{\text{esc}} = \sqrt{2GM/R}$.</li><li><strong>Relação com órbita rasante:</strong> como $v_1 = \sqrt{GM/R}$, temos exatamente $v_{\text{esc}} = \sqrt{2}\,v_1 \approx 1{,}414\,v_1$.</li><li><strong>Acima do escape ($v_0 &gt; v_{\text{esc}}$):</strong> a sonda chega ao infinito com velocidade residual $v_\infty = \sqrt{v_0^2 - v_{\text{esc}}^2}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-esc" title="Clique para aumentar a velocidade do Canhão de Newton">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Canhão de Newton com três trajetórias">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+                <circle cx="176" cy="118" r="42" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+                <text x="176" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFF">Terra</text>
+                <line x1="176" y1="76" x2="176" y2="62" stroke="#F8FAFC" stroke-width="2.6"/>
+                <circle cx="176" cy="62" r="3.5" fill="#FBBF24"/>
+                <g class="svg-step on" data-step="0">
+                  <path d="M 176 62 Q 228 62 216 106" fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-dasharray="4,3"/>
+                  <text x="272" y="88" font-size="9.5" font-weight="700" fill="#CBD5E1">v₀ &lt; 7,9 km/s</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="176" cy="118" r="56" fill="none" stroke="#4ADE80" stroke-width="2.4"/>
+                  <text x="272" y="118" font-size="9.5" font-weight="800" fill="#86EFAC">v₀ = 7,9 km/s</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <path d="M 176 62 Q 290 62 346 196" fill="none" stroke="#F87171" stroke-width="3"/>
+                  <text x="292" y="54" font-size="10" font-weight="800" fill="#FCA5A5">v₀ ≥ 11,2 km/s</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-esc">$v_0 &lt; 7{,}9\,\text{km/s}$: trajetória balística (cai de volta à Terra)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-esc">▶ Mais velocidade</button>
+                <span class="ilustra-passo-ind" id="ind-m5-esc">Suborbital (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O Canhão de Newton une órbitas (M4) e velocidade de escape (M5)</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (2 BANCADAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M5">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="poco">
+            <strong class="lab-sel-tit">1. Poço de Potencial</strong>
+            <span class="lab-sel-sub">Curva $U(r) = -GMm/r$ &amp; regimes de $E$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="escape">
+            <strong class="lab-sel-tit">2. Canhão de Newton &amp; Escape</strong>
+            <span class="lab-sel-sub">Lua, Marte, Terra, Júpiter • RK4 ao vivo</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: POÇO DE POTENCIAL -->
+          <div class="lab-hero-stage" data-lab-pane="poco">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m5p-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m5p-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Regimes</span>
+                <button type="button" class="lab-chip" data-m5p-preset="ligado">Ligado (−0,40)</button>
+                <button type="button" class="lab-chip" data-m5p-preset="circ">r_máx = 4R</button>
+                <button type="button" class="lab-chip" data-m5p-preset="para">Escape (E = 0)</button>
+                <button type="button" class="lab-chip" data-m5p-preset="hiper">Hiperbólico</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m5p-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m5p-reset">↺ Reiniciar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m5p-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="poco" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m5-poco" style="width:100%;height:390px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m5p-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m5p-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o ponto máximo de retorno $r_{\max}/R$:</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m5p-chute" class="input-cfis" type="number" step="0.05" placeholder="r_máx / R" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m5p-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m5p-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m5p-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:240px;">
+                <div class="slider-label"><span>Energia mecânica total $E$</span><span class="slider-val" id="m5p-e-lbl">−0,30 |U₀| (−18,8 MJ/kg)</span></div>
+                <input id="m5p-e" type="range" min="-0.85" max="0.50" step="0.01" value="-0.30" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Regime</span><span class="lab-kpi-val" id="m5p-out-reg">—</span><span class="lab-kpi-sub">sinal de $E$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$K$ em $r = R$</span><span class="lab-kpi-val" id="m5p-out-k">—</span><span class="lab-kpi-sub">cinética inicial</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_0$ exigida</span><span class="lab-kpi-val" id="m5p-out-v0">—</span><span class="lab-kpi-sub">na superfície (Terra)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Retorno $r_{\max}$</span><span class="lab-kpi-val" id="m5p-out-rmax">—</span><span class="lab-kpi-sub">onde $K = 0$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_\infty$ residual</span><span class="lab-kpi-val" id="m5p-out-vinf">—</span><span class="lab-kpi-sub">no infinito</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: CANHÃO DE NEWTON & ESCAPE -->
+          <div class="lab-hero-stage" data-lab-pane="escape" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m5e-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m5e-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Astro</span>
+                <button type="button" class="lab-chip" data-m5e-planeta="lua">Lua</button>
+                <button type="button" class="lab-chip" data-m5e-planeta="marte">Marte</button>
+                <button type="button" class="lab-chip ativo" data-m5e-planeta="terra">Terra</button>
+                <button type="button" class="lab-chip" data-m5e-planeta="jupiter">Júpiter</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Disparo</span>
+                <button type="button" class="lab-chip" data-m5e-preset="sub">Suborbital</button>
+                <button type="button" class="lab-chip" data-m5e-preset="circ">Circular</button>
+                <button type="button" class="lab-chip" data-m5e-preset="elip">Elipse</button>
+                <button type="button" class="lab-chip" data-m5e-preset="esc">Escape</button>
+                <button type="button" class="lab-chip" data-m5e-preset="hip">Hiperbólico</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m5e-play">▶ Disparar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m5e-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m5e-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="escape" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m5-escape" style="width:100%;height:395px;border:1px solid var(--border);border-radius:12px;display:block;background:#0F172A;"></canvas>
+            </div>
+
+            <div id="m5e-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m5e-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a velocidade de escape (km/s):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m5e-chute" class="input-cfis" type="number" step="0.01" placeholder="km/s" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m5e-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m5e-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m5e-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:240px;">
+                <div class="slider-label"><span>Velocidade inicial de disparo $v_0$</span><span class="slider-val" id="m5e-v-lbl">7,91 km/s</span></div>
+                <input id="m5e-v" type="range" min="2.5" max="16.5" step="0.08" value="7.91" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_{\text{orb}}$ (superf.)</span><span class="lab-kpi-val" id="m5e-out-vorb">—</span><span class="lab-kpi-sub">$\sqrt{GM/R}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_{\text{esc}}$ (superf.)</span><span class="lab-kpi-val" id="m5e-out-vesc" style="color:var(--red);">—</span><span class="lab-kpi-sub">$\sqrt{2}\,v_{\text{orb}}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Energia $E/m$</span><span class="lab-kpi-val" id="m5e-out-e">—</span><span class="lab-kpi-sub">específica</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Trajetória</span><span class="lab-kpi-val" id="m5e-out-reg">—</span><span class="lab-kpi-sub">integração RK4</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_\infty$ residual</span><span class="lab-kpi-val" id="m5e-out-vinf">—</span><span class="lab-kpi-sub">se escapar</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático / Investigativo • Energia &amp; Escape Planetário</span>
+              <h2 class="card-title">Poço Gravitacional, Limite $mgh$ &amp; Retenção de Atmosferas</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M5</button>
+              <a href="../lab-dados.html?origem=modulos/m5-energia-escape.html&amp;origemNome=M5%20%E2%80%A2%20Energia%20%26%20Escape" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto Astrofísico:</strong> como nenhum laboratório terrestre alcança $11{,}2\,\text{km/s}$ diretamente, esta bancada investiga quantitativamente o desvio entre $mgh$ e $\Delta U = GMm\left(\frac{1}{R} - \frac{1}{R+h}\right)$ e compara a velocidade de escape dos astros do Sistema Solar com a agitação térmica dos gases atmosféricos.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Ferramentas</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Determinar até que altitude $h$ a aproximação local $mgh$ mantém erro inferior a $5\%$.</li>
+                <li>Calcular $v_{\text{esc}}$ para Lua, Marte, Terra e Júpiter usando os simuladores do M5.</li>
+                <li>Comparar $v_{\text{esc}}/6$ (critério prático de retenção de Jeans) com a velocidade térmica do $\text{H}_2$ e do $\text{N}_2$.</li>
+                <li>Calculadora científica, tabela planetária e Laboratório de Dados da CFIS II.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Para uma carga $m = 1\,\text{kg}$, calcule $\Delta U_{\text{exato}}$ e $mgh$ em $h = 100\,\text{km}$, $408\,\text{km}$, $3.000\,\text{km}$ e $6.371\,\text{km}$.</li>
+                <li>Determine o erro relativo $(mgh - \Delta U)/\Delta U$ e confirme numericamente a regra $h/R$.</li>
+                <li>No simulador <strong>Canhão de Newton</strong>, meça $v_{\text{orb}}$ e $v_{\text{esc}}$ para os 4 astros e verifique a razão $v_{\text{esc}}/v_{\text{orb}} = \sqrt{2}$.</li>
+                <li>Registre sua conclusão sobre por que Marte perdeu grande parte da atmosfera e a Terra manteve $\text{N}_2$ e $\text{O}_2$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$\frac{mgh}{\Delta U_{\text{exato}}} = 1 + \frac{h}{R} \qquad\text{e}\qquad v_{\text{esc}} = \sqrt{\frac{2GM}{R}} = \sqrt{2g_0 R}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Astro</th>
+                  <th>Raio $R$ (km)</th>
+                  <th>$g_0$ ($\text{m/s}^2$)</th>
+                  <th>$v_{\text{orb}}$ (km/s)</th>
+                  <th>$v_{\text{esc}}$ (km/s)</th>
+                  <th>$v_{\text{esc}}/v_{\text{orb}}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Lua</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1.737$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}62$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}68$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$2{,}38$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}414$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Marte</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$3.390$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$3{,}72$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$3{,}55$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$5{,}03$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}414$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Terra</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$6.371$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$9{,}82$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$7{,}91$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$11{,}19$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}414$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Júpiter</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$69.911$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$25{,}9$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$42{,}1$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$59{,}5$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}414$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Arrasto atmosférico real:</strong> na prática, foguetes não são lançados a $11{,}2\,\text{km/s}$ ao nível do mar — sobem acelerando gradualmente para atravessar a atmosfera densa primeiro.</li>
+              <li><strong>Achatamento planetário (Júpiter):</strong> a rápida rotação reduz $g_{\text{eq}}$ real para $\approx 24{,}8\,\text{m/s}^2$ frente ao modelo esférico estático ($GM/R^2 \approx 25{,}9\,\text{m/s}^2$).</li>
+              <li><strong>Discussão:</strong> por que o uso de uma órbita de estacionamento (como a da ISS) torna missões para a Lua e Marte muito mais econômicas?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M5',
+      titulo: 'Energia Potencial Gravitacional & Velocidade de Escape',
+      resumo: 'Energia potencial gravitacional geral U = −GMm/r com referência no infinito, ponte U(r) → mgh perto da superfície (h ≪ R), energia mecânica total de satélites em órbita circular E = −GMm/(2r), estados ligados (E < 0) vs. livres (E ≥ 0) e velocidade de escape v_esc = √(2GM/R) = √(2gR).',
+      equacoes: ['U(r) = −GMm / r', 'ΔU ≈ mgh (h ≪ R)', 'K = +GMm / (2r)', 'E = −GMm / (2r)', 'v_esc = √(2GM / R) = √(2gR)', 'v_∞ = √(v₀² − v_esc²)'],
+      topicos: ['Potencial U = −GMm/r', 'Ponte U(r) → mgh', 'Energia de Satélites', 'Velocidade de Escape']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m5-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m5-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M5_QUESTOES, storageKey: 'cfis2_m5_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

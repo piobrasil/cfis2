@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M7 — Empuxo &amp; Flutuação (Princípio de Arquimedes) • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m7-empuxo.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M7 • Empuxo &amp; Flutuação</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m7-empuxo.html&amp;origemNome=M7%20%E2%80%A2%20Empuxo" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 3 • Saggioro (Cap. 6) &amp; Maceti (BAE165, Aula 4)</span>
+        <h1 class="tela-titulo">M7 — Empuxo &amp; Flutuação (Princípio de Arquimedes)</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Origem hidrostática do empuxo ($E = \rho_f V_{\text{sub}} g$), peso aparente, equilíbrio de flutuação, imersão e afundamento, fração submersa e aplicações navais (icebergs, navios, submarinos e balança hidrostática). Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1: Origem Hidrostática do Empuxo -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Princípio de Arquimedes</span>
+              <h2 class="card-title">Origem Hidrostática do Empuxo ($E = \rho_f V_{\text{sub}} g$)</h2>
+              <p class="text-sec">
+                Como a pressão cresce com a profundidade ($p_{\text{base}} &gt; p_{\text{topo}}$), a força hidrostática na face inferior de um corpo submerso supera a da face superior. A resultante vertical para cima é o <strong>empuxo</strong> $\vec{E}$ — exatamente igual ao <em>peso do fluido deslocado</em>.
+              </p>
+              <div class="latex-block">
+                $$E = F_{\text{base}} - F_{\text{topo}} = \rho_f\,V_{\text{sub}}\,g = m_{f,\text{desl}}\,g$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Atenção à densidade!</strong> No empuxo entra sempre a massa específica do <strong>fluido</strong> ($\rho_f$), nunca a do corpo — e o volume é apenas a parte efetivamente <strong>submersa</strong> ($V_{\text{sub}}$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Forças laterais se anulam:</strong> em cada profundidade $h$, a pressão horizontal atua igualmente dos dois lados opostos do bloco.</li><li><strong>Diferença vertical:</strong> $F_{\text{base}} - F_{\text{topo}} = (p_{\text{base}} - p_{\text{topo}})A = (\rho_f g \Delta h)A$.</li><li><strong>Volume submerso:</strong> como $A\cdot\Delta h = V_{\text{sub}}$, resulta $E = \rho_f V_{\text{sub}} g$, válido para qualquer geometria (inclusive corpos irregulares!).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m7-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m7-origem" title="Clique para destacar forças laterais, diferença de pressão vertical e empuxo">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Origem hidrostática do empuxo pela diferença de pressão">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Tanque e fluido -->
+                <rect x="78" y="38" width="224" height="150" rx="6" fill="#DBEAFE" stroke="#243E6E" stroke-width="2.4"/>
+                <line x1="78" y1="38" x2="302" y2="38" stroke="#2563EB" stroke-width="2.6"/>
+                <!-- Bloco submerso -->
+                <rect x="148" y="82" width="84" height="66" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.5"/>
+                <text x="190" y="119" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">V sub</text>
+                <!-- Passo 0: Setas laterais equilibradas -->
+                <g class="svg-step on" data-step="0">
+                  <line x1="112" y1="115" x2="142" y2="115" stroke="#64748B" stroke-width="2.4"/>
+                  <polygon points="148,115 138,110 138,120" fill="#64748B"/>
+                  <line x1="268" y1="115" x2="238" y2="115" stroke="#64748B" stroke-width="2.4"/>
+                  <polygon points="232,115 242,110 242,120" fill="#64748B"/>
+                  <text x="108" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">Flat</text>
+                  <text x="272" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">Flat</text>
+                </g>
+                <!-- Passo 1: Topo menor vs Base maior -->
+                <g class="svg-step dim" data-step="1">
+                  <line x1="190" y1="54" x2="190" y2="76" stroke="#D97706" stroke-width="2.8"/>
+                  <polygon points="190,82 184,72 196,72" fill="#D97706"/>
+                  <text x="226" y="64" font-size="10" font-weight="800" fill="#B45309">F topo (menor)</text>
+                  <line x1="190" y1="184" x2="190" y2="154" stroke="#15803D" stroke-width="4.2"/>
+                  <polygon points="190,148 182,160 198,160" fill="#15803D"/>
+                  <text x="248" y="176" font-size="10" font-weight="800" fill="#15803D">F base (maior)</text>
+                </g>
+                <!-- Passo 2: Vetor resultante E -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="20" y="16" width="340" height="20" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+                  <text x="190" y="30" text-anchor="middle" font-size="10.8" font-weight="800" fill="#15803D">Resultante ↑:  E = F base − F topo = ρf · Vsub · g</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m7-origem">1. Forças laterais se equilibram: $\sum F_x = 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m7-origem">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m7-origem">Laterais (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O empuxo nasce diretamente do gradiente de pressão de Stevin</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: Peso Aparente -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Dinamômetro &amp; Balança Hidrostática</span>
+              <h2 class="card-title">Peso Aparente ($P_{\text{ap}} = P - E$)</h2>
+              <p class="text-sec">
+                Ao mergulhar um corpo preso a um dinamômetro, o empuxo ajuda a sustentá-lo, reduzindo a tensão registrada pelo aparelho. Essa leitura é chamada de <strong>peso aparente</strong> $P_{\text{ap}}$ (o peso real $P = mg$ não mudou!).
+              </p>
+              <div class="latex-block">
+                $$P_{\text{ap}} = P - E \qquad\text{e}\qquad \rho_c = \rho_f\,\frac{P}{P - P_{\text{ap}}}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Método de Arquimedes (sem medir volume!):</strong> pesando o corpo no ar ($P$) e totalmente imerso em água ($P_{\text{ap}}$), obtemos $E = P - P_{\text{ap}}$ e identificamos imediatamente o material pela densidade!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Equilíbrio vertical do corpo suspenso:</strong> $T + E = P \implies P_{\text{ap}} = T = P - E$.</li><li><strong>Se o corpo flutua solto:</strong> $E = P \implies P_{\text{ap}} = 0$ (sensação de “peso zero” ao boiar!).</li><li><strong>Razão de densidades (imersão total):</strong> $\dfrac{P}{E} = \dfrac{\rho_c V g}{\rho_f V g} = \dfrac{\rho_c}{\rho_f} \implies \rho_c = \rho_f \dfrac{P}{P - P_{\text{ap}}}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m7-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m7-pap" title="Clique para alternar entre pesagem no ar e pesagem submersa">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Comparação entre peso real no ar e peso aparente na água">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Painel esquerdo: NO AR -->
+                <rect x="24" y="24" width="154" height="164" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+                <text x="101" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">No ar (P real)</text>
+                <!-- Dinamômetro -->
+                <rect x="85" y="50" width="32" height="36" rx="5" fill="#FFFFFF" stroke="#243E6E" stroke-width="2"/>
+                <text x="101" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">50 N</text>
+                <line x1="101" y1="86" x2="101" y2="112" stroke="#475569" stroke-width="2"/>
+                <rect x="75" y="112" width="52" height="40" rx="5" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+                <line x1="101" y1="152" x2="101" y2="174" stroke="#B91C1C" stroke-width="3"/>
+                <polygon points="101,180 95,170 107,170" fill="#B91C1C"/>
+                <text x="130" y="172" font-size="9.5" font-weight="800" fill="#B91C1C">P = 50 N</text>
+                <!-- Painel direito: NA ÁGUA -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="202" y="24" width="154" height="164" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+                  <text x="279" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">Na água (P ap)</text>
+                  <rect x="263" y="50" width="32" height="36" rx="5" fill="#FFFFFF" stroke="#243E6E" stroke-width="2"/>
+                  <text x="279" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">30 N</text>
+                  <rect x="218" y="102" width="122" height="78" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+                  <line x1="279" y1="86" x2="279" y2="118" stroke="#475569" stroke-width="2"/>
+                  <rect x="253" y="118" width="52" height="40" rx="5" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+                  <line x1="264" y1="158" x2="264" y2="174" stroke="#B91C1C" stroke-width="2.6"/>
+                  <polygon points="264,179 259,171 269,171" fill="#B91C1C"/>
+                  <line x1="294" y1="120" x2="294" y2="100" stroke="#15803D" stroke-width="2.8"/>
+                  <polygon points="294,95 289,103 299,103" fill="#15803D"/>
+                  <text x="322" y="106" font-size="9" font-weight="800" fill="#15803D">E=20N</text>
+                </g>
+                <!-- Passo 2: Destaque equação -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="198" y="170" width="162" height="22" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+                  <text x="279" y="185" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">P_ap = 50 − 20 = 30 N</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m7-pap">1. No ar: empuxo desprezível $\implies T = P = 50\,\text{N}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m7-pap">▶ Mergulhar bloco</button>
+                <span class="ilustra-passo-ind" id="ind-m7-pap">No ar (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O que “sumiu” da balança é exatamente o empuxo $E = \rho_f V_{\text{sub}} g$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: Flutuação, Imersão & Afundamento -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Regimes de Equilíbrio</span>
+              <h2 class="card-title">Flutuação, Equilíbrio Indiferente &amp; Afundamento</h2>
+              <p class="text-sec">
+                Comparando a densidade média do corpo ($\rho_c$) com a massa específica do fluido ($\rho_f$) quando totalmente submerso, determinamos imediatamente o destino do corpo liberado em repouso:
+              </p>
+              <div class="latex-block">
+                $$\rho_c &lt; \rho_f \;\text{(flutua)} \qquad \rho_c = \rho_f \;\text{(indiferente)} \qquad \rho_c &gt; \rho_f \;\text{(afunda)}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Armadilha clássica:</strong> quando um bloco de madeira <em>já está flutuando</em> em repouso na superfície, o empuxo <strong>não</strong> é maior que o peso — eles são <strong>rigorosamente iguais</strong> ($E = P$)!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Aceleração ao liberar submerso:</strong> $F_R = E_{\max} - P = (\rho_f - \rho_c)Vg \implies a = \left(\dfrac{\rho_f}{\rho_c} - 1\right)g$.</li><li><strong>Subindo até a superfície:</strong> quando parte sai da água, $V_{\text{sub}}$ diminui até que $E = P$ novamente (novo equilíbrio estático!).</li><li><strong>Afundando até o fundo:</strong> o fundo exerce força normal $N = P - E_{\max} = P_{\text{ap}}$ para equilibrar o corpo.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m7-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m7-regimes" title="Clique para alternar entre Flutuação, Equilíbrio Indiferente e Afundamento">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Três regimes de flutuação comparando densidade do corpo e do fluido">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Regime 0: Flutua -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="18" y="24" width="108" height="164" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                  <rect x="20" y="72" width="104" height="114" rx="6" fill="#BFDBFE"/>
+                  <rect x="48" y="54" width="48" height="36" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+                  <line x1="72" y1="54" x2="72" y2="38" stroke="#15803D" stroke-width="2.6"/><polygon points="72,33 67,41 77,41" fill="#15803D"/>
+                  <line x1="72" y1="90" x2="72" y2="106" stroke="#B91C1C" stroke-width="2.6"/><polygon points="72,111 67,103 77,103" fill="#B91C1C"/>
+                  <text x="72" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">FLUTUA</text>
+                  <text x="72" y="156" text-anchor="middle" font-size="9.5" fill="#1E293B">ρc &lt; ρf</text>
+                  <text x="72" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">E = P (boia)</text>
+                </g>
+                <!-- Regime 1: Indiferente -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="136" y="24" width="108" height="164" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                  <rect x="138" y="72" width="104" height="114" rx="6" fill="#BFDBFE"/>
+                  <rect x="166" y="96" width="48" height="36" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                  <text x="190" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">INDIFERENTE</text>
+                  <text x="190" y="166" text-anchor="middle" font-size="9.5" fill="#1E293B">ρc = ρf</text>
+                  <text x="190" y="180" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">Emax = P</text>
+                </g>
+                <!-- Regime 2: Afunda -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="254" y="24" width="108" height="164" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+                  <rect x="256" y="72" width="104" height="114" rx="6" fill="#BFDBFE"/>
+                  <rect x="284" y="148" width="48" height="36" rx="4" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+                  <line x1="308" y1="148" x2="308" y2="128" stroke="#15803D" stroke-width="2.4"/><polygon points="308,123 303,131 313,131" fill="#15803D"/>
+                  <line x1="308" y1="112" x2="308" y2="140" stroke="#B91C1C" stroke-width="2.6"/><polygon points="308,145 303,137 313,137" fill="#B91C1C"/>
+                  <text x="308" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">AFUNDA</text>
+                  <text x="308" y="110" text-anchor="middle" font-size="9.5" fill="#1E293B">ρc &gt; ρf</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m7-regimes">Flutua: $\rho_c &lt; \rho_f$ — sobe até que $E = P$ na superfície</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m7-regimes">▶ Próximo regime</button>
+                <span class="ilustra-passo-ind" id="ind-m7-regimes">Flutua (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O resultado depende da razão $\rho_c / \rho_f$, nunca apenas da massa</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: Fração Submersa & Aplicações -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Icebergs, Navios &amp; Submarinos</span>
+              <h2 class="card-title">Fração Submersa ($V_{\text{sub}}/V = \rho_c/\rho_f$) &amp; Aplicações</h2>
+              <p class="text-sec">
+                Para qualquer corpo homogêneo ou composto flutuando livremente em equilíbrio ($E = P$), a fração do volume total abaixo da linha d'água é exatamente a razão entre a densidade média do corpo e a do líquido:
+              </p>
+              <div class="latex-block">
+                $$\frac{V_{\text{sub}}}{V} = \frac{\rho_c}{\rho_f} \qquad\text{e}\qquad f_{\text{emersa}} = 1 - \frac{\rho_c}{\rho_f}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Iceberg no mar:</strong> $\rho_{\text{gelo}} \approx 917\,\text{kg/m}^3$ e $\rho_{\text{mar}} \approx 1\,025\,\text{kg/m}^3 \implies V_{\text{sub}}/V \approx \mathbf{89{,}5\%}$ submerso (só ~10,5% visível acima da água!).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Igualar empuxo ao peso:</strong> $\rho_f V_{\text{sub}} g = \rho_c V g$.</li><li><strong>Cancelar $g$ e isolar $V_{\text{sub}}/V$:</strong> $\dfrac{V_{\text{sub}}}{V} = \dfrac{\rho_c}{\rho_f}$ (independe da gravidade — seria igual na Lua!).</li><li><strong>Submarinos e peixes:</strong> controlam sua densidade média $\rho_{\text{efetiva}}$ ajustando o volume de água nos tanques de lastro (ou ar na bexiga natatória).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m7-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m7-frac" title="Clique para alternar entre Iceberg, Navio de Aço e Submarino">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Aplicações de fração submersa: iceberg, navio e submarino">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Céu e mar -->
+                <rect x="18" y="24" width="344" height="164" rx="8" fill="#EFF6FF"/>
+                <rect x="18" y="88" width="344" height="100" rx="4" fill="#93C5FD"/>
+                <line x1="18" y1="88" x2="362" y2="88" stroke="#1D4ED8" stroke-width="2.4"/>
+                <!-- Iceberg -->
+                <g class="svg-step on" data-step="0">
+                  <polygon points="150,88 176,50 206,62 228,88" fill="#F8FAFC" stroke="#243E6E" stroke-width="2"/>
+                  <polygon points="150,88 228,88 242,136 210,174 164,166 136,126" fill="#E0F2FE" stroke="#243E6E" stroke-width="2"/>
+                  <text x="190" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">≈ 89% submerso</text>
+                  <text x="190" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">≈ 11% visível</text>
+                </g>
+                <!-- Navio -->
+                <g class="svg-step dim" data-step="1">
+                  <polygon points="116,74 264,74 246,118 134,118" fill="#64748B" stroke="#1E293B" stroke-width="2.2"/>
+                  <rect x="150" y="50" width="80" height="24" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                  <text x="190" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">ar + aço → d &lt; ρ_mar</text>
+                  <text x="190" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Casco desloca água = peso total!</text>
+                </g>
+                <!-- Submarino -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="116" y="114" width="148" height="44" rx="22" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                  <rect x="174" y="96" width="32" height="20" rx="4" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+                  <rect x="134" y="126" width="44" height="20" rx="4" fill="#60A5FA"/>
+                  <rect x="202" y="126" width="44" height="20" rx="4" fill="#60A5FA"/>
+                  <text x="190" y="140" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">lastro</text>
+                  <text x="190" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Água nos tanques → controla ρ_ef</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m7-frac">Iceberg: $V_{\text{sub}}/V = 917/1025 \approx 89{,}5\%$ abaixo da água</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m7-frac">▶ Próxima aplicação</button>
+                <span class="ilustra-passo-ind" id="ind-m7-frac">Iceberg (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A fração submersa depende só de $\rho_c/\rho_f$ — independe de $g$</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS COMPLETAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M7">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="tanque">
+            <strong class="lab-sel-tit">1. Tanque de Empuxo</strong>
+            <span class="lab-sel-sub">Dinamômetro, $\vec{P}$, $\vec{E}$ e % submerso</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="iceberg">
+            <strong class="lab-sel-tit">2. Iceberg / Navio / Sub</strong>
+            <span class="lab-sel-sub">Lastro e linha d'água</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="coroa">
+            <strong class="lab-sel-tit">3. Balança de Arquimedes</strong>
+            <span class="lab-sel-sub">Descubra o material via $P_{\text{ap}}$</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: TANQUE DE EMPUXO -->
+          <div class="lab-hero-stage" data-lab-pane="tanque">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m7t-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m7t-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Material</span>
+                <button type="button" class="lab-chip ativo" data-m7t-mat="madeira">Madeira</button>
+                <button type="button" class="lab-chip" data-m7t-mat="gelo">Gelo</button>
+                <button type="button" class="lab-chip" data-m7t-mat="plastico">Plástico</button>
+                <button type="button" class="lab-chip" data-m7t-mat="aluminio">Alumínio</button>
+                <button type="button" class="lab-chip" data-m7t-mat="ferro">Ferro</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Fluido</span>
+                <button type="button" class="lab-chip" data-m7t-fl="oleo">Óleo</button>
+                <button type="button" class="lab-chip ativo" data-m7t-fl="agua">Água</button>
+                <button type="button" class="lab-chip" data-m7t-fl="salgada">Salgada</button>
+                <button type="button" class="lab-chip" data-m7t-fl="mercurio">Mercúrio</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m7t-play">▶ Soltar Bloco</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m7t-reset">↺ Alto</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m7t-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="tanque" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m7-tanque" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m7t-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m7t-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o empuxo $E$ (em N):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m7t-chute" class="input-cfis" type="number" step="0.1" placeholder="E (N)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m7t-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m7t-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m7t-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m7t-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:210px;">
+                <div class="slider-label"><span>Volume total do bloco $V$</span><span class="slider-val" id="m7t-vol-lbl">10,0 L (0,010 m³)</span></div>
+                <input id="m7t-vol" type="range" min="2" max="20" step="1" value="10" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:210px;">
+                <div class="slider-label"><span>Estado</span><span class="slider-val" id="m7t-status-lbl">Equilíbrio</span></div>
+                <div style="font-size:0.78rem;color:var(--text-sec);">Dica: experimente mergulhar <strong>Ferro</strong> no <strong>Mercúrio</strong>!</div>
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Peso $P$</span><span class="lab-kpi-val" id="m7t-out-p">—</span><span class="lab-kpi-sub">real (ar)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Empuxo $E$</span><span class="lab-kpi-val" id="m7t-out-e">—</span><span class="lab-kpi-sub">$\rho_f V_{\text{sub}} g$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{ap}}$ (dinam.)</span><span class="lab-kpi-val" id="m7t-out-pap">—</span><span class="lab-kpi-sub">$P - E$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">% Submerso</span><span class="lab-kpi-val" id="m7t-out-sub">—</span><span class="lab-kpi-sub">$V_{\text{sub}}/V$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Regime</span><span class="lab-kpi-val" id="m7t-out-reg">—</span><span class="lab-kpi-sub">$\rho_c$ vs $\rho_f$</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: ICEBERG / NAVIO / SUBMARINO -->
+          <div class="lab-hero-stage" data-lab-pane="iceberg" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m7i-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m7i-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Embarcação</span>
+                <button type="button" class="lab-chip ativo" data-m7i-obj="iceberg">Iceberg</button>
+                <button type="button" class="lab-chip" data-m7i-obj="navio">Navio</button>
+                <button type="button" class="lab-chip" data-m7i-obj="submarino">Submarino</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m7i-play">▶ Estabilizar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m7i-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="iceberg" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m7-iceberg" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m7i-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m7i-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o percentual submerso (%):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m7i-chute" class="input-cfis" type="number" step="0.5" placeholder="% submerso" style="width:120px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m7i-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m7i-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m7i-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m7i-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Densidade efetiva $\rho_{\text{ef}}$ (lastro)</span><span class="slider-val" id="m7i-rc-lbl">917 kg/m³</span></div>
+                <input id="m7i-rc" type="range" min="250" max="1300" step="10" value="917" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Salinidade / Fluido $\rho_f$</span><span class="slider-val" id="m7i-rf-lbl">1025 kg/m³</span></div>
+                <input id="m7i-rf" type="range" min="800" max="1300" step="5" value="1025" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\rho_{\text{ef}} / \rho_f$</span><span class="lab-kpi-val" id="m7i-out-raz">—</span><span class="lab-kpi-sub">razão de densidades</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Submerso</span><span class="lab-kpi-val" id="m7i-out-sub">—</span><span class="lab-kpi-sub">abaixo da linha d'água</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Emerso</span><span class="lab-kpi-val" id="m7i-out-eme">—</span><span class="lab-kpi-sub">visível acima</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Situação</span><span class="lab-kpi-val" id="m7i-out-sit">—</span><span class="lab-kpi-sub">equilíbrio vertical</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: BALANÇA HIDROSTÁTICA DE ARQUIMEDES -->
+          <div class="lab-hero-stage" data-lab-pane="coroa" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Amostra</span>
+                <button type="button" class="lab-chip ativo" data-m7c-mat="aluminio">Alumínio</button>
+                <button type="button" class="lab-chip" data-m7c-mat="ferro">Ferro</button>
+                <button type="button" class="lab-chip" data-m7c-mat="cobre">Cobre</button>
+                <button type="button" class="lab-chip" data-m7c-mat="ouro">Ouro (24k)</button>
+                <button type="button" class="lab-chip amber" data-m7c-mat="misterio">Coroa Misteriosa?</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m7c-mergulhar">⬇ Mergulhar / Erguer</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m7c-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="coroa" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m7-coroa" style="width:100%;height:370px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:200px;">
+                <div class="slider-label"><span>Massa real da amostra</span><span class="slider-val" id="m7c-m-lbl">2,00 kg</span></div>
+                <input id="m7c-m" type="range" min="0.5" max="5" step="0.1" value="2" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:220px;">
+                <div class="slider-label"><span>Palpite (Coroa Misteriosa)</span><span class="slider-val" id="m7c-res-lbl">P / (P − Pap)</span></div>
+                <div style="display:flex;gap:0.45rem;">
+                  <button type="button" class="btn btn-outline btn-sm" data-m7c-palpite="ouro">É Ouro puro!</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-m7c-palpite="liga">É Liga adulterada!</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P$ (no ar)</span><span class="lab-kpi-val" id="m7c-out-p">—</span><span class="lab-kpi-sub">N</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{ap}}$ (água)</span><span class="lab-kpi-val" id="m7c-out-pap">—</span><span class="lab-kpi-sub">N</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Empuxo $E$</span><span class="lab-kpi-val" id="m7c-out-e">—</span><span class="lab-kpi-sub">$P - P_{\text{ap}}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\rho$ medida</span><span class="lab-kpi-val" id="m7c-out-rho">—</span><span class="lab-kpi-sub">kg/m³</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Princípio de Arquimedes</span>
+              <h2 class="card-title">Balança Hidrostática: Determinação de Empuxo &amp; Densidade de Sólidos</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M7</button>
+              <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m7-empuxo.html&amp;origemNome=M7%20%E2%80%A2%20Empuxo" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> o método hidrostático dispensa paquímetro e geometria simples — permite medir o volume e a densidade de peças fundidas, minérios, próteses e alimentos com precisão elevada.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Medir o empuxo $E = P - P_{\text{ap}}$ diretamente via dinamômetro em água e em álcool/óleo.</li>
+                <li>Determinar a densidade de amostras metálicas desconhecidas usando $\rho_c = \rho_f \dfrac{P}{P - P_{\text{ap}}}$.</li>
+                <li>Dinamômetro ($5\,\text{N}$ ou $10\,\text{N}$), béquer de $500\,\text{mL}$, suporte universal e fio fino inextensível.</li>
+                <li>Corpos-de-prova (alumínio, latão, ferro ou pedra) e proveta graduada para checagem de volume deslocado.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Pendure a amostra seca no dinamômetro e registre o peso real $P$ (em N).</li>
+                <li>Anote o nível inicial $V_i$ da água na proveta/béquer graduado.</li>
+                <li>Submerja a amostra <strong>totalmente</strong> sem encostar no fundo nem nas paredes; leia $P_{\text{ap}}$ e o novo nível $V_f$.</li>
+                <li>Compare $E_{\text{din}} = P - P_{\text{ap}}$ com o valor teórico $E_{\text{teo}} = \rho_f (V_f - V_i) g$ e identifique o material pela densidade obtida.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$E = P - P_{\text{ap}} = \rho_f (V_f - V_i) g \qquad\text{e}\qquad \rho_c = \rho_f\,\frac{P}{P - P_{\text{ap}}}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Amostra</th>
+                  <th>$P$ no ar (N)</th>
+                  <th>$P_{\text{ap}}$ água (N)</th>
+                  <th>$E = P - P_{\text{ap}}$ (N)</th>
+                  <th>$\rho_c$ obtida (kg/m³)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Alumínio</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura a seco</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">submerso sem tocar</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho_f \Delta V g$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ref.: $2\,700$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Ferro / Aço</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura a seco</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">submerso sem tocar</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho_f \Delta V g$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ref.: $7\,850$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Cobre</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura a seco</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">submerso sem tocar</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho_f \Delta V g$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ref.: $8\,960$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Encostar no fundo</strong> adiciona uma força normal $N$ que falsamente reduz $P_{\text{ap}}$ e infla o empuxo aparente!</li>
+              <li><strong>Bolhas de ar aderidas</strong> à superfície aumentam $V_{\text{sub}}$, gerando empuxo acima do real e subestimando $\rho_c$.</li>
+              <li><strong>Fio grosso submerso</strong> também desloca líquido extra; utilize fio fino de náilon.</li>
+              <li><strong>Discussão:</strong> como descobrir se uma peça metálica por dentro está maciça ou possui uma cavidade oca usando apenas esse experimento?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M7',
+      titulo: 'Empuxo & Flutuação (Princípio de Arquimedes)',
+      resumo: 'Origem hidrostática do empuxo (E = ρ_f·V_sub·g), peso aparente (P_ap = P − E), identificação de materiais via balança hidrostática, regimes de flutuação, imersão indiferente e afundamento (ρ_c vs ρ_f), fração submersa (V_sub/V = ρ_c/ρ_f), icebergs, navios e submarinos.',
+      equacoes: ['E = ρ_f · V_sub · g', 'P_ap = P − E', 'ρ_c = ρ_f · P / (P − P_ap)', 'V_sub / V = ρ_c / ρ_f', 'f_emersa = 1 − ρ_c / ρ_f'],
+      topicos: ['Origem do Empuxo', 'Peso Aparente', 'Flutuação & Afundamento', 'Fração Submersa & Aplicações']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m7-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m7-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M7_QUESTOES, storageKey: 'cfis2_m7_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

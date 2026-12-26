@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M10 — Calorimetria &amp; Trocas de Calor • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m10-calorimetria.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 4</span><span>›</span><strong>M10 • Calorimetria</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=calorimetria&amp;origem=modulos/m10-calorimetria.html&amp;origemNome=M10%20%E2%80%A2%20Calorimetria" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 4 • Saggioro (Cap. 9) &amp; Maceti (BAE165, Aula 6.4–6.5)</span>
+        <h1 class="tela-titulo">M10 — Calorimetria &amp; Trocas de Calor</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Calor sensível e capacidade térmica ($Q = mc\Delta T$, $C = mc$), calor latente e mudanças de fase ($Q = mL$), curva de aquecimento da água em 5 trechos e balanço térmico em calorímetro ideal ($\sum Q_i = 0$). Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Calor Sensível</span>
+              <h2 class="card-title">Calor Sensível &amp; Capacidade Térmica ($Q = mc\Delta T$)</h2>
+              <p class="text-sec">
+                Quando a troca de energia térmica altera apenas a <strong>temperatura</strong> de um corpo (sem mudança de fase), falamos em <strong>calor sensível</strong>. Materiais com maior calor específico $c$ — como a água — resistem muito mais às variações de temperatura.
+              </p>
+              <div class="latex-block">
+                $$Q = m\,c\,\Delta T \qquad \text{e} \qquad C = \frac{Q}{\Delta T} = m\,c$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Sinais do calor:</strong> $Q &gt; 0$ ($\Delta T &gt; 0$) indica calor <em>recebido</em> (aquecimento); $Q &lt; 0$ ($\Delta T &lt; 0$) indica calor <em>cedido</em> (resfriamento).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição de validade:</strong> o corpo permanece no mesmo estado físico durante todo o intervalo $\Delta T = T_f - T_i$.</li><li><strong>Diferença entre $C$ e $c$:</strong> $c$ depende apenas do <em>material</em> (propriedade intensiva, em $\text{cal/(g}\cdot^\circ\text{C)}$); $C = mc$ depende do <em>corpo inteiro</em> (propriedade extensiva, em $\text{cal/}^\circ\text{C}$).</li><li><strong>Unidades práticas vs. SI:</strong> $c_{\text{água}} = 1{,}00\,\text{cal/(g}\cdot^\circ\text{C)} = 4{,}184\,\text{kJ/(kg}\cdot\text{K)}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-sens" title="Clique para comparar o aquecimento de água e ferro com a mesma energia Q">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Comparação de calor específico entre água e ferro">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Chama inferior -->
+                <text x="190" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Mesma massa (m = 100 g) • Mesmo calor Q</text>
+                <!-- Água -->
+                <rect x="44" y="88" width="110" height="84" rx="8" fill="#E0F2FE" stroke="#243E6E" stroke-width="2.2"/>
+                <rect id="m10-s-wfill" x="47" y="106" width="104" height="63" rx="6" fill="#7DD3FC" style="transition:fill 0.45s ease;"/>
+                <text x="99" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">ÁGUA</text>
+                <text x="99" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">c = 1,00 cal/g°C</text>
+                <!-- Termômetro água -->
+                <rect x="132" y="42" width="10" height="72" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+                <rect id="m10-s-t1" x="134" y="92" width="6" height="20" rx="3" fill="#B91C1C" style="transition:all 0.5s ease;"/>
+                <circle cx="137" cy="113" r="6" fill="#B91C1C"/>
+                <text id="m10-s-lbl1" x="92" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">T = 20 °C</text>
+                <!-- Ferro -->
+                <rect x="226" y="88" width="110" height="84" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="2.2"/>
+                <rect id="m10-s-ffill" x="229" y="106" width="104" height="63" rx="6" fill="#CBD5E1" style="transition:fill 0.45s ease;"/>
+                <text x="281" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">FERRO</text>
+                <text x="281" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">c = 0,11 cal/g°C</text>
+                <!-- Termômetro ferro -->
+                <rect x="314" y="42" width="10" height="72" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+                <rect id="m10-s-t2" x="316" y="92" width="6" height="20" rx="3" fill="#B91C1C" style="transition:all 0.5s ease;"/>
+                <circle cx="319" cy="113" r="6" fill="#B91C1C"/>
+                <text id="m10-s-lbl2" x="274" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">T = 20 °C</text>
+                <!-- Fontes de calor -->
+                <g class="svg-step dim" data-step="1">
+                  <path d="M90,192 Q99,174 108,192 Z" fill="#D97706"/>
+                  <path d="M272,192 Q281,174 290,192 Z" fill="#D97706"/>
+                </g>
+                <text id="m10-s-foot" x="190" y="198" text-anchor="middle" font-size="10.2" font-weight="800" fill="#64748B">Q = 0 cal (estado inicial)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-sens">1. Estado inicial: $T_i = 20\,\text{°C}$ para ambos os corpos</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-sens">▶ Fornecer calor</button>
+                <span class="ilustra-passo-ind" id="ind-m10-sens">Inicial (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Menor calor específico $c$ $\implies$ maior variação de temperatura $\Delta T$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Mudanças de Fase</span>
+              <h2 class="card-title">Calor Latente &amp; Estados da Matéria ($Q = mL$)</h2>
+              <p class="text-sec">
+                Durante a mudança de estado de uma substância pura (a pressão constante), a <strong>temperatura permanece rigorosamente constante</strong>: todo o calor fornecido ou retirado reorganiza as ligações intermoleculares.
+              </p>
+              <div class="latex-block">
+                $$Q = m\,L \qquad \text{(água, } 1\,\text{atm: } L_f = 80\,\text{cal/g} \;\;|\;\; L_v = 540\,\text{cal/g)}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Sinais do calor latente:</strong> processos que <em>absorvem</em> calor (fusão, vaporização, sublimação) têm $L &gt; 0$; os inversos (solidificação, condensação, ressublimação) têm $L &lt; 0$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Por que $\Delta T = 0$?</strong> o calor latente altera a <em>energia potencial</em> de coesão molecular, não a energia cinética média de agitação (temperatura).</li><li><strong>Comparação fusão vs. vaporização:</strong> na água, $L_v = 540\,\text{cal/g}$ é $6{,}75\times$ maior que $L_f = 80\,\text{cal/g}$ porque romper completamente as ligações de hidrogênio exige muito mais energia do que apenas afrouxá-las.</li><li><strong>Pressão importa:</strong> $L_f$, $L_v$ e as temperaturas de fusão/ebulição dependem da pressão (ex.: panela de pressão eleva $T_e$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-lat" title="Clique para alternar entre Sólido (Gelo), Líquido (Água) e Gasoso (Vapor)">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Estados físicos e transições de fase com calor latente">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Sólido -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="18" y="34" width="102" height="122" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.2"/>
+                  <text x="69" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">SÓLIDO</text>
+                  <circle cx="48" cy="84" r="6" fill="#243E6E"/><circle cx="69" cy="84" r="6" fill="#243E6E"/><circle cx="90" cy="84" r="6" fill="#243E6E"/>
+                  <circle cx="48" cy="105" r="6" fill="#243E6E"/><circle cx="69" cy="105" r="6" fill="#243E6E"/><circle cx="90" cy="105" r="6" fill="#243E6E"/>
+                  <circle cx="48" cy="126" r="6" fill="#243E6E"/><circle cx="69" cy="126" r="6" fill="#243E6E"/><circle cx="90" cy="126" r="6" fill="#243E6E"/>
+                  <text x="69" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">rede ordenada</text>
+                </g>
+                <!-- Seta Fusão -->
+                <text x="129" y="88" text-anchor="middle" font-size="8.8" font-weight="800" fill="#D97706">+Lf</text>
+                <line x1="120" y1="95" x2="138" y2="95" stroke="#D97706" stroke-width="2.2"/>
+                <polygon points="139,95 133,91 133,99" fill="#D97706"/>
+                <!-- Líquido -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="139" y="34" width="102" height="122" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
+                  <text x="190" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1">LÍQUIDO</text>
+                  <circle cx="164" cy="96" r="6" fill="#0284C7"/><circle cx="186" cy="86" r="6" fill="#0284C7"/><circle cx="212" cy="98" r="6" fill="#0284C7"/>
+                  <circle cx="168" cy="120" r="6" fill="#0284C7"/><circle cx="192" cy="112" r="6" fill="#0284C7"/><circle cx="216" cy="124" r="6" fill="#0284C7"/>
+                  <circle cx="182" cy="132" r="6" fill="#0284C7"/><circle cx="204" cy="133" r="6" fill="#0284C7"/>
+                  <text x="190" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0369A1">fluidez • coesão</text>
+                </g>
+                <!-- Seta Vaporização -->
+                <text x="250" y="88" text-anchor="middle" font-size="8.8" font-weight="800" fill="#B91C1C">+Lv</text>
+                <line x1="241" y1="95" x2="259" y2="95" stroke="#B91C1C" stroke-width="2.2"/>
+                <polygon points="260,95 254,91 254,99" fill="#B91C1C"/>
+                <!-- Gasoso -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="260" y="34" width="102" height="122" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2"/>
+                  <text x="311" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">VAPOR</text>
+                  <circle cx="282" cy="78" r="5.5" fill="#B91C1C"/><circle cx="338" cy="84" r="5.5" fill="#B91C1C"/>
+                  <circle cx="308" cy="108" r="5.5" fill="#B91C1C"/><circle cx="286" cy="130" r="5.5" fill="#B91C1C"/>
+                  <circle cx="340" cy="126" r="5.5" fill="#B91C1C"/>
+                  <line x1="282" y1="78" x2="294" y2="68" stroke="#B91C1C" stroke-width="1.4"/>
+                  <line x1="338" y1="84" x2="326" y2="96" stroke="#B91C1C" stroke-width="1.4"/>
+                  <line x1="308" y1="108" x2="322" y2="100" stroke="#B91C1C" stroke-width="1.4"/>
+                  <text x="311" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#B91C1C">moléculas livres</text>
+                </g>
+                <!-- Barra inferior -->
+                <rect x="24" y="169" width="332" height="24" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.4"/>
+                <text x="190" y="185" text-anchor="middle" font-size="10.4" font-weight="800" fill="#92400E">Fusão (+80 cal/g) &nbsp;←→&nbsp; Ebulição (+540 cal/g)  •  T constante</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-lat">Sólido (gelo): vibração em rede fixa; fusão exige $L_f = +80\,\text{cal/g}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-lat">▶ Próxima fase</button>
+                <span class="ilustra-passo-ind" id="ind-m10-lat">Sólido (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Durante a mudança de fase, $Q = mL$ e a temperatura não varia</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Curva de Aquecimento</span>
+              <h2 class="card-title">Curva de Aquecimento da Água (5 Trechos)</h2>
+              <p class="text-sec">
+                Ao aquecer gelo desde $-20\,\text{°C}$ até vapor a $120\,\text{°C}$, o gráfico $T \times Q$ alterna <strong>3 rampas</strong> de calor sensível ($Q = mc\Delta T$) com <strong>2 patamares horizontais</strong> de calor latente ($Q = mL$).
+              </p>
+              <div class="latex-block">
+                $$Q_{\text{total}} = Q_1 + Q_2 + Q_3 + Q_4 + Q_5$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Inclinação da rampa:</strong> quanto maior $c$, <em>menor</em> é a inclinação $\Delta T / Q = 1/(mc)$. Por isso a rampa da água líquida é mais suave que a do gelo e do vapor!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Trecho 1 (rampa gelo):</strong> $Q_1 = m\,c_{\text{gelo}}(0 - T_i)$, com $c_{\text{gelo}} = 0{,}50\,\text{cal/(g}\cdot^\circ\text{C)}$.</li><li><strong>Trecho 2 (patamar fusão a $0\,\text{°C}$):</strong> $Q_2 = m\,L_f = 80m$ (em cal).</li><li><strong>Trecho 3 (rampa água):</strong> $Q_3 = m\,c_{\text{água}}(100 - 0) = 100m$.</li><li><strong>Trecho 4 (patamar ebulição a $100\,\text{°C}$):</strong> $Q_4 = m\,L_v = 540m$.</li><li><strong>Trecho 5 (rampa vapor):</strong> $Q_5 = m\,c_{\text{vapor}}(T_f - 100)$, com $c_{\text{vapor}} \approx 0{,}48\,\text{cal/(g}\cdot^\circ\text{C)}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-curva" title="Clique para percorrer os 5 trechos da curva de aquecimento da água">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Curva de aquecimento da água com 5 trechos">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Eixos -->
+                <line x1="48" y1="184" x2="356" y2="184" stroke="#334155" stroke-width="2"/>
+                <line x1="48" y1="22" x2="48" y2="184" stroke="#334155" stroke-width="2"/>
+                <text x="41" y="28" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">T</text>
+                <text x="354" y="198" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">Q</text>
+                <!-- Referências 0°C e 100°C -->
+                <line x1="48" y1="142" x2="348" y2="142" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <text x="42" y="145" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748B">0°C</text>
+                <line x1="48" y1="62" x2="348" y2="62" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <text x="42" y="65" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748B">100°C</text>
+                <!-- Trecho 1: Gelo -->
+                <g class="svg-step on" data-step="0">
+                  <line x1="56" y1="170" x2="80" y2="142" stroke="#243E6E" stroke-width="3.6" stroke-linecap="round"/>
+                  <text x="68" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">Q1</text>
+                </g>
+                <!-- Trecho 2: Fusão -->
+                <g class="svg-step dim" data-step="1">
+                  <line x1="80" y1="142" x2="128" y2="142" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                  <text x="104" y="134" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">Q2 (Lf)</text>
+                </g>
+                <!-- Trecho 3: Água -->
+                <g class="svg-step dim" data-step="2">
+                  <line x1="128" y1="142" x2="188" y2="62" stroke="#15803D" stroke-width="3.6" stroke-linecap="round"/>
+                  <text x="148" y="96" text-anchor="end" font-size="9.5" font-weight="800" fill="#15803D">Q3</text>
+                </g>
+                <!-- Trecho 4: Ebulição -->
+                <g class="svg-step dim" data-step="3">
+                  <line x1="188" y1="62" x2="318" y2="62" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
+                  <text x="253" y="53" text-anchor="middle" font-size="9.8" font-weight="800" fill="#B91C1C">Q4 (Lv = 540 cal/g!)</text>
+                </g>
+                <!-- Trecho 5: Vapor -->
+                <g class="svg-step dim" data-step="4">
+                  <line x1="318" y1="62" x2="344" y2="30" stroke="#7C3AED" stroke-width="3.6" stroke-linecap="round"/>
+                  <text x="339" y="51" text-anchor="start" font-size="9.5" font-weight="800" fill="#6D28D9">Q5</text>
+                </g>
+                <text x="200" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">Patamar da ebulição é 6,75× mais longo que o da fusão</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-curva">Trecho 1: gelo aquece até $0\,\text{°C}$ ($Q_1 = mc_{\text{gelo}}\Delta T$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-curva">▶ Próximo trecho</button>
+                <span class="ilustra-passo-ind" id="ind-m10-curva">Trecho 1/5</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Rampas = calor sensível; patamares horizontais = calor latente</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Trocas de Calor</span>
+              <h2 class="card-title">Equilíbrio Térmico em Calorímetro Ideal ($\sum Q_i = 0$)</h2>
+              <p class="text-sec">
+                Em um sistema termicamente isolado (sem perdas para o ambiente), toda energia cedida pelos corpos mais quentes é recebida pelos corpos mais frios até atingirem uma única <strong>temperatura de equilíbrio</strong> $T_{\text{eq}}$.
+              </p>
+              <div class="latex-block">
+                $$\sum Q_i = Q_{\text{cedido}} + Q_{\text{recebido}} = 0$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Armadilha clássica (chá + gelo):</strong> <em>antes</em> de supor que todo gelo derrete, compare $Q_{\text{disp}}$ (calor para o chá ir a $0\,\text{°C}$) com $Q_{\text{fus}} = m_g L_f$. Se $Q_{\text{disp}} &lt; Q_{\text{fus}}$, há <strong>fusão parcial</strong> e $T_{\text{eq}} = 0\,\text{°C}$!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Calorímetro ideal vs. real:</strong> no ideal, $C_{\text{cal}} = 0$. No real, inclua $Q_{\text{cal}} = C_{\text{cal}}(T_{\text{eq}} - T_i)$ na soma $\sum Q_i = 0$.</li><li><strong>Mantenha sinais consistentes:</strong> escreva sempre $\Delta T = T_{\text{eq}} - T_{i,\text{corpo}}$ (final menos inicial); os termos quentes ficam negativos e os frios positivos automaticamente.</li><li><strong>Verificação final:</strong> o resultado $T_{\text{eq}}$ <em>sempre</em> precisa estar entre a menor e a maior temperatura inicial.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-mist" title="Clique para acompanhar a mistura de chá quente com gelo até o equilíbrio térmico">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Calorímetro ideal com chá quente e gelo atingindo equilíbrio térmico">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Parede isolante do calorímetro -->
+                <rect x="92" y="42" width="196" height="132" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="2.6"/>
+                <rect x="104" y="54" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+                <!-- Tampa isolante -->
+                <rect x="86" y="34" width="208" height="12" rx="4" fill="#334155"/>
+                <!-- Líquido (chá) -->
+                <rect id="m10-m-liq" x="106" y="76" width="168" height="84" rx="6" fill="#FDBA74" style="transition:fill 0.6s ease;"/>
+                <!-- Cubo de gelo -->
+                <g id="m10-m-ice" style="transition:all 0.6s ease;transform-origin:190px 88px;">
+                  <rect x="166" y="66" width="48" height="36" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                  <text x="190" y="88" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0369A1">Gelo 0°C</text>
+                </g>
+                <!-- Setas de fluxo de calor -->
+                <g class="svg-step dim" data-step="1">
+                  <line x1="138" y1="120" x2="170" y2="96" stroke="#B91C1C" stroke-width="2.6"/>
+                  <polygon points="175,92 165,94 171,102" fill="#B91C1C"/>
+                  <line x1="242" y1="120" x2="210" y2="96" stroke="#B91C1C" stroke-width="2.6"/>
+                  <polygon points="205,92 209,102 215,94" fill="#B91C1C"/>
+                  <text x="190" y="138" text-anchor="middle" font-size="10.2" font-weight="800" fill="#7C2D12">Q_chá &lt; 0  →  Q_gelo &gt; 0</text>
+                </g>
+                <!-- Rótulo estado -->
+                <text id="m10-m-badge" x="190" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Antes: Chá 80 °C + Gelo 0 °C</text>
+                <!-- Termômetro -->
+                <rect x="258" y="18" width="10" height="106" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+                <rect id="m10-m-merc" x="260" y="34" width="6" height="86" rx="3" fill="#B91C1C" style="transition:all 0.55s ease;"/>
+                <circle cx="263" cy="122" r="6.5" fill="#B91C1C"/>
+                <text x="190" y="196" text-anchor="middle" font-size="10.4" font-weight="800" fill="#243E6E">Calorímetro ideal: Σ Qᵢ = 0  (sem perdas externas)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-mist">1. Antes: $300\,\text{g}$ de chá a $80\,\text{°C}$ + $100\,\text{g}$ de gelo a $0\,\text{°C}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-mist">▶ Avançar equilíbrio</button>
+                <span class="ilustra-passo-ind" id="ind-m10-mist">Antes (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O chá cede calor, o gelo funde e aquece até $T_{\text{eq}}$ comum</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (2 BANCADAS HERO) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M10">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="curva">
+            <strong class="lab-sel-tit">1. Curva de Aquecimento</strong>
+            <span class="lab-sel-sub">5 trechos ($-30\,\text{°C}$ a $130\,\text{°C}$)</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="mistura">
+            <strong class="lab-sel-tit">2. Calorímetro Virtual</strong>
+            <span class="lab-sel-sub">Misturas &amp; fusão parcial do gelo</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: CURVA DE AQUECIMENTO DA ÁGUA -->
+          <div class="lab-hero-stage" data-lab-pane="curva">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m10c-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m10c-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m10c-preset="completa">5 Trechos</button>
+                <button type="button" class="lab-chip" data-m10c-preset="fusao">Gelo → Água</button>
+                <button type="button" class="lab-chip" data-m10c-preset="ebulicao">Água → Vapor</button>
+                <button type="button" class="lab-chip" data-m10c-preset="resfriar">Resfriamento</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m10c-play">▶ Desenhar Curva</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m10c-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m10c-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="curva" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m10-curva" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m10c-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m10c-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o calor total $|Q|$ (em kcal):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m10c-chute" class="input-cfis" type="number" step="0.1" placeholder="|Q| (kcal)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m10c-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m10c-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m10c-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m10c-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Massa $m$</span><span class="slider-val" id="m10-m-lbl">200 g</span></div>
+                <input id="m10-m" type="range" min="50" max="1000" step="50" value="200" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Temp. Inicial $T_i$</span><span class="slider-val" id="m10-ti-lbl">-20 °C</span></div>
+                <input id="m10-ti" type="range" min="-30" max="130" step="5" value="-20" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:165px;">
+                <div class="slider-label"><span>Temp. Final $T_f$</span><span class="slider-val" id="m10-tf-lbl">120 °C</span></div>
+                <input id="m10-tf" type="range" min="-30" max="130" step="5" value="120" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$Q_1 + Q_2$ (gelo/fusão)</span><span class="lab-kpi-val" id="m10-out-q12">—</span><span class="lab-kpi-sub">kcal</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$Q_3$ (água líquida)</span><span class="lab-kpi-val" id="m10-out-q3">—</span><span class="lab-kpi-sub">kcal</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$Q_4 + Q_5$ (ebul./vapor)</span><span class="lab-kpi-val" id="m10-out-q45">—</span><span class="lab-kpi-sub">kcal</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$Q_{\text{total}}$ (kcal)</span><span class="lab-kpi-val" id="m10-out-qtot-kcal">—</span><span class="lab-kpi-sub">soma algébrica</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$Q_{\text{total}}$ (kJ)</span><span class="lab-kpi-val" id="m10-out-qtot-kj">—</span><span class="lab-kpi-sub">1 cal = 4,184 J</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: CALORÍMETRO VIRTUAL -->
+          <div class="lab-hero-stage" data-lab-pane="mistura" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m10m-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m10m-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m10m-preset="cha">Chá + Gelo</button>
+                <button type="button" class="lab-chip" data-m10m-preset="parcial">Fusão Parcial</button>
+                <button type="button" class="lab-chip" data-m10m-preset="metal">Metal + Água</button>
+                <button type="button" class="lab-chip" data-m10m-preset="agua">Água + Água</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m10m-play">▶ Misturar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m10m-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m10m-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="mistura" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m10-mistura" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m10m-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m10m-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a temperatura de equilíbrio $T_{\text{eq}}$ (°C):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m10m-chute" class="input-cfis" type="number" step="0.1" placeholder="T_eq (°C)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m10m-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m10m-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m10m-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m10m-sliders" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>Corpo A</span></div>
+                <select id="m10-mat-a" class="input-cfis" style="padding:0.32rem 0.5rem;">
+                  <option value="agua">Água (c = 1,00)</option>
+                  <option value="aluminio">Alumínio (c = 0,22)</option>
+                  <option value="ferro">Ferro (c = 0,11)</option>
+                  <option value="cobre">Cobre (c = 0,093)</option>
+                </select>
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:130px;">
+                <div class="slider-label"><span>$m_A$</span><span class="slider-val" id="m10-ma-lbl">300 g</span></div>
+                <input id="m10-ma" type="range" min="50" max="1000" step="50" value="300" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:130px;">
+                <div class="slider-label"><span>$T_A$</span><span class="slider-val" id="m10-ta-lbl">80 °C</span></div>
+                <input id="m10-ta" type="range" min="5" max="100" step="1" value="80" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>Corpo B</span></div>
+                <select id="m10-mat-b" class="input-cfis" style="padding:0.32rem 0.5rem;">
+                  <option value="gelo" selected>Gelo a 0 °C (Lf = 80)</option>
+                  <option value="agua">Água líquida</option>
+                </select>
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:130px;">
+                <div class="slider-label"><span>$m_B$</span><span class="slider-val" id="m10-mb-lbl">100 g</span></div>
+                <input id="m10-mb" type="range" min="50" max="1000" step="50" value="100" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:130px;" id="m10-tb-wrap">
+                <div class="slider-label"><span>$T_B$</span><span class="slider-val" id="m10-tb-lbl">0 °C</span></div>
+                <input id="m10-tb" type="range" min="0" max="90" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$T_{\text{eq}}$</span><span class="lab-kpi-val" id="m10-out-teq">—</span><span class="lab-kpi-sub">equilíbrio térmico</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Regime</span><span class="lab-kpi-val" id="m10-out-regime" style="font-size:0.96rem;">—</span><span class="lab-kpi-sub">análise de fase</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Gelo restante</span><span class="lab-kpi-val" id="m10-out-gelo">—</span><span class="lab-kpi-sub">massa sólida</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Calor trocado $|Q|$</span><span class="lab-kpi-val" id="m10-out-qmix">—</span><span class="lab-kpi-sub">cedido = recebido</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Calorimetria</span>
+              <h2 class="card-title">Capacidade Térmica do Calorímetro &amp; Calor Específico de Metais</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M10</button>
+              <a href="../lab-dados.html?preset=calorimetria&amp;origem=modulos/m10-calorimetria.html&amp;origemNome=M10%20%E2%80%A2%20Calorimetria" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Calorimetria) →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> em trocadores de calor, resfriamento industrial e seleção de materiais térmicos, aferir o calor específico $c$ e as perdas reais do recipiente garante dimensionamento seguro e menor consumo energético.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Determinar a capacidade térmica $C_{\text{cal}}$ do calorímetro pelo método das misturas (água fria + quente).</li>
+                <li>Medir o calor específico $c_m$ de corpos de prova metálicos (alumínio, ferro ou cobre) e comparar com valores tabelados.</li>
+                <li>Calorímetro de copo duplo com tampa e agitador, termômetro digital ($0{,}1\,\text{°C}$) e balança de precisão.</li>
+                <li>Béquer com água aquecida, pinça metálica, corpos de prova e papel toalha para secagem rápida.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Coloque $m_1 = 150\,\text{g}$ de água fria no calorímetro, agite suavemente e registre $T_1$.</li>
+                <li>Adicione $m_2 = 150\,\text{g}$ de água aquecida (temperatura medida $T_2 \approx 60\,\text{°C}$), feche rapidamente e anote a temperatura máxima estável $T_{\text{eq}}$.</li>
+                <li>Calcule $C_{\text{cal}}$ a partir de $m_1 c_a (T_{\text{eq}} - T_1) + C_{\text{cal}}(T_{\text{eq}} - T_1) + m_2 c_a (T_{\text{eq}} - T_2) = 0$.</li>
+                <li>Repita com um cilindro metálico de massa $m_m$ pré-aquecido em banho-maria ($T_m \approx 90\,\text{°C}$), seque rapidamente e transfira ao calorímetro. Lance os dados no <strong>Preset Calorimetria</strong> do Lab de Dados.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$C_{\text{cal}} = \frac{m_2 c_a (T_2 - T_{\text{eq}})}{T_{\text{eq}} - T_1} - m_1 c_a \qquad\text{e}\qquad c_m = \frac{(m_1 c_a + C_{\text{cal}})(T_{\text{eq}} - T_1)}{m_m (T_m - T_{\text{eq}})}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Etapa / Amostra</th>
+                  <th>Massa $m$ (g)</th>
+                  <th>Temp. inicial ($^\circ$C)</th>
+                  <th>$T_{\text{eq}}$ ($^\circ$C)</th>
+                  <th>Grand. obtida / Erro %</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Calibração (Água)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$m_1 = 150;\, m_2 = 150$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T_1;\, T_2$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura estável</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$C_{\text{cal}}$ ($\text{cal/}^\circ\text{C}$)</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Alumínio (tab. 0,22)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$m_m$ (balança)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T_m \approx 90\,\text{°C}$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">após agitação</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$c_{\text{Al}}$ e desvio %</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Cobre / Ferro</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$m_m$ (balança)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T_m \approx 90\,\text{°C}$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">após agitação</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$c_{\text{Cu}}$ ou $c_{\text{Fe}}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Água quente aderida ao metal:</strong> não secar o cilindro antes de imergi-lo transfere água a $90\,\text{°C}$ e superestima $c_m$!</li>
+              <li><strong>Perda de calor para o ar durante a transferência:</strong> minimize o tempo fora do banho-maria e feche a tampa imediatamente.</li>
+              <li><strong>Falta de agitação:</strong> sem homogeneização, o termômetro lê bolsões quentes ou frios e distorce $T_{\text{eq}}$.</li>
+              <li><strong>Discussão:</strong> por que o erro percentual costuma ser maior para o cobre ($c = 0{,}093$) do que para o alumínio ($c = 0{,}22$)?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M10',
+      titulo: 'Calorimetria & Trocas de Calor',
+      resumo: 'Calor sensível (Q = mcΔT), capacidade térmica (C = mc), calor latente e mudanças de fase (Q = mL), curva de aquecimento da água em 5 trechos (gelo, fusão, água, ebulição e vapor) e trocas de calor em calorímetro ideal e real (Σ Qᵢ = 0), incluindo fusão parcial do gelo.',
+      equacoes: ['Q = m·c·ΔT', 'C = Q/ΔT = m·c', 'Q = m·L', 'Σ Qᵢ = 0', 'Lf = 80 cal/g', 'Lv = 540 cal/g', '1 cal = 4,184 J'],
+      topicos: ['Calor Sensível', 'Capacidade Térmica', 'Calor Latente', 'Curva de Aquecimento', 'Equilíbrio Térmico']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m10-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m10-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M10_QUESTOES, storageKey: 'cfis2_m10_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

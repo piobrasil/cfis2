@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M6 — Propriedades dos Fluidos, Stevin, Torricelli &amp; Pascal • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m6-hidrostatica.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M6 • Hidrostática</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m6-hidrostatica.html&amp;origemNome=M6%20%E2%80%A2%20Hidrost%C3%A1tica" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 3 • Saggioro (Cap. 6) &amp; Maceti (BAE165, Aula 4)</span>
+        <h1 class="tela-titulo">M6 — Propriedades dos Fluidos, Stevin, Torricelli &amp; Pascal</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Fluidez, massa específica e densidade, pressão e conversões (Pa, atm, mmHg, bar, mca), Teorema de Stevin, vasos comunicantes, experiência de Torricelli e prensa hidráulica de Pascal. Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (5 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1: Fluidos, Massa Específica & Densidade -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 5 • Propriedades dos Fluidos</span>
+              <h2 class="card-title">Fluidos, Fluidez, Massa Específica ($\rho$) &amp; Densidade ($d$)</h2>
+              <p class="text-sec">
+                <strong>Fluidos</strong> (líquidos e gases) deformam-se continuamente sob qualquer tensão cisalhante, escoando com facilidade. A <strong>massa específica</strong> $\rho$ é uma propriedade da substância (em corpos homogêneos maciços), enquanto a <strong>densidade</strong> $d$ refere-se ao corpo inteiro (incluindo eventuais cavidades ocas).
+              </p>
+              <div class="latex-block">
+                $$\rho = \frac{m}{V} \qquad \left[1\,\text{g/cm}^3 = 10^3\,\text{kg/m}^3\right] \qquad d_{\text{rel}} = \frac{\rho_{\text{subst}}}{\rho_{\text{água}}}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Referências clássicas:</strong> $\rho_{\text{água}} = 1000\,\text{kg/m}^3$, $\rho_{\text{óleo}} \approx 850\,\text{kg/m}^3$, $\rho_{\text{glicerina}} = 1260\,\text{kg/m}^3$ e $\rho_{\text{Hg}} = 13\,600\,\text{kg/m}^3$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Diferença conceitual:</strong> uma esfera de aço maciça e outra oca têm a mesma <em>massa específica</em> do aço ($\rho \approx 7\,850\,\text{kg/m}^3$), mas <em>densidades médias</em> muito distintas.</li><li><strong>Conversão rápida:</strong> como $1\,\text{g} = 10^{-3}\,\text{kg}$ e $1\,\text{cm}^3 = 10^{-6}\,\text{m}^3$, temos $\dfrac{10^{-3}}{10^{-6}} = 10^3\,\text{kg/m}^3$ (multiplica por $1000$!).</li><li><strong>Efeito de $T$ e $p$:</strong> líquidos são quase <em>incompressíveis</em> ($\rho \approx \text{cte}$); gases variam fortemente $\rho$ com pressão e temperatura.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-rho" title="Clique para comparar líquidos, corpo maciço vs. oco e conversão SI">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Coluna de fluidos com diferentes massas específicas">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Proveta estratificada -->
+                <rect x="34" y="28" width="92" height="156" rx="8" fill="#F8FAFC" stroke="#243E6E" stroke-width="2.4"/>
+                <!-- Óleo -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="37" y="46" width="86" height="44" fill="#FDE68A"/>
+                  <text x="80" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400E">Óleo • 850</text>
+                  <!-- Água -->
+                  <rect x="37" y="90" width="86" height="48" fill="#BFDBFE"/>
+                  <text x="80" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Água • 1000</text>
+                  <!-- Mercúrio -->
+                  <rect x="37" y="138" width="86" height="43" rx="4" fill="#CBD5E1"/>
+                  <text x="80" y="163" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Hg • 13 600</text>
+                </g>
+                <!-- Passo 1: Maciço vs Oco -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="148" y="30" width="206" height="82" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.8"/>
+                  <text x="251" y="50" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">Mesmo aço (ρ = 7 850 kg/m³)</text>
+                  <circle cx="204" cy="82" r="21" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+                  <text x="204" y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">maciço</text>
+                  <circle cx="298" cy="82" r="21" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+                  <circle cx="298" cy="82" r="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="3,2"/>
+                  <text x="298" y="85" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E293B">oco</text>
+                </g>
+                <!-- Passo 2: Conversão SI -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="148" y="124" width="206" height="60" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                  <text x="251" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">1 g/cm³  →  ×1000  →  1000 kg/m³</text>
+                  <text x="251" y="169" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">1 kg/L  =  1 g/mL  =  1000 kg/m³</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-rho">1. Fluidos imiscíveis se estratificam: menor $\rho$ no topo</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-rho">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-rho">Camadas (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Massa específica $\rho$ (kg/m³) ordena fluidos imiscíveis em repouso</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: Pressão & Unidades -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 5 • Pressão &amp; Conversões</span>
+              <h2 class="card-title">Pressão ($p = F/A$) &amp; Unidades Práticas</h2>
+              <p class="text-sec">
+                <strong>Pressão</strong> mede como uma força normal se distribui sobre uma área. É grandeza <strong>escalar</strong>: a mesma força gera pressão muito maior quando concentrada em uma ponta fina (prego, agulha) do que sobre uma base larga (esqui, sapata).
+              </p>
+              <div class="latex-block">
+                $$p = \frac{F_{\perp}}{A} \qquad \left[1\,\text{Pa} = 1\,\text{N/m}^2\right]$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Equivalências essenciais ($1\,\text{atm}$):</strong><br>
+                $1\,\text{atm} = 1{,}013\times 10^5\,\text{Pa} = 101{,}3\,\text{kPa} = 1{,}013\,\text{bar} = 760\,\text{mmHg} \approx 10{,}3\,\text{mca}$
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Apenas componente normal:</strong> somente $F_\perp$ comprime a superfície; a componente tangencial produz cisalhamento (tensão $\tau = F_\parallel/A$).</li><li><strong>Unidades em engenharia:</strong> $1\,\text{bar} = 10^5\,\text{Pa}$; $1\,\text{psi} \approx 6{,}895\,\text{kPa}$; $1\,\text{mmHg} = 1\,\text{torr} \approx 133{,}3\,\text{Pa}$; $1\,\text{mca} \approx 9{,}81\,\text{kPa}$.</li><li><strong>Atenção à área:</strong> $1\,\text{cm}^2 = 10^{-4}\,\text{m}^2$ e $1\,\text{mm}^2 = 10^{-6}\,\text{m}^2$ (o erro mais comum em provas!).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-pressao" title="Clique para comparar base larga, ponta fina e escala de unidades">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Efeito da área de contato na pressão para mesma força F">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Base larga -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="24" y="26" width="156" height="114" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                  <text x="102" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Área grande (A₁)</text>
+                  <line x1="102" y1="58" x2="102" y2="86" stroke="#243E6E" stroke-width="3.2"/>
+                  <polygon points="102,93 96,83 108,83" fill="#243E6E"/>
+                  <text x="116" y="74" font-size="10.5" font-weight="800" fill="#243E6E">F</text>
+                  <rect x="52" y="94" width="100" height="22" rx="4" fill="#EEF2F9" stroke="#243E6E" stroke-width="2"/>
+                  <rect x="38" y="116" width="128" height="10" rx="2" fill="#CBD5E1"/>
+                  <text x="102" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">Pressão baixa</text>
+                </g>
+                <!-- Ponta fina -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="200" y="26" width="156" height="114" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+                  <text x="278" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Área pequena (A₂)</text>
+                  <line x1="278" y1="58" x2="278" y2="86" stroke="#243E6E" stroke-width="3.2"/>
+                  <polygon points="278,93 272,83 284,83" fill="#243E6E"/>
+                  <text x="292" y="74" font-size="10.5" font-weight="800" fill="#243E6E">F</text>
+                  <polygon points="264,94 292,94 281,120 275,120" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+                  <rect x="214" y="116" width="128" height="10" rx="2" fill="#CBD5E1"/>
+                  <text x="278" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">Pressão enorme!</text>
+                </g>
+                <!-- Passo 2: Régua de conversão -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="24" y="152" width="332" height="40" rx="8" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.8"/>
+                  <text x="190" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">1 atm = 101,3 kPa = 1,013 bar = 760 mmHg ≈ 10,3 mca</text>
+                  <text x="190" y="185" text-anchor="middle" font-size="9.5" fill="#475569">p = F/A → F constante: p₂/p₁ = A₁/A₂</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-pressao">1. Base larga: mesma força $F$ distribuída em maior área $A_1$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-pressao">▶ Próximo passo</button>
+                <span class="ilustra-passo-ind" id="ind-m6-pressao">Base larga (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Reduzir a área em 100× multiplica a pressão em 100×</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: Teorema de Stevin & Vasos Comunicantes -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 5 • Lei Fundamental da Hidrostática</span>
+              <h2 class="card-title">Teorema de Stevin &amp; Vasos Comunicantes</h2>
+              <p class="text-sec">
+                Em um fluido homogêneo e incompressível em repouso, a pressão cresce <strong>linearmente</strong> com a profundidade $h$ — e <strong>independe da forma ou largura</strong> do recipiente (<em>paradoxo hidrostático</em>).
+              </p>
+              <div class="latex-block">
+                $$p = p_0 + \rho g h \qquad\text{e}\qquad \Delta p = \rho g \Delta h$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Pontos isobáricos:</strong> pontos na mesma horizontal dentro do <em>mesmo fluido contínuo em equilíbrio</em> têm exatamente a mesma pressão. Em tubos em U com fluidos imiscíveis: $\rho_1 h_1 = \rho_2 h_2$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Equilíbrio da coluna:</strong> uma coluna cilíndrica de área $A$ e altura $h$ tem peso $P = mg = \rho(Ah)g$.</li><li><strong>Balanço vertical:</strong> $p A = p_0 A + \rho A g h$. Dividindo pela área $A$, obtemos $p = p_0 + \rho g h$.</li><li><strong>Pressão manométrica vs. absoluta:</strong> a <em>manométrica</em> (efetiva) é $p_{\text{man}} = \rho g h$; a <em>absoluta</em> soma a pressão externa $p_0$ da superfície.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-stevin" title="Clique para percorrer vasos comunicantes, isóbara e equação de Stevin">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Vasos comunicantes e paradoxo hidrostático">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Base comum dos vasos comunicantes -->
+                <path d="M36,158 L344,158 L344,174 L36,174 Z" fill="#93C5FD" stroke="#243E6E" stroke-width="2.2"/>
+                <!-- Vaso 1: reto largo -->
+                <rect x="46" y="76" width="60" height="83" fill="#93C5FD"/>
+                <polyline points="46,42 46,158 106,158 106,42" fill="none" stroke="#243E6E" stroke-width="2.4"/>
+                <!-- Vaso 2: cônico -->
+                <polygon points="164,76 202,76 196,159 170,159" fill="#93C5FD"/>
+                <polyline points="154,42 170,158 196,158 212,42" fill="none" stroke="#243E6E" stroke-width="2.4"/>
+                <!-- Vaso 3: estreito inclinado -->
+                <polygon points="274,76 300,76 322,159 296,159" fill="#93C5FD"/>
+                <polyline points="264,42 296,158 322,158 290,42" fill="none" stroke="#243E6E" stroke-width="2.4"/>
+                <!-- Tampando juntas -->
+                <line x1="47" y1="158" x2="105" y2="158" stroke="#93C5FD" stroke-width="3"/>
+                <line x1="171" y1="158" x2="195" y2="158" stroke="#93C5FD" stroke-width="3"/>
+                <line x1="297" y1="158" x2="321" y2="158" stroke="#93C5FD" stroke-width="3"/>
+                <!-- Linha de nível livre -->
+                <g class="svg-step on" data-step="0">
+                  <line x1="26" y1="76" x2="352" y2="76" stroke="#15803D" stroke-width="2" stroke-dasharray="6,4"/>
+                  <text x="190" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Mesmo nível livre (p₀)</text>
+                </g>
+                <!-- Pontos isobáricos na profundidade h -->
+                <g class="svg-step dim" data-step="1">
+                  <line x1="26" y1="142" x2="352" y2="142" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+                  <circle cx="76" cy="142" r="4.5" fill="#B91C1C"/>
+                  <circle cx="183" cy="142" r="4.5" fill="#B91C1C"/>
+                  <circle cx="305" cy="142" r="4.5" fill="#B91C1C"/>
+                  <text x="76" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">A</text>
+                  <text x="183" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">B</text>
+                  <text x="305" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">C</text>
+                  <!-- Cota h -->
+                  <line x1="34" y1="76" x2="34" y2="142" stroke="#B91C1C" stroke-width="2"/>
+                  <text x="24" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">h</text>
+                </g>
+                <!-- Passo 2: pA = pB = pC -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="64" y="180" width="252" height="22" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.5"/>
+                  <text x="190" y="195" text-anchor="middle" font-size="10.8" font-weight="800" fill="#243E6E">pA = pB = pC = p₀ + ρ·g·h  (independe da forma)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-stevin">1. Aberto ao ar: mesmo fluido atinge a mesma altura em todos os vasos</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-stevin">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-stevin">Nível livre (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Paradoxo hidrostático: apenas a profundidade vertical $h$ importa</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: Experiência de Torricelli & Pressão Atmosférica -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 5 • Pressão Atmosférica</span>
+              <h2 class="card-title">Experiência de Torricelli &amp; Barômetro de Mercúrio</h2>
+              <p class="text-sec">
+                Em 1643, <strong>Evangelista Torricelli</strong> inverteu um tubo cheio de mercúrio sobre uma cuba aberta e viu a coluna estabilizar em $760\,\text{mm}$ ($76\,\text{cm}$), deixando vácuo quase perfeito no topo. A coluna é sustentada pela pressão atmosférica $p_0$ atuando na superfície livre da cuba.
+              </p>
+              <div class="latex-block">
+                $$p_{\text{atm}} = \rho_{\text{Hg}}\,g\,h = 13\,600 \times 9{,}807 \times 0{,}760 \approx 1{,}013\times 10^5\,\text{Pa}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Por que mercúrio e não água?</strong> A água é $13{,}6\times$ menos densa, exigindo um tubo de $h_{\text{água}} = 13{,}6 \times 0{,}76 \approx \mathbf{10{,}3\,\text{m}}$ ($\approx 10{,}3\,\text{mca}$)!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Igualdade de pressão na cuba:</strong> o ponto externo (exposto ao ar) e o ponto interno ao tubo na mesma horizontal têm pressão igual a $p_{\text{atm}}$.</li><li><strong>Topo com vácuo:</strong> despreza-se a pequena pressão de vapor do Hg, logo $p_{\text{atm}} = 0 + \rho_{\text{Hg}}\,g\,h$.</li><li><strong>Altitude:</strong> ao subir uma montanha, a coluna de ar acima é menor, então $p_{\text{atm}}$ e $h_{\text{Hg}}$ <em>diminuem</em> (ex.: no topo do Everest, $p \approx 0{,}33\,\text{atm} \approx 250\,\text{mmHg}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-torr" title="Clique para alternar entre nível do mar, montanha e comparação com água">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Barômetro de Torricelli com cuba e coluna de mercúrio">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Cuba -->
+                <rect x="62" y="148" width="136" height="44" rx="5" fill="#CBD5E1" stroke="#243E6E" stroke-width="2.2"/>
+                <!-- Tubo de vidro -->
+                <rect x="116" y="28" width="28" height="148" rx="4" fill="#F8FAFC" stroke="#243E6E" stroke-width="2.2"/>
+                <!-- Coluna de Hg (móvel via JS) -->
+                <rect id="m6-t-hg" x="118" y="60" width="24" height="114" fill="#64748B" style="transition:all 0.55s ease;"/>
+                <!-- Vácuo -->
+                <text id="m6-t-vac" x="130" y="47" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">vácuo</text>
+                <!-- Setas de patm na cuba -->
+                <line x1="88" y1="112" x2="88" y2="142" stroke="#D97706" stroke-width="3"/>
+                <polygon points="88,148 82,138 94,138" fill="#D97706"/>
+                <line x1="172" y1="112" x2="172" y2="142" stroke="#D97706" stroke-width="3"/>
+                <polygon points="172,148 166,138 178,138" fill="#D97706"/>
+                <text x="88" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">patm</text>
+                <text x="172" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">patm</text>
+                <!-- Cota h -->
+                <line x1="156" y1="60" x2="156" y2="148" stroke="#B91C1C" stroke-width="2"/>
+                <line x1="146" y1="60" x2="160" y2="60" stroke="#B91C1C" stroke-width="1.6"/>
+                <line x1="146" y1="148" x2="160" y2="148" stroke="#B91C1C" stroke-width="1.6"/>
+                <text id="m6-t-hlbl" x="210" y="108" font-size="11" font-weight="800" fill="#B91C1C">h = 760 mmHg</text>
+                <!-- Card informativo lateral -->
+                <rect x="220" y="34" width="136" height="96" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.6"/>
+                <text id="m6-t-loc" x="288" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">Nível do Mar</text>
+                <text id="m6-t-val1" x="288" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">101,3 kPa</text>
+                <text id="m6-t-val2" x="288" y="96" text-anchor="middle" font-size="10" fill="#475569">≈ 1,00 atm</text>
+                <text id="m6-t-val3" x="288" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">água: 10,3 mca</text>
+                <!-- Linha de equilíbrio -->
+                <line x1="68" y1="148" x2="192" y2="148" stroke="#15803D" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <text x="288" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">p_atm = ρ_Hg · g · h</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-torr">Nível do mar: $760\,\text{mmHg} \approx 101{,}3\,\text{kPa} \approx 10{,}3\,\text{mca}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-torr">▶ Mudar altitude</button>
+                <span class="ilustra-passo-ind" id="ind-m6-torr">Nível do mar (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Quanto maior a altitude, menor a coluna de ar e menor $h_{\text{Hg}}$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: Princípio de Pascal & Prensa Hidráulica -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 5 de 5 • Transmissão de Pressão</span>
+              <h2 class="card-title">Princípio de Pascal &amp; Prensa Hidráulica</h2>
+              <p class="text-sec">
+                Todo acréscimo de pressão aplicado em um ponto de um líquido incompressível em equilíbrio transmite-se <strong>integralmente</strong> a todos os pontos do fluido e às paredes do recipiente.
+              </p>
+              <div class="latex-block">
+                $$\Delta p_1 = \Delta p_2 \implies \frac{F_1}{A_1} = \frac{F_2}{A_2} \qquad\text{e}\qquad A_1 d_1 = A_2 d_2$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Conservação de energia:</strong> a prensa <em>multiplica a força</em>, mas <strong>não cria energia</strong>! O trabalho é conservado: $W_1 = F_1 d_1 = F_2 d_2 = W_2$ (o êmbolo pequeno desce muito para o grande subir pouco).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Êmbolos no mesmo nível:</strong> $\Delta p = F_1/A_1 = F_2/A_2 \implies F_2 = F_1\,(A_2/A_1)$.</li><li><strong>Seções circulares:</strong> como $A = \pi D^2/4$, dobrar o diâmetro $D_2$ <strong>quadruplica</strong> a área e a força $F_2$!</li><li><strong>Fluido incompressível:</strong> o volume deslocado se conserva ($V = A_1 d_1 = A_2 d_2$), logo $d_2 = d_1\,(A_1/A_2)$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t5"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-pascal" title="Clique para acionar o êmbolo menor e observar multiplicação de força">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Prensa hidráulica animada com conservação de volume">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Corpo hidráulico -->
+                <path d="M56,92 L104,92 L104,154 L206,154 L206,92 L320,92 L320,186 L56,186 Z" fill="#BFDBFE" stroke="#243E6E" stroke-width="2.4"/>
+                <!-- Êmbolo menor (móvel) -->
+                <g id="m6-p-e1" style="transition:transform 0.55s ease;">
+                  <rect x="58" y="84" width="44" height="14" rx="3" fill="#243E6E"/>
+                  <rect x="76" y="52" width="8" height="32" fill="#64748B"/>
+                  <line x1="80" y1="24" x2="80" y2="48" stroke="#D97706" stroke-width="3.2"/>
+                  <polygon points="80,54 74,44 86,44" fill="#D97706"/>
+                  <text x="80" y="19" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">F₁ (menor)</text>
+                </g>
+                <!-- Êmbolo maior (móvel) -->
+                <g id="m6-p-e2" style="transition:transform 0.55s ease;">
+                  <rect x="208" y="84" width="110" height="14" rx="3" fill="#243E6E"/>
+                  <rect x="234" y="56" width="58" height="28" rx="5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+                  <text x="263" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">Carga</text>
+                  <line x1="263" y1="120" x2="263" y2="96" stroke="#15803D" stroke-width="3.2"/>
+                  <polygon points="263,90 257,100 269,100" fill="#15803D"/>
+                </g>
+                <!-- Rótulos estáticos -->
+                <text x="80" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">A₁</text>
+                <text x="263" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">A₂ = 4·A₁</text>
+                <text id="m6-p-msg" x="190" y="199" text-anchor="middle" font-size="10" font-weight="800" fill="#243E6E">Δp = F₁/A₁ = F₂/A₂  •  d₁ = 4·d₂</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-pascal">1. Repouso: $F_1/A_1 = F_2/A_2$ com $A_2 = 4A_1$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-pascal">▶ Acionar prensa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-pascal">Equilíbrio (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Ganho mecânico = $A_2/A_1$, compensado por $d_1 = d_2\cdot(A_2/A_1)$</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS COMPLETAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M6">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="stevin">
+            <strong class="lab-sel-tit">1. Tanque de Stevin</strong>
+            <span class="lab-sel-sub">Sonda $h$ + gráfico $p \times h$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="pascal">
+            <strong class="lab-sel-tit">2. Prensa de Pascal</strong>
+            <span class="lab-sel-sub">Áreas, $d_1/d_2$ e $W_1 = W_2$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="tubo_u">
+            <strong class="lab-sel-tit">3. Tubo em U</strong>
+            <span class="lab-sel-sub">Fluidos imiscíveis $\rho_1 h_1 = \rho_2 h_2$</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: STEVIN -->
+          <div class="lab-hero-stage" data-lab-pane="stevin">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m6s-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m6s-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Fluido</span>
+                <button type="button" class="lab-chip ativo" data-m6s-fluido="agua">Água</button>
+                <button type="button" class="lab-chip" data-m6s-fluido="oleo">Óleo</button>
+                <button type="button" class="lab-chip" data-m6s-fluido="glicerina">Glicerina</button>
+                <button type="button" class="lab-chip" data-m6s-fluido="mercurio">Mercúrio</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m6s-play">▶ Descer Sonda</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m6s-reset">↺ Superfície</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m6s-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="stevin" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m6-stevin" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;cursor:ns-resize;" title="Arraste a sonda verticalmente ou use o controle deslizante"></canvas>
+            </div>
+
+            <div id="m6s-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m6s-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a pressão absoluta $p$ (em kPa):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m6s-chute" class="input-cfis" type="number" step="0.1" placeholder="p (kPa)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m6s-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m6s-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m6s-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m6s-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Profundidade $h$</span><span class="slider-val" id="m6s-h-lbl">2,50 m</span></div>
+                <input id="m6s-h" type="range" min="0" max="5" step="0.05" value="2.5" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Pressão externa $p_0$</span><span class="slider-val" id="m6s-p0-lbl">101,3 kPa</span></div>
+                <input id="m6s-p0" type="range" min="0" max="150" step="0.5" value="101.3" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\rho$ do fluido</span><span class="lab-kpi-val" id="m6s-out-rho">—</span><span class="lab-kpi-sub">kg/m³</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$p_{\text{man}} = \rho g h$</span><span class="lab-kpi-val" id="m6s-out-pman">—</span><span class="lab-kpi-sub">manométrica</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$p_{\text{abs}} = p_0+\rho g h$</span><span class="lab-kpi-val" id="m6s-out-pabs">—</span><span class="lab-kpi-sub">absoluta (kPa)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Em atm</span><span class="lab-kpi-val" id="m6s-out-atm">—</span><span class="lab-kpi-sub">101,3 kPa</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Em mmHg</span><span class="lab-kpi-val" id="m6s-out-mmhg">—</span><span class="lab-kpi-sub">torr</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: PASCAL -->
+          <div class="lab-hero-stage" data-lab-pane="pascal" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m6p-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m6p-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m6p-preset="elevador">Elevador Carro</button>
+                <button type="button" class="lab-chip" data-m6p-preset="freio">Freio Hidráulico</button>
+                <button type="button" class="lab-chip" data-m6p-preset="macaco">Macaco 25×</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m6p-play">▶ Aplicar F₁</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m6p-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m6p-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pascal" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m6-pascal" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m6p-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m6p-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a força obtida $F_2$ (em N):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m6p-chute" class="input-cfis" type="number" step="1" placeholder="F₂ (N)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m6p-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m6p-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m6p-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m6p-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Força $F_1$</span><span class="slider-val" id="m6p-f1-lbl">200 N</span></div>
+                <input id="m6p-f1" type="range" min="50" max="1000" step="10" value="200" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Diâmetro $D_1$</span><span class="slider-val" id="m6p-d1-lbl">10 cm</span></div>
+                <input id="m6p-d1" type="range" min="4" max="20" step="1" value="10" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Diâmetro $D_2$</span><span class="slider-val" id="m6p-d2-lbl">30 cm</span></div>
+                <input id="m6p-d2" type="range" min="10" max="60" step="2" value="30" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Curso $d_1$</span><span class="slider-val" id="m6p-s1-lbl">0,40 m</span></div>
+                <input id="m6p-s1" type="range" min="0.1" max="0.8" step="0.05" value="0.4" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta p = F_1/A_1$</span><span class="lab-kpi-val" id="m6p-out-dp">—</span><span class="lab-kpi-sub">kPa transmitidos</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Razão $A_2/A_1$</span><span class="lab-kpi-val" id="m6p-out-ganho">—</span><span class="lab-kpi-sub">$(D_2/D_1)^2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Força $F_2$</span><span class="lab-kpi-val" id="m6p-out-f2">—</span><span class="lab-kpi-sub">multiplicada</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Curso $d_2$</span><span class="lab-kpi-val" id="m6p-out-s2">—</span><span class="lab-kpi-sub">volume conservado</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$W_1 = W_2$</span><span class="lab-kpi-val" id="m6p-out-w">—</span><span class="lab-kpi-sub">energia (J)</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: TUBO EM U -->
+          <div class="lab-hero-stage" data-lab-pane="tubo_u" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m6u-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m6u-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Pares</span>
+                <button type="button" class="lab-chip" data-m6u-preset="oleo-agua">Óleo / Água</button>
+                <button type="button" class="lab-chip" data-m6u-preset="agua-glic">Água / Glicerina</button>
+                <button type="button" class="lab-chip" data-m6u-preset="agua-hg">Água / Mercúrio</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m6u-play">▶ Equilibrar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m6u-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="tubo_u" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m6-tubo" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m6u-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m6u-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a altura $h_2$ (em cm):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m6u-chute" class="input-cfis" type="number" step="0.1" placeholder="h₂ (cm)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m6u-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m6u-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m6u-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m6u-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>$\rho_1$ (esq.)</span><span class="slider-val" id="m6u-r1-lbl">850 kg/m³</span></div>
+                <input id="m6u-r1" type="range" min="600" max="2000" step="50" value="850" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>$\rho_2$ (dir.)</span><span class="slider-val" id="m6u-r2-lbl">1000 kg/m³</span></div>
+                <input id="m6u-r2" type="range" min="700" max="3000" step="50" value="1000" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Coluna $h_1$</span><span class="slider-val" id="m6u-h1-lbl">24,0 cm</span></div>
+                <input id="m6u-h1" type="range" min="6" max="32" step="1" value="24" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\rho_1 h_1$</span><span class="lab-kpi-val" id="m6u-out-p1">—</span><span class="lab-kpi-sub">kg/m² (esq.)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Altura $h_2$</span><span class="lab-kpi-val" id="m6u-out-h2">—</span><span class="lab-kpi-sub">acima da interface</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Desnível $\Delta h$</span><span class="lab-kpi-val" id="m6u-out-dh">—</span><span class="lab-kpi-sub">$h_1 - h_2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta p_{\text{base}}$</span><span class="lab-kpi-val" id="m6u-out-dp">—</span><span class="lab-kpi-sub">kPa na interface</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Teorema de Stevin &amp; Vasos Comunicantes</span>
+              <h2 class="card-title">Lei de Stevin ($p = p_0 + \rho g h$) &amp; Manômetro em U</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M6</button>
+              <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m6-hidrostatica.html&amp;origemNome=M6%20%E2%80%A2%20Hidrost%C3%A1tica" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Stevin) →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> projetos de barragens, reservatórios elevados, manômetros de coluna líquida e linhas submersas dependem diretamente da linearidade entre pressão hidrostática e profundidade $h$.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Validar experimentalmente a relação linear $p = p_0 + \rho g h$ e determinar $\rho$ pela inclinação da reta.</li>
+                <li>Obter a pressão atmosférica local $p_0$ pelo coeficiente linear ($h = 0$).</li>
+                <li>Proveta alta ($1\,\text{L}$), sensor de pressão piezoresistivo (ou manômetro em U com régua milimetrada).</li>
+                <li>Água destilada, óleo vegetal (ou glicerina), mangueira flexível e funil com membrana.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Registre a leitura de pressão atmosférica ambiente ($h = 0\,\text{m}$) antes de imergir a sonda.</li>
+                <li>Mergulhe a sonda gradualmente em $h = 0{,}10;\, 0{,}25;\, 0{,}40;\, 0{,}60;\, 0{,}80;\, 1{,}00\,\text{m}$ e anote $p$ (em kPa).</li>
+                <li>Em seguida, repita o ensaio em um tubo em U com água e óleo imiscíveis medindo $h_1$ e $h_2$ a partir da interface comum.</li>
+                <li>Lance os pares $(h, p)$ no <strong>Preset Stevin</strong> do Laboratório de Dados e compare o coeficiente angular com $\rho g \approx 9{,}81\,\text{kPa/m}$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$p(h) = \underbrace{\rho g}_{a}\,h + \underbrace{p_0}_{b} \qquad\text{e}\qquad \rho_{\text{óleo}} = \rho_{\text{água}}\,\frac{h_{\text{água}}}{h_{\text{óleo}}}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Profundidade $h$ (m)</th>
+                  <th>$p_{\text{abs}}$ medida (kPa)</th>
+                  <th>$p_{\text{man}} = p - p_0$ (kPa)</th>
+                  <th>Incerteza $\delta p$ (kPa)</th>
+                  <th>Razão $p_{\text{man}}/h$ (kPa/m)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}10$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~102,2</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~0,9</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\pm 0{,}3$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho g$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}40$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~105,2</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~3,9</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\pm 0{,}3$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho g$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0{,}80$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~109,2</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~7,9</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\pm 0{,}4$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ $\rho g$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Bolhas de ar</strong> na mangueira do manômetro amortecem e reduzem a leitura de pressão.</li>
+              <li><strong>Menisco e paralaxe</strong> ao ler alturas $h_1$ e $h_2$ no tubo em U geram desvios sistemáticos na razão $\rho_1/\rho_2$.</li>
+              <li><strong>Temperatura da água:</strong> varia ligeiramente $\rho$ e pode provocar deriva de zero em sensores eletrônicos.</li>
+              <li><strong>Discussão:</strong> inclinar a sonda lateralmente (virada para os lados ou para cima) na mesma profundidade $h$ altera a leitura? Por quê?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M6',
+      titulo: 'Propriedades dos Fluidos, Stevin, Torricelli & Pascal',
+      resumo: 'Fluidez, massa específica (ρ = m/V) e densidade relativa, pressão (p = F/A) e unidades (Pa, atm, mmHg, bar, mca), Teorema de Stevin (p = p₀ + ρgh), vasos comunicantes, experiência de Torricelli e prensa hidráulica de Pascal (F₁/A₁ = F₂/A₂, A₁d₁ = A₂d₂).',
+      equacoes: ['ρ = m / V', '1 g/cm³ = 10³ kg/m³', 'p = F⊥ / A', 'p = p₀ + ρ g h', 'ρ₁ h₁ = ρ₂ h₂', '1 atm = 760 mmHg = 101,3 kPa ≈ 10,3 mca', 'F₁ / A₁ = F₂ / A₂', 'A₁ d₁ = A₂ d₂'],
+      topicos: ['Fluidos & Massa Específica', 'Pressão & Unidades', 'Stevin & Vasos Comunicantes', 'Torricelli & Pressão Atmosférica', 'Pascal & Prensa Hidráulica']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m6-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m6-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M6_QUESTOES, storageKey: 'cfis2_m6_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

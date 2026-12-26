@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M1 — Trabalho de uma Força &amp; Potência • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m1-trabalho-potencia.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M1 • Trabalho &amp; Potência</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=trabalho-const&amp;origem=modulos/m1-trabalho-potencia.html&amp;origemNome=M1%20%E2%80%A2%20Trabalho" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 1 • Maceti (Aula 1) &amp; Saggioro (Cap. 2)</span>
+        <h1 class="tela-titulo">M1 — Trabalho de uma Força &amp; Potência</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Força constante e projeção $F\cdot d\cdot\cos\theta$, sinais e casos especiais, área sob $F\times d$, experimento de Joule, potência mecânica, rendimento, kWh, cv e hp. Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (5 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 5 • Força Constante</span>
+              <h2 class="card-title">Trabalho de uma Força ($W = F \cdot d \cdot \cos\theta$)</h2>
+              <p class="text-sec">
+                Em Física, só existe <strong>trabalho mecânico</strong> quando uma força tem componente na direção do deslocamento. Mesmo nascendo de dois vetores, $W$ é uma grandeza <strong>escalar</strong>.
+              </p>
+              <div class="latex-block">
+                $$W = \vec{F}\cdot\vec{d} = F \cdot d \cdot \cos\theta \qquad [1\,\text{J} = 1\,\text{N}\cdot\text{m}]$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Soma escalar:</strong> com várias forças, o trabalho resultante é $W_R = W_1 + W_2 + \dots + W_n$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição de validade:</strong> $W = F d \cos\theta$ exige <strong>força constante</strong> (em módulo e direção) ao longo de um deslocamento retilíneo $\vec{d}$.</li><li><strong>Identifique o ângulo $\theta$:</strong> meça sempre entre o vetor força $\vec{F}$ e o vetor deslocamento $\vec{d}$ (não necessariamente com a horizontal!).</li><li><strong>Unidades no SI:</strong> $F$ em $\text{N}$ e $d$ em $\text{m}$ resultam em $W$ em $\text{J}$ ($1\,\text{J} = 1\,\text{N}\cdot\text{m}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-proj" title="Clique para avançar a projeção e o deslocamento do bloco">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Projeção da força inclinada no deslocamento">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <rect x="24" y="152" width="332" height="10" rx="3" fill="#E2E8F0"/>
+                <line x1="24" y1="152" x2="356" y2="152" stroke="#334155" stroke-width="2.2"/>
+                <!-- Posição fantasma -->
+                <rect x="62" y="102" width="66" height="50" rx="6" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <!-- Grupo móvel do bloco -->
+                <g id="m1-fig-blk" style="transition:transform 0.55s ease;">
+                  <rect x="62" y="102" width="66" height="50" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.5"/>
+                  <text x="95" y="131" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">m</text>
+                  <!-- Passo 0: Vetor F e ângulo θ -->
+                  <g class="svg-step on" data-step="0">
+                    <line x1="128" y1="127" x2="230" y2="68" stroke="#243E6E" stroke-width="3.2"/>
+                    <polygon points="236,64 224,65 230,75" fill="#243E6E"/>
+                    <text x="242" y="66" font-size="12.5" font-weight="800" fill="#243E6E">F</text>
+                    <path d="M162,127 A34,34 0 0,0 158,110" fill="none" stroke="#D97706" stroke-width="2"/>
+                    <text x="172" y="117" font-size="11.5" font-weight="800" fill="#D97706">θ</text>
+                  </g>
+                  <!-- Passo 1: Projeções Ft e Fy -->
+                  <g class="svg-step dim" data-step="1">
+                    <line x1="230" y1="68" x2="230" y2="127" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <line x1="128" y1="127" x2="224" y2="127" stroke="#15803D" stroke-width="3"/>
+                    <polygon points="230,127 219,121 219,133" fill="#15803D"/>
+                    <text x="178" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Ft = F cos θ</text>
+                    <line x1="128" y1="127" x2="128" y2="74" stroke="#D97706" stroke-width="2.2"/>
+                    <polygon points="128,68 123,78 133,78" fill="#D97706"/>
+                    <text x="115" y="76" text-anchor="end" font-size="10.5" font-weight="800" fill="#B45309">Fy</text>
+                  </g>
+                </g>
+                <!-- Passo 2: Deslocamento d e trabalho -->
+                <g class="svg-step dim" data-step="2">
+                  <line x1="62" y1="180" x2="238" y2="180" stroke="#15803D" stroke-width="2.8"/>
+                  <polygon points="246,180 235,174 235,186" fill="#15803D"/>
+                  <text x="154" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">deslocamento d → W = Ft · d</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-proj">1. Força aplicada $\vec{F}$ formando ângulo $\theta$ com $\vec{d}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-proj">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m1-proj">Vetor F (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Somente a componente paralela $F_t = F\cos\theta$ realiza trabalho</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 5 • Sinais &amp; Casos Especiais</span>
+              <h2 class="card-title">Motor, Resistente, Nulo &amp; o Paradoxo da Normal</h2>
+              <p class="text-sec">
+                O sinal de $W$ indica o sentido da transferência de energia: <strong>motor</strong> ($+$), <strong>resistente</strong> ($-$) ou <strong>nulo</strong> ($0$).
+              </p>
+              <div class="callout callout-amber">
+                <strong>3 casos em que $W_R = 0$:</strong><br>
+                1. Repouso ($d = 0$) • 2. MRU ($F_R = 0$) • 3. MCU ($\theta = 90^\circ$ entre $\vec{F}_{cp}$ e $\vec{v}$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Critério do sinal:</strong> $0^\circ \le \theta &lt; 90^\circ \implies W &gt; 0$ (motor); $\theta = 90^\circ$ ou $d = 0 \implies W = 0$ (nulo); $90^\circ &lt; \theta \le 180^\circ \implies W &lt; 0$ (resistente).</li><li><strong>Resultante nula $\neq$ nenhuma força:</strong> em MRU com atrito, $W_R = 0$ porque $W_{\text{motor}} + W_{\text{atrito}} = 0$.</li><li><strong>Paradoxo da Normal:</strong> no piso horizontal, $\vec{N} \perp \vec{d} \implies W_N = 0$. Já em um elevador subindo, $\vec{N} \parallel \vec{d} \implies W_N = +N\cdot h$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-sinais" title="Clique para alternar entre trabalho Motor, Nulo e Resistente">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Motor, Nulo e Resistente com elevador">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <g class="svg-step on" data-step="0">
+                  <rect x="18" y="26" width="108" height="160" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.2"/>
+                  <text x="72" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">MOTOR (+)</text>
+                  <text x="72" y="72" text-anchor="middle" font-size="10" fill="#334155">0° ≤ θ &lt; 90°</text>
+                  <line x1="38" y1="108" x2="104" y2="108" stroke="#15803D" stroke-width="3.5"/>
+                  <polygon points="108,108 98,102 98,114" fill="#15803D"/>
+                  <text x="72" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">F e d mesmo sentido</text>
+                  <text x="72" y="150" text-anchor="middle" font-size="9.5" fill="#475569">ex.: elevador (Normal)</text>
+                  <text x="72" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">entrega energia</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="136" y="26" width="108" height="160" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+                  <text x="190" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">NULO (0)</text>
+                  <text x="190" y="72" text-anchor="middle" font-size="10" fill="#334155">θ = 90° ou d = 0</text>
+                  <line x1="190" y1="120" x2="190" y2="86" stroke="#B45309" stroke-width="3.5"/>
+                  <polygon points="190,80 184,90 196,90" fill="#B45309"/>
+                  <line x1="164" y1="118" x2="216" y2="118" stroke="#334155" stroke-width="2.2"/>
+                  <text x="190" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">cos 90° = 0</text>
+                  <text x="190" y="156" text-anchor="middle" font-size="9.5" fill="#475569">ex.: MCU / repouso</text>
+                  <text x="190" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">W = 0 J</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="254" y="26" width="108" height="160" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2.2"/>
+                  <text x="308" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">RESISTENTE (−)</text>
+                  <text x="308" y="72" text-anchor="middle" font-size="10" fill="#334155">90° &lt; θ ≤ 180°</text>
+                  <line x1="342" y1="108" x2="276" y2="108" stroke="#B91C1C" stroke-width="3.5"/>
+                  <polygon points="272,108 282,102 282,114" fill="#B91C1C"/>
+                  <text x="308" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">F oposta a d</text>
+                  <text x="308" y="150" text-anchor="middle" font-size="9.5" fill="#475569">ex.: atrito / freio</text>
+                  <text x="308" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">retira energia</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-sinais">Motor: $\cos\theta > 0 \implies W > 0$ (ex.: $W_N = +Nh$ no elevador)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-sinais">▶ Próximo caso</button>
+                <span class="ilustra-passo-ind" id="ind-m1-sinais">Motor (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O sinal de $W$ revela para onde flui a energia</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 5 • Força Variável</span>
+              <h2 class="card-title">Área do Gráfico $F \times d$ (e a Integral)</h2>
+              <p class="text-sec">
+                Quando a força muda com a posição (molas, frenagens variáveis, impactos), não usamos $F d\cos\theta$: calculamos a <strong>área algébrica</strong> sob a curva $F \times d$.
+              </p>
+              <div class="latex-block">
+                $$W \stackrel{\text{num}}{=} \text{Área}(F \times d) = \int_{x_1}^{x_2} F(x)\,dx$$
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição:</strong> o eixo horizontal deve ser o deslocamento $x$ (ou $d$) e a força deve ser a componente <em>paralela</em> à trajetória.</li><li><strong>Divida em figuras simples:</strong> retângulos, triângulos e trapézios; áreas acima do eixo somam ($+W$) e áreas abaixo subtraem ($-W$).</li><li><strong>Caso da mola ideal ($F = kx$):</strong> forma um triângulo de base $x$ e altura $kx$, dando $W = \dfrac{x\cdot kx}{2} = \dfrac{kx^2}{2}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-area" title="Clique para destacar as regiões positiva, negativa e líquida">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico F por d com áreas animadas">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="48" y1="136" x2="352" y2="136" stroke="#334155" stroke-width="2.1"/>
+                <line x1="48" y1="24" x2="48" y2="192" stroke="#334155" stroke-width="2.1"/>
+                <text x="41" y="30" text-anchor="end" font-size="11" font-weight="800" fill="#1E293B">F</text>
+                <text x="352" y="150" text-anchor="end" font-size="11" font-weight="800" fill="#1E293B">d</text>
+                <!-- Passo 0: Área positiva (trapézio) -->
+                <g class="svg-step on" data-step="0">
+                  <polygon points="48,136 116,58 214,58 258,136" fill="rgba(21,128,61,0.24)" stroke="#15803D" stroke-width="1.5"/>
+                  <text x="164" y="102" text-anchor="middle" font-size="12.5" font-weight="900" fill="#15803D">+W (trapézio)</text>
+                </g>
+                <!-- Passo 1: Área negativa (triângulo) -->
+                <g class="svg-step dim" data-step="1">
+                  <polygon points="258,136 306,184 338,136" fill="rgba(185,28,28,0.24)" stroke="#B91C1C" stroke-width="1.5"/>
+                  <text x="302" y="156" text-anchor="middle" font-size="10.5" font-weight="900" fill="#B91C1C">−W</text>
+                </g>
+                <!-- Passo 2: Balanço líquido -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="64" y="22" width="230" height="26" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.5"/>
+                  <text x="179" y="39" text-anchor="middle" font-size="10.8" font-weight="800" fill="#243E6E">W líquido = Área(+) − |Área(−)|</text>
+                </g>
+                <polyline points="48,136 116,58 214,58 258,136 306,184 338,136" fill="none" stroke="#243E6E" stroke-width="3.2"/>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-area">1. Acima do eixo $d$: $W_+ = \dfrac{(B + b)\cdot h}{2} > 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-area">▶ Destacar área</button>
+                <span class="ilustra-passo-ind" id="ind-m1-area">Área + (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Áreas abaixo do eixo horizontal subtraem do trabalho líquido</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 5 • Experimento de Joule</span>
+              <h2 class="card-title">Trabalho Mecânico, Calor &amp; Conservação</h2>
+              <p class="text-sec">
+                Na cervejaria da família em Salford, <strong>James Prescott Joule</strong> provou com precisão histórica que o trabalho mecânico de pás rotativas se converte quantitativamente em energia térmica.
+              </p>
+              <div class="latex-block">
+                $$1\,\text{cal} = 4{,}184\,\text{J} \qquad \text{e} \qquad W = \Delta E$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Elos com a CFIS II:</strong> conecta Mecânica (U1), energia dos fluidos (U3) e Calorimetria (U4).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Balanço mecânico:</strong> duas massas $m$ descem lentamente de uma altura $h$, transferindo trabalho gravitacional $W = 2mgh$ às pás.</li><li><strong>Condições ideais:</strong> recipiente termicamente isolado e atrito desprezível nas roldanas para que praticamente todo $W$ vire energia térmica da água.</li><li><strong>Conversão:</strong> $1\,\text{cal} = 4{,}184\,\text{J}$ (em exercícios rápidos costuma-se adotar $4{,}2\,\text{J}$ quando informado).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-joule" title="Clique para soltar as massas, girar as pás e acompanhar o aquecimento">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Experimento de Joule com roldanas, carretel, altura h e termômetro">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Suporte superior discreto das roldanas -->
+                <line x1="60" y1="22" x2="320" y2="22" stroke="#CBD5E1" stroke-width="2"/>
+                <line x1="76" y1="22" x2="76" y2="46" stroke="#64748B" stroke-width="2"/>
+                <line x1="304" y1="22" x2="304" y2="46" stroke="#64748B" stroke-width="2"/>
+                <!-- Recipiente calorímetro + água -->
+                <rect x="128" y="76" width="124" height="106" rx="10" fill="#E0F2FE" stroke="#243E6E" stroke-width="2.4"/>
+                <rect id="m1-j-water" x="131" y="88" width="118" height="91" rx="8" fill="#BAE6FD" style="transition:fill 0.6s ease;"/>
+                <!-- Tampa isolante do calorímetro -->
+                <rect x="124" y="72" width="132" height="9" rx="3" fill="#334155"/>
+                <!-- Carretel / tambor no eixo -->
+                <rect x="180" y="34" width="20" height="16" rx="3" fill="#D97706" stroke="#92400E" stroke-width="1.6"/>
+                <!-- Cordas horizontais tangentes do topo das roldanas ao carretel -->
+                <line x1="76" y1="35" x2="180" y2="35" stroke="#475569" stroke-width="2"/>
+                <line x1="200" y1="35" x2="304" y2="35" stroke="#475569" stroke-width="2"/>
+                <!-- Roldanas com eixo -->
+                <circle cx="76" cy="46" r="11" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.2"/>
+                <circle cx="76" cy="46" r="2.6" fill="#243E6E"/>
+                <circle cx="304" cy="46" r="11" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.2"/>
+                <circle cx="304" cy="46" r="2.6" fill="#243E6E"/>
+                <!-- Eixo vertical e pás -->
+                <line x1="190" y1="30" x2="190" y2="168" stroke="#334155" stroke-width="3.2"/>
+                <g id="m1-j-paddles" style="transform-origin:190px 132px;">
+                  <line x1="152" y1="116" x2="228" y2="116" stroke="#243E6E" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="152" y1="148" x2="228" y2="148" stroke="#243E6E" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="150" y="109" width="8" height="14" rx="2" fill="#243E6E"/>
+                  <rect x="222" y="109" width="8" height="14" rx="2" fill="#243E6E"/>
+                  <rect x="150" y="141" width="8" height="14" rx="2" fill="#243E6E"/>
+                  <rect x="222" y="141" width="8" height="14" rx="2" fill="#243E6E"/>
+                </g>
+                <!-- Seta curva de rotação (visível nos passos 1 e 2) -->
+                <g id="m1-j-spin" opacity="0" style="transition:opacity 0.35s ease;">
+                  <path d="M174,60 A18,7 0 1,0 206,60" fill="none" stroke="#243E6E" stroke-width="2"/>
+                  <polygon points="209,59 201,56 203,64" fill="#243E6E"/>
+                </g>
+                <!-- Cordas verticais sempre conectadas às roldanas -->
+                <line id="m1-j-rope-l" x1="65" y1="46" x2="65" y2="76" stroke="#475569" stroke-width="2"/>
+                <line id="m1-j-rope-r" x1="315" y1="46" x2="315" y2="76" stroke="#475569" stroke-width="2"/>
+                <!-- Indicador de altura h de queda -->
+                <g id="m1-j-h-ind" opacity="0" style="transition:opacity 0.35s ease;">
+                  <line x1="34" y1="76" x2="48" y2="76" stroke="#15803D" stroke-width="1.3" stroke-dasharray="3,2"/>
+                  <line id="m1-j-h-bot" x1="34" y1="76" x2="48" y2="76" stroke="#15803D" stroke-width="1.3" stroke-dasharray="3,2"/>
+                  <line id="m1-j-h-bar" x1="36" y1="76" x2="36" y2="76" stroke="#15803D" stroke-width="2.2"/>
+                  <text id="m1-j-h-lbl" x="26" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">h</text>
+                </g>
+                <!-- Massas suspensas móveis (sem corda presa dentro do grupo!) -->
+                <g id="m1-j-w-l" transform="translate(0,0)">
+                  <rect x="48" y="76" width="34" height="30" rx="5" fill="#D97706" stroke="#92400E" stroke-width="1.8"/>
+                  <text x="65" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">m</text>
+                </g>
+                <g id="m1-j-w-r" transform="translate(0,0)">
+                  <rect x="298" y="76" width="34" height="30" rx="5" fill="#D97706" stroke="#92400E" stroke-width="1.8"/>
+                  <text x="315" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">m</text>
+                </g>
+                <!-- Termômetro inserido corretamente pela tampa -->
+                <rect x="229" y="42" width="10" height="88" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+                <line x1="239" y1="54" x2="243" y2="54" stroke="#64748B" stroke-width="1.2"/>
+                <line x1="239" y1="68" x2="243" y2="68" stroke="#64748B" stroke-width="1.2"/>
+                <line x1="239" y1="82" x2="243" y2="82" stroke="#64748B" stroke-width="1.2"/>
+                <line x1="239" y1="96" x2="243" y2="96" stroke="#64748B" stroke-width="1.2"/>
+                <rect id="m1-j-merc" x="231" y="102" width="6" height="26" rx="3" fill="#B91C1C"/>
+                <circle cx="234" cy="130" r="7" fill="#B91C1C"/>
+                <text id="m1-j-dt-lbl" x="262" y="100" font-size="10.5" font-weight="800" fill="#B91C1C" opacity="0" style="transition:opacity 0.35s ease;">+ΔT</text>
+                <!-- Rodapé consistente -->
+                <text x="190" y="202" text-anchor="middle" font-size="10.8" font-weight="800" fill="#243E6E">W = 2mgh  →  Q = m_água · c · ΔT   (1 cal = 4,184 J)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-joule">1. Massas no alto ($h = 0$): energia disponível $W = 2mgh$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-joule">▶ Soltar pesos</button>
+                <span class="ilustra-passo-ind" id="ind-m1-joule">Início (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Queda das massas ($2mgh$) → rotação das pás → aumento de temperatura ($\Delta T$)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 5 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 5 de 5 • Potência &amp; Rendimento</span>
+              <h2 class="card-title">Potência ($P$), kWh, cv, hp &amp; Rendimento ($\eta$)</h2>
+              <p class="text-sec">
+                Potência mede a rapidez da transferência de energia. Em máquinas reais, parte da energia consumida dissipa-se em calor e atrito.
+              </p>
+              <div class="latex-block">
+                $$P = \frac{W}{\Delta t} = \frac{\Delta E}{\Delta t} = F\cdot v_m \qquad \eta = \frac{P_{\text{útil}}}{P_{\text{total}}}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Unidades práticas:</strong> $1\,\text{W} = 1\,\text{J/s}$ • $1\,\text{cv} = 735{,}5\,\text{W}$ • $1\,\text{hp} = 745{,}7\,\text{W}$ • $1\,\text{kWh} = 3{,}6\times 10^6\,\text{J}$ (<strong>energia!</strong>).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Dedução de $P = F\cdot v_m$:</strong> com força constante paralela ao deslocamento, $P = \dfrac{F\cdot d}{\Delta t} = F\cdot\left(\dfrac{d}{\Delta t}\right) = F\cdot v_m$.</li><li><strong>Condição de rendimento:</strong> $P_{\text{total}} = P_{\text{útil}} + P_{\text{dissipada}} \implies 0 \le \eta = \dfrac{P_{\text{útil}}}{P_{\text{total}}} \le 1$ ($0\%$ a $100\%$).</li><li><strong>Cuidado de unidade:</strong> não confunda $W$ (grandeza <em>trabalho</em>) com $\text{W}$ (unidade <em>watt</em>); e lembre que $\text{kWh}$ mede <strong>energia</strong> ($1\,\text{kW}\times 3.600\,\text{s} = 3{,}6\times 10^6\,\text{J}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t5"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-fluxo" title="Clique para percorrer o fluxo de potência e rendimento">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Balanço de potência e rendimento animado">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <rect x="134" y="60" width="112" height="82" rx="12" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.5"/>
+                <text x="190" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">MOTOR /</text>
+                <text x="190" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">BOMBA</text>
+                <g class="svg-step on" data-step="0">
+                  <line x1="22" y1="101" x2="124" y2="101" stroke="#243E6E" stroke-width="5.5"/>
+                  <polygon points="132,101 119,93 119,109" fill="#243E6E"/>
+                  <text x="74" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">P total</text>
+                  <text x="74" y="122" text-anchor="middle" font-size="9.5" fill="#475569">100% da rede</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="248" y1="88" x2="346" y2="88" stroke="#15803D" stroke-width="5"/>
+                  <polygon points="354,88 342,80 342,96" fill="#15803D"/>
+                  <text x="302" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">P útil</text>
+                  <text x="302" y="108" text-anchor="middle" font-size="9.5" fill="#15803D">η = P_útil / P_total</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="190" y1="142" x2="190" y2="184" stroke="#B91C1C" stroke-width="4.5"/>
+                  <polygon points="190,192 183,180 197,180" fill="#B91C1C"/>
+                  <text x="262" y="176" text-anchor="middle" font-size="11.2" font-weight="800" fill="#B91C1C">P dissipada (calor)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-fluxo">1. Entrada: $P_{\text{total}} = P_{\text{útil}} + P_{\text{dissipada}}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-fluxo">▶ Próximo fluxo</button>
+                <span class="ilustra-passo-ind" id="ind-m1-fluxo">Entrada (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Nenhuma máquina térmica ou mecânica real opera com $\eta = 100\%$</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS COMPLETAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M1">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="const">
+            <strong class="lab-sel-tit">1. $W = F\cdot d\cdot\cos\theta$</strong>
+            <span class="lab-sel-sub">Bloco móvel + barra $W(x)$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="var">
+            <strong class="lab-sel-tit">2. Força Variável</strong>
+            <span class="lab-sel-sub">Área $F\times d$ + integral $W(x)$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="pot">
+            <strong class="lab-sel-tit">3. Potência &amp; $\eta$</strong>
+            <span class="lab-sel-sub">Elevação + W / cv / hp</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: W = F d cos theta -->
+          <div class="lab-hero-stage" data-lab-pane="const">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m1c-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m1c-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Casos</span>
+                <button type="button" class="lab-chip" data-m1c-preset="motor">Motor 0°</button>
+                <button type="button" class="lab-chip" data-m1c-preset="obl">Oblíqua 37°</button>
+                <button type="button" class="lab-chip" data-m1c-preset="nulo">Nulo 90°</button>
+                <button type="button" class="lab-chip" data-m1c-preset="freio">Freio 180°</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m1c-play">▶ Puxar Bloco</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1c-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1c-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="const" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m1-const" style="width:100%;height:370px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m1c-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m1c-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule $W$ (em joules):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m1c-chute" class="input-cfis" type="number" step="1" placeholder="W (J)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m1c-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m1c-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m1c-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m1c-sliders" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Força $F$</span><span class="slider-val" id="m1-f-lbl">60 N</span></div>
+                <input id="m1-f" type="range" min="0" max="100" step="2" value="60" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Deslocamento $d$</span><span class="slider-val" id="m1-d-lbl">6,0 m</span></div>
+                <input id="m1-d" type="range" min="1" max="12" step="0.5" value="6" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Ângulo $\theta$</span><span class="slider-val" id="m1-theta-lbl">30°</span></div>
+                <input id="m1-theta" type="range" min="0" max="180" step="1" value="30" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$F_t = F\cos\theta$</span><span class="lab-kpi-val" id="m1-out-ft">—</span><span class="lab-kpi-sub">componente útil</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$F_y = F\sin\theta$</span><span class="lab-kpi-val" id="m1-out-fy">—</span><span class="lab-kpi-sub">alivia a normal</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Trabalho $W$</span><span class="lab-kpi-val" id="m1-out-w">—</span><span class="lab-kpi-sub">joules (SI)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Classificação</span><span class="lab-kpi-val" id="m1-out-tipo">—</span><span class="lab-kpi-sub">sinal de $\cos\theta$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Equivalente</span><span class="lab-kpi-val" id="m1-out-cal">—</span><span class="lab-kpi-sub">Joule (1 cal = 4,184 J)</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: FORÇA VARIÁVEL + INTEGRAL ACUMULADA -->
+          <div class="lab-hero-stage" data-lab-pane="var" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m1v-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m1v-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Perfil</span>
+                <button type="button" class="lab-chip ativo" data-m1v-perfil="trapezio">Trapézio</button>
+                <button type="button" class="lab-chip" data-m1v-perfil="mola">Mola (Hooke)</button>
+                <button type="button" class="lab-chip" data-m1v-perfil="linear-neg">Com Negativo</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m1v-play">▶ Varrer x</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1v-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1v-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="var" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m1-var" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m1v-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m1v-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o trabalho líquido $W$ pela área do gráfico:</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m1v-chute" class="input-cfis" type="number" step="1" placeholder="W (J)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m1v-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m1v-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m1v-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Força máxima $F_{\max}$</span><span class="slider-val" id="m1-var-fmax-lbl">60 N</span></div>
+                <input id="m1-var-fmax" type="range" min="10" max="150" step="5" value="60" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Deslocamento $x_{\max}$</span><span class="slider-val" id="m1-var-xmax-lbl">10,0 m</span></div>
+                <input id="m1-var-xmax" type="range" min="4" max="20" step="1" value="10" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Área (+)</span><span class="lab-kpi-val" id="m1-var-out-pos" style="color:var(--green);">—</span><span class="lab-kpi-sub">motor</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Área (−)</span><span class="lab-kpi-val" id="m1-var-out-neg" style="color:var(--red);">—</span><span class="lab-kpi-sub">resistente</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$W$ líquido</span><span class="lab-kpi-val" id="m1-var-out-tot">—</span><span class="lab-kpi-sub">$\int F(x)\,dx$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Força média</span><span class="lab-kpi-val" id="m1-var-out-fm">—</span><span class="lab-kpi-sub">$W / x_{\max}$</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: POTÊNCIA & RENDIMENTO ANIMADOS -->
+          <div class="lab-hero-stage" data-lab-pane="pot" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m1p-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m1p-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m1p-preset="elevador">Elevador ITA</button>
+                <button type="button" class="lab-chip" data-m1p-preset="bomba">Bomba 10 hp</button>
+                <button type="button" class="lab-chip" data-m1p-preset="margaria">Margaria</button>
+                <button type="button" class="lab-chip" data-m1p-preset="eficiente">Alta η</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m1p-play">▶ Acionar Motor</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1p-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m1p-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pot" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m1-pot" style="width:100%;height:370px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m1p-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m1p-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a potência útil $P_{\text{útil}}$ (em watts):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m1p-chute" class="input-cfis" type="number" step="10" placeholder="P_útil (W)" style="width:120px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m1p-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m1p-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m1p-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:150px;">
+                <div class="slider-label"><span>Massa $m$</span><span class="slider-val" id="m1-pm-lbl">500 kg</span></div>
+                <input id="m1-pm" type="range" min="50" max="2000" step="50" value="500" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:150px;">
+                <div class="slider-label"><span>Altura $h$</span><span class="slider-val" id="m1-ph-lbl">12,0 m</span></div>
+                <input id="m1-ph" type="range" min="2" max="32" step="1" value="12" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:150px;">
+                <div class="slider-label"><span>Tempo $\Delta t$</span><span class="slider-val" id="m1-pdt-lbl">20 s</span></div>
+                <input id="m1-pdt" type="range" min="5" max="120" step="1" value="20" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:150px;">
+                <div class="slider-label"><span>Rendimento $\eta$</span><span class="slider-val" id="m1-peta-lbl">75%</span></div>
+                <input id="m1-peta" type="range" min="20" max="100" step="5" value="75" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{útil}}$</span><span class="lab-kpi-val" id="m1-out-putil">—</span><span class="lab-kpi-sub">$mgh/\Delta t$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{total}}$</span><span class="lab-kpi-val" id="m1-out-ptot">—</span><span class="lab-kpi-sub">consumida</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Em cv</span><span class="lab-kpi-val" id="m1-out-cv">—</span><span class="lab-kpi-sub">735,5 W</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Em hp</span><span class="lab-kpi-val" id="m1-out-hp">—</span><span class="lab-kpi-sub">745,7 W</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Energia</span><span class="lab-kpi-val" id="m1-out-kwh">—</span><span class="lab-kpi-sub">kWh consumidos</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Trabalho &amp; Potência</span>
+              <h2 class="card-title">Tração Oblíqua com Dinamômetro ($W = F d \cos\theta$) &amp; Potência Mecânica</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M1</button>
+              <a href="../lab-dados.html?preset=trabalho-const&amp;origem=modulos/m1-trabalho-potencia.html&amp;origemNome=M1%20%E2%80%A2%20Trabalho" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Trabalho) →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> ao rebocar cargas, dimensionar guindastes ou selecionar bombas hidráulicas, a direção da força aplicada altera drasticamente o trabalho útil e o consumo energético (kWh, cv e hp).
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Validar experimentalmente $W = F\,d\,\cos\theta$ e linearizar o gráfico $W \times d$ para obter $F$.</li>
+                <li>Medir a potência mecânica útil ($P = mgh/\Delta t$) e convertê-la para $\text{cv}$ e $\text{hp}$.</li>
+                <li>Bloco de madeira com gancho, dinamômetro digital ou analógico ($10\,\text{N}$) e transferidor.</li>
+                <li>Trena milimetrada, cronômetro digital (ou smartphone) e balança para aferição de massa.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça a massa $m$ do bloco e marque na bancada deslocamentos $d = 0{,}20;\, 0{,}40;\, \dots;\, 1{,}20\,\text{m}$.</li>
+                <li>Com o dinamômetro paralelo à superfície ($\theta = 0^\circ$), puxe o bloco em <strong>velocidade constante</strong> e registre a força média $F$ para cada trecho.</li>
+                <li>Repita para $\theta = 30^\circ$ e $\theta = 60^\circ$ mantendo $d = 1{,}00\,\text{m}$, calculando $F_t = F\cos\theta$ e $W = F_t\cdot d$.</li>
+                <li>Na etapa de potência, ice uma massa conhecida por uma altura $h$ (ou execute o Teste de Margaria na escada), repita $n = 3$ vezes e insira os dados no <strong>Preset Trabalho</strong> do Laboratório de Dados.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$W = F\cdot d\cdot\cos\theta \qquad\text{e}\qquad P_{\text{útil}} = \frac{mgh}{\overline{\Delta t}} \quad\left(1\,\text{cv} = 735{,}5\,\text{W} \;\;|\;\; 1\,\text{hp} = 745{,}7\,\text{W}\right)$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Ângulo $\theta$</th>
+                  <th>Deslocamento $d$ (m)</th>
+                  <th>Força lida $F$ (N)</th>
+                  <th>$F_t = F\cos\theta$ (N)</th>
+                  <th>Trabalho $W$ (J)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}20 \dots 1{,}20$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura em MRU</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$F \cdot 1{,}00$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar c/ inclinação</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$30^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura em MRU</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$F \cdot 0{,}87$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">analisar efeito de $F_y$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$60^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">leitura em MRU</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$F \cdot 0{,}50$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">menor atrito ($N=P-F_y$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Puxar com aceleração</strong> faz o dinamômetro marcar valores acima do necessário para vencer o atrito cinético.</li>
+              <li><strong>Oscilação do ângulo $\theta$</strong> durante o trajeto introduz erro em $\cos\theta$ e na normal $N = P - F\sin\theta$.</li>
+              <li><strong>Resolução do dinamômetro e atrito inicial:</strong> desconsidere o pico do atrito estático ao fazer a leitura média.</li>
+              <li><strong>Discussão:</strong> por que existe um ângulo ótimo que minimiza a força de arraste em uma superfície com atrito? Compare com o trabalho realizado!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M1',
+      titulo: 'Trabalho de uma Força & Potência',
+      resumo: 'Trabalho de força constante (W = F·d·cosθ), trabalho motor/resistente/nulo, casos especiais (repouso, MRU, MCU e normal no elevador), força variável pela área de F×d, experimento de Joule (1 cal = 4,184 J), potência (P = W/Δt = F·v), rendimento, kWh, cv e hp.',
+      equacoes: ['W = F d cosθ', 'W = Área(F × d)', '1 cal = 4,184 J', 'P = W / Δt = F v', 'η = P_útil / P_total', '1 cv = 735,5 W', '1 hp = 745,7 W', '1 kWh = 3,6×10⁶ J'],
+      topicos: ['Força Constante', 'Motor / Resistente / Nulo', 'Força Variável (Área)', 'Experimento de Joule', 'Potência & Rendimento']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m1-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m1-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M1_QUESTOES, storageKey: 'cfis2_m1_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

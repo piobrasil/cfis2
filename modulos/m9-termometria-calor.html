@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M9 — Termometria, Escalas &amp; Propagação de Calor • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m9-termometria-calor.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 4</span><span>›</span><strong>M9 • Termometria &amp; Calor</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=calorimetria&amp;origem=modulos/m9-termometria-calor.html&amp;origemNome=M9%20%E2%80%A2%20Termometria" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 4 • Saggioro (Cap. 8) &amp; Maceti BAE165 (Aula 6.1–6.3, 6.6)</span>
+        <h1 class="tela-titulo">M9 — Termometria, Escalas &amp; Propagação de Calor</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Temperatura, calor e Lei Zero da Termodinâmica, termômetros e propriedade termométrica, escalas Celsius, Fahrenheit e Kelvin (incluindo variações $\Delta T$) e propagação de calor por condução (Lei de Fourier), convecção e irradiação.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Lei Zero &amp; Equilíbrio</span>
+              <h2 class="card-title">Temperatura, Calor &amp; Lei Zero da Termodinâmica</h2>
+              <p class="text-sec">
+                <strong>Temperatura</strong> mede a agitação térmica média das partículas. <strong>Calor</strong> é energia térmica em trânsito espontâneo do corpo mais quente para o mais frio até o <strong>equilíbrio térmico</strong>.
+              </p>
+              <div class="callout callout-primary">
+                <strong>Lei Zero:</strong> se $A$ está em equilíbrio térmico com $B$ e $B$ com $C$, então $A$ e $C$ estão em equilíbrio térmico entre si — fundamentando todo termômetro!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Sem contato direto:</strong> o corpo $B$ (termômetro) funciona como intermediário para comparar $T_A$ e $T_C$.</li><li><strong>Sinal do fluxo:</strong> o calor flui espontaneamente de $T_{\text{maior}}$ para $T_{\text{menor}}$ até $T_A = T_B$.</li><li><strong>Sensação tátil engana:</strong> metais parecem “mais frios” que madeira na mesma sala por causa da maior condutividade térmica $k$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-leizero" title="Clique para percorrer as etapas da Lei Zero">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Lei Zero da Termodinâmica com três corpos A, B e C">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <rect x="28" y="84" width="76" height="58" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.2"/>
+                <text x="66" y="118" text-anchor="middle" font-size="14" font-weight="900" fill="#B91C1C">A</text>
+                <rect x="148" y="28" width="84" height="50" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+                <text x="190" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">B (Termôm.)</text>
+                <rect x="276" y="84" width="76" height="58" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+                <text x="314" y="118" text-anchor="middle" font-size="14" font-weight="900" fill="#15803D">C</text>
+                <g class="svg-step on" data-step="0">
+                  <line x1="104" y1="96" x2="148" y2="62" stroke="#243E6E" stroke-width="2.5" stroke-dasharray="4,3"/>
+                  <text x="114" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">T_A = T_B</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="232" y1="62" x2="276" y2="96" stroke="#243E6E" stroke-width="2.5" stroke-dasharray="4,3"/>
+                  <text x="266" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">T_B = T_C</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="104" y1="126" x2="276" y2="126" stroke="#15803D" stroke-width="3"/>
+                  <rect x="134" y="114" width="112" height="22" rx="5" fill="#F0FDF4" stroke="#15803D"/>
+                  <text x="190" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">⇒ T_A = T_C !</text>
+                </g>
+                <text x="190" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">Equilíbrio térmico: cessa o fluxo líquido de calor</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-leizero">1. Corpos $A$ (quente) e $B$ (termômetro): trocam calor até $T_A = T_B$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-leizero">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m9-leizero">Contato A–B (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A transitividade da Lei Zero torna possível medir temperaturas</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Medição Térmica</span>
+              <h2 class="card-title">Termômetros &amp; Propriedade Termométrica</h2>
+              <p class="text-sec">
+                Todo termômetro associa a temperatura a uma <strong>propriedade física $X$</strong> que varia de forma regular (altura de mercúrio/álcool, resistência elétrica, tensão em termopar ou radiação infravermelha).
+              </p>
+              <div class="latex-block">
+                $$\frac{T - T_1}{T_2 - T_1} = \frac{X - X_1}{X_2 - X_1}$$
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Dois pontos fixos:</strong> calibre $X_1$ (fusão do gelo) e $X_2$ (ebulição da água) sob $1\,\text{atm}$.</li><li><strong>Linearidade:</strong> a fórmula vale quando $X(T)$ é aproximadamente linear no intervalo de operação.</li><li><strong>Equilíbrio antes de ler:</strong> aguarde o termômetro estabilizar com o sistema medido.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-term" title="Clique para percorrer os pontos fixos da coluna termométrica">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Termômetro calibrado em dois pontos fixos">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <rect x="86" y="28" width="24" height="140" rx="12" fill="#F8FAFC" stroke="#334155" stroke-width="2.2"/>
+                <rect id="m9-t-merc" x="92" y="142" width="12" height="24" rx="6" fill="#B91C1C" style="transition:all 0.45s ease;"/>
+                <circle cx="98" cy="174" r="16" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+                <line x1="116" y1="46" x2="152" y2="46" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="3,2"/>
+                <text x="160" y="50" font-size="11" font-weight="800" fill="#B91C1C">X₂ = 24 cm  →  100 °C</text>
+                <line x1="116" y1="94" x2="152" y2="94" stroke="#D97706" stroke-width="1.8" stroke-dasharray="3,2"/>
+                <text x="160" y="98" font-size="11" font-weight="800" fill="#B45309">X = 14 cm   →  50 °C</text>
+                <line x1="116" y1="142" x2="152" y2="142" stroke="#243E6E" stroke-width="1.8" stroke-dasharray="3,2"/>
+                <text x="160" y="146" font-size="11" font-weight="800" fill="#243E6E">X₁ = 4 cm   →  0 °C</text>
+                <text x="235" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">Propriedade linear: +1 cm = +5 °C</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-term">1. Ponto de fusão ($0\,\text{°C}$): altura $X_1 = 4\,\text{cm}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-term">▶ Aquecer bulbo</button>
+                <span class="ilustra-passo-ind" id="ind-m9-term">Fusão (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Escalas lineares permitem interpolar qualquer leitura $X$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Escalas Termométricas</span>
+              <h2 class="card-title">Celsius, Fahrenheit, Kelvin &amp; Variações ($\Delta T$)</h2>
+              <p class="text-sec">
+                A relação geral entre as três escalas mais usadas e suas respectivas <strong>variações de temperatura</strong> é:
+              </p>
+              <div class="latex-block">
+                $$\frac{T_C}{5} = \frac{T_F - 32}{9} = \frac{T_K - 273{,}15}{5} \qquad\text{e}\qquad \Delta T_K = \Delta T_C, \;\; \frac{\Delta T_C}{5} = \frac{\Delta T_F}{9}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Cuidado clássico:</strong> em <em>variações</em> $\Delta T$, <strong>nunca</strong> some $32$ ou $273$! E o kelvin ($\text{K}$) <strong>não</strong> leva símbolo de grau ($^\circ$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Frações equivalentes:</strong> $\frac{T_C}{100} = \frac{T_F - 32}{180} = \frac{T_K - 273{,}15}{100}$. Divida todos os denominadores por $20$.</li><li><strong>Conversões rápidas:</strong> $T_F = 1{,}8\,T_C + 32$ e $T_K = T_C + 273{,}15$.</li><li><strong>Cancelamento em $\Delta T$:</strong> subtraindo dois valores, as constantes $-32$ e $-273{,}15$ desaparecem automaticamente.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-esc" title="Clique para alternar entre zero absoluto, fusão e ebulição">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Comparação entre pontos fixos em °C, °F e K">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <text x="86" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">°C</text>
+                <text x="190" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">°F</text>
+                <text x="294" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">K (SI)</text>
+                <g class="svg-step on" data-step="0">
+                  <rect x="26" y="136" width="328" height="44" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+                  <text x="86" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">−273 °C</text>
+                  <text x="190" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">−460 °F</text>
+                  <text x="294" y="162" text-anchor="middle" font-size="12.5" font-weight="900" fill="#15803D">0 K</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="26" y="90" width="328" height="40" rx="8" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.8"/>
+                  <text x="86" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">0 °C</text>
+                  <text x="190" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">32 °F</text>
+                  <text x="294" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">273 K</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="26" y="44" width="328" height="40" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+                  <text x="86" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">100 °C</text>
+                  <text x="190" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">212 °F</text>
+                  <text x="294" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">373 K</text>
+                </g>
+                <text x="190" y="196" text-anchor="middle" font-size="10.2" font-weight="800" fill="#243E6E">100 divisões (°C e K)  =  180 divisões (°F)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-esc">Zero absoluto: $-273{,}15\,\text{°C} = -459{,}67\,\text{°F} = 0\,\text{K}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-esc">▶ Próximo ponto</button>
+                <span class="ilustra-passo-ind" id="ind-m9-esc">Zero abs. (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A escala Kelvin parte do zero absoluto real ($0\,\text{K}$)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Transferência de Calor</span>
+              <h2 class="card-title">Condução (Fourier), Convecção &amp; Irradiação</h2>
+              <p class="text-sec">
+                O calor se propaga por <strong>condução</strong> (em sólidos), <strong>convecção</strong> (em fluidos) e <strong>irradiação</strong> (ondas eletromagnéticas, inclusive no vácuo). Na condução estacionária vale a <strong>Lei de Fourier</strong>:
+              </p>
+              <div class="latex-block">
+                $$\Phi = \frac{Q}{\Delta t} = \frac{k\,A\,\Delta T}{L} \qquad [\text{W} = \text{J/s}]$$
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Regime estacionário:</strong> a temperatura em cada fatia não muda com o tempo.</li><li><strong>Unidades SI:</strong> $k$ em $\text{W/(m}\cdot\text{K)}$, $A$ em $\text{m}^2$, $L$ em $\text{m}$ e $\Delta T$ em $\text{K}$ (ou $^\circ\text{C}$, pois é variação!).</li><li><strong>Resistência térmica:</strong> $R_{\text{t}} = L/(kA) \implies \Phi = \Delta T / R_{\text{t}}$ (análogo à Lei de Ohm).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-prop" title="Clique para alternar entre condução, convecção e irradiação">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Mecanismos de propagação de calor">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <defs><linearGradient id="m9grad" x1="0" x2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
+                <g class="svg-step on" data-step="0">
+                  <rect x="18" y="34" width="106" height="144" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+                  <text x="71" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">CONDUÇÃO</text>
+                  <rect x="30" y="76" width="82" height="44" rx="5" fill="url(#m9grad)" stroke="#334155"/>
+                  <line x1="42" y1="98" x2="94" y2="98" stroke="#FFFFFF" stroke-width="3"/>
+                  <polygon points="102,98 91,92 91,104" fill="#FFFFFF"/>
+                  <text x="71" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7F1D1D">Φ = kAΔT / L</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="137" y="34" width="106" height="144" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+                  <text x="190" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">CONVECÇÃO</text>
+                  <path d="M164,126 C164,74 216,74 216,126 C216,136 164,136 164,126" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6,4"/>
+                  <text x="190" y="156" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">quente sobe</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="256" y="34" width="106" height="144" rx="8" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.8"/>
+                  <text x="309" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">IRRADIAÇÃO</text>
+                  <circle cx="278" cy="102" r="11" fill="#F59E0B" stroke="#B45309"/>
+                  <path d="M294,94 Q306,86 318,94 T342,94" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+                  <path d="M294,112 Q306,104 318,112 T342,112" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+                  <text x="309" y="156" text-anchor="middle" font-size="9.2" font-weight="700" fill="#243E6E">atua no vácuo</text>
+                </g>
+                <text x="190" y="196" text-anchor="middle" font-size="10.2" font-weight="800" fill="#243E6E">A garrafa térmica bloqueia os 3 mecanismos simultaneamente</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-prop">Condução (Fourier): $\Phi = \dfrac{k A \Delta T}{L}$ — contato direto em sólidos</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-prop">▶ Próximo modo</button>
+                <span class="ilustra-passo-ind" id="ind-m9-prop">Condução (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Somente a irradiação se propaga sem meio material</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (2 BANCADAS COMPLETAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M9">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="escalas">
+            <strong class="lab-sel-tit">1. Termômetros Sincronizados</strong>
+            <span class="lab-sel-sub">°C, °F, K + arraste &amp; pontos fixos</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="conducao">
+            <strong class="lab-sel-tit">2. Condução (Lei de Fourier)</strong>
+            <span class="lab-sel-sub">Materiais, gradiente e fluxo $\Phi$ (W)</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: ESCALAS -->
+          <div class="lab-hero-stage" data-lab-pane="escalas">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m9e-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m9e-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Pontos fixos</span>
+                <button type="button" class="lab-chip" data-m9e-preset="abs">0 K</button>
+                <button type="button" class="lab-chip" data-m9e-preset="m40">−40°</button>
+                <button type="button" class="lab-chip" data-m9e-preset="gelo">Fusão</button>
+                <button type="button" class="lab-chip" data-m9e-preset="corpo">37 °C</button>
+                <button type="button" class="lab-chip" data-m9e-preset="ebul">Ebulição</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m9e-reset">↺ 25 °C</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m9e-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="escalas" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m9-escalas" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m9e-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m9e-desafio-txt" style="font-size:0.88rem;font-weight:600;">Converta a temperatura:</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m9e-chute" class="input-cfis" type="number" step="0.5" placeholder="Valor" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m9e-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m9e-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m9e-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:220px;">
+                <div class="slider-label"><span>Temperatura (ou arraste no termômetro)</span><span class="slider-val" id="m9e-tc-lbl">25,0 °C</span></div>
+                <input id="m9e-tc" type="range" min="-273.15" max="150" step="0.5" value="25" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Celsius</span><span class="lab-kpi-val" id="m9e-out-tc">—</span><span class="lab-kpi-sub">100 divisões</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Fahrenheit</span><span class="lab-kpi-val" id="m9e-out-tf" style="color:var(--amber);">—</span><span class="lab-kpi-sub">180 divisões</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Kelvin (SI)</span><span class="lab-kpi-val" id="m9e-out-tk" style="color:var(--green);">—</span><span class="lab-kpi-sub">escala absoluta</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Referência</span><span class="lab-kpi-val" id="m9e-out-ref" style="font-size:0.96rem;">—</span><span class="lab-kpi-sub">água a 1 atm</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: CONDUÇÃO (FOURIER) -->
+          <div class="lab-hero-stage" data-lab-pane="conducao" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m9c-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m9c-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Material</span>
+                <select id="m9c-mat" class="input-cfis" style="padding:0.28rem 0.55rem;font-size:0.84rem;min-width:140px;">
+                  <option value="cobre">Cobre (k = 400)</option>
+                  <option value="aluminio">Alumínio (k = 200)</option>
+                  <option value="vidro" selected>Vidro (k = 0,80)</option>
+                  <option value="tijolo">Tijolo (k = 0,70)</option>
+                  <option value="isopor">Isopor EPS (k = 0,035)</option>
+                </select>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m9c-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m9c-reset">↺ Padrão</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m9c-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="conducao" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m9-cond" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m9c-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m9c-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule o fluxo de calor $\Phi$ (em watts):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m9c-chute" class="input-cfis" type="number" step="1" placeholder="Φ (W)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m9c-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m9c-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m9c-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>Espessura $L$</span><span class="slider-val" id="m9c-l-lbl">2,0 cm</span></div>
+                <input id="m9c-l" type="range" min="0.4" max="30" step="0.2" value="2" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>Área $A$</span><span class="slider-val" id="m9c-a-lbl">1,00 m²</span></div>
+                <input id="m9c-a" type="range" min="0.1" max="4" step="0.1" value="1" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>$T_1$ (esq.)</span><span class="slider-val" id="m9c-t1-lbl">40 °C</span></div>
+                <input id="m9c-t1" type="range" min="-20" max="150" step="5" value="40" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>$T_2$ (dir.)</span><span class="slider-val" id="m9c-t2-lbl">10 °C</span></div>
+                <input id="m9c-t2" type="range" min="-20" max="150" step="5" value="10" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Condutividade $k$</span><span class="lab-kpi-val" id="m9c-out-k">—</span><span class="lab-kpi-sub">propriedade</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta T = T_1 - T_2$</span><span class="lab-kpi-val" id="m9c-out-dt">—</span><span class="lab-kpi-sub">força motriz</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Resistência $R_{\text{t}}$</span><span class="lab-kpi-val" id="m9c-out-rt">—</span><span class="lab-kpi-sub">$L / (kA)$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Fluxo $\Phi$</span><span class="lab-kpi-val" id="m9c-out-phi" style="color:var(--red);">—</span><span class="lab-kpi-sub">$\text{W} = \text{J/s}$</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Termometria &amp; Condução</span>
+              <h2 class="card-title">Calibração de Termômetro &amp; Comparação de Condutividade Térmica</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M9</button>
+              <a href="../lab-dados.html?preset=calorimetria&amp;origem=modulos/m9-termometria-calor.html&amp;origemNome=M9%20%E2%80%A2%20Termometria" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> aferir curvas de calibração de termômetros e comparar materiais condutores versus isolantes é rotina em laboratórios de metrologia, refrigeração e eficiência energética predial.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Comparar leituras simultâneas em $^\circ\text{C}$, $^\circ\text{F}$ e $\text{K}$ e verificar linearidade de uma haste termométrica.</li>
+                <li>Observar na prática a diferença de fluxo térmico $\Phi$ entre materiais de alto e baixo $k$.</li>
+                <li>Termômetro digital calibrado, termômetro de vidro com álcool sem escala, béqueres com água gelada e quente.</li>
+                <li>Barras/hastes de cobre, alumínio, vidro e madeira/plástico, manteiga ou cera e cronômetro.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Mergulhe os termômetros em gelo fundente ($0\,\text{°C}$) e marque a altura $X_1$ da coluna sem escala.</li>
+                <li>Transfira para água aquecida conhecida (ex.: $60\,\text{°C}$ a $80\,\text{°C}$), aguarde equilíbrio térmico e marque $X_2$.</li>
+                <li>Meça temperaturas intermediárias e compare o valor interpolado $T_{\text{calc}}$ com o termômetro digital.</li>
+                <li>Na etapa de condução, apoie hastes iguais com uma pequena conta de manteiga na ponta sobre água quente e cronometre o tempo de fusão em cada material.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$\frac{T_C - 0}{T_2 - 0} = \frac{X - X_1}{X_2 - X_1} \qquad\text{e}\qquad \Phi = \frac{k\,A\,\Delta T}{L}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>$k$ teórico ($\text{W/m}\cdot\text{K}$)</th>
+                  <th>Tempo de fusão (s)</th>
+                  <th>Classificação</th>
+                  <th>Sensação ao toque</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Cobre</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\approx 400$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">mais rápido</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">Condutor</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">“frio”</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Alumínio</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\approx 200$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">intermediário</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">Condutor</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">“fresco”</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Madeira / Vidro</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}15$–$0{,}80$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">muito lento</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">Isolante</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">“neutro”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Ler antes do equilíbrio térmico</strong> gera erro sistemático (atraso térmico do bulbo).</li>
+              <li><strong>Paralaxe na leitura da coluna</strong> e variação da temperatura da água quente durante o ensaio.</li>
+              <li><strong>Discussão:</strong> por que a barra de cobre funde a manteiga primeiro mesmo estando na mesma fonte quente que o vidro? Relacione com a Lei de Fourier!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M9',
+      titulo: 'Termometria, Escalas & Propagação de Calor',
+      resumo: 'Temperatura e calor, Lei Zero da Termodinâmica e equilíbrio térmico, termômetros e propriedade termométrica, escalas Celsius/Fahrenheit/Kelvin e variações (ΔT_K = ΔT_C, ΔT_C/5 = ΔT_F/9), propagação de calor: condução (Lei de Fourier Φ = kAΔT/L), convecção e irradiação.',
+      equacoes: ['T_C/5 = (T_F−32)/9 = (T_K−273,15)/5', 'ΔT_K = ΔT_C', 'ΔT_C/5 = ΔT_F/9', 'Φ = k·A·ΔT/L', 'R_t = L/(k·A)'],
+      topicos: ['Temperatura, Calor & Lei Zero', 'Termômetros & Calibração', 'Escalas °C, °F, K & ΔT', 'Condução, Convecção & Irradiação']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m9-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m9-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M9_QUESTOES, storageKey: 'cfis2_m9_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

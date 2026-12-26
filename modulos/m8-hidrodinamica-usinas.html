@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M8 — Hidrodinâmica &amp; Usinas de Energia • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m8-hidrodinamica-usinas.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M8 • Hidrodinâmica &amp; Usinas</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m8-hidrodinamica-usinas.html&amp;origemNome=M8%20%E2%80%A2%20Hidrodin%C3%A2mica" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 3 • Saggioro (Cap. 7) &amp; Maceti BAE165 (Aula 5)</span>
+        <h1 class="tela-titulo">M8 — Hidrodinâmica &amp; Usinas de Energia</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Vazão e equação da continuidade, equação de Bernoulli e efeito Venturi, equação de Torricelli para orifícios e conversão de energia dos fluidos em usinas hidrelétricas e termelétricas. Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Conservação de Massa</span>
+              <h2 class="card-title">Vazão &amp; Equação da Continuidade ($Q = A_1 v_1 = A_2 v_2$)</h2>
+              <p class="text-sec">
+                A <strong>vazão volumétrica</strong> $Q = \Delta V/\Delta t = A\cdot v$ mede o volume de fluido que cruza uma seção por segundo. Para um fluido ideal incompressível em regime permanente, o mesmo volume que entra sai:
+              </p>
+              <div class="latex-block">
+                $$Q = A_1 v_1 = A_2 v_2 = \text{cte} \qquad [1\,\text{m}^3/\text{s} = 1.000\,\text{L/s}]$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Atenção à escala:</strong> em tubos circulares, $A = \pi d^2/4$. Reduzir o diâmetro pela metade divide a área por $4$ e <strong>quadruplica</strong> a velocidade!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Hipóteses de fluido ideal:</strong> escoamento permanente, incompressível ($\rho = \text{cte}$), não viscoso e sem vazamentos.</li><li><strong>Conservação de massa:</strong> $\rho A_1 v_1 \Delta t = \rho A_2 v_2 \Delta t$. Cancelando $\rho$ e $\Delta t$, resulta $A_1 v_1 = A_2 v_2$.</li><li><strong>Ramificações:</strong> em $n$ ramos iguais de área $A_c$, a soma conserva a vazão ($A_1 v_1 = n A_c v_c$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-cont" title="Clique para percorrer as etapas da Continuidade">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Tubo com estreitamento ilustrando continuidade">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <path d="M24,44 L132,44 C172,44 182,78 220,78 L356,78 L356,134 L220,134 C182,134 172,168 132,168 L24,168 Z" fill="#E0F2FE" stroke="#243E6E" stroke-width="2.4"/>
+                <g class="svg-step on" data-step="0">
+                  <ellipse cx="78" cy="106" rx="11" ry="62" fill="rgba(36,62,110,0.16)" stroke="#243E6E" stroke-width="2" stroke-dasharray="4,3"/>
+                  <line x1="78" y1="106" x2="128" y2="106" stroke="#243E6E" stroke-width="3.2"/>
+                  <polygon points="134,106 123,100 123,112" fill="#243E6E"/>
+                  <text x="104" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">v₁</text>
+                  <text x="78" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">A₁ (larga)</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <ellipse cx="272" cy="106" rx="7" ry="28" fill="rgba(21,128,61,0.22)" stroke="#15803D" stroke-width="2" stroke-dasharray="4,3"/>
+                  <line x1="272" y1="106" x2="344" y2="106" stroke="#15803D" stroke-width="3.2"/>
+                  <polygon points="350,106 339,100 339,112" fill="#15803D"/>
+                  <text x="310" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">v₂ ≫ v₁</text>
+                  <text x="272" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">A₂ (estreita)</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="82" y="178" width="216" height="22" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.3"/>
+                  <text x="190" y="193" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Q = A₁ · v₁ = A₂ · v₂ = constante</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-cont">1. Entrada larga: área $A_1$ e velocidade $v_1$ ($Q = A_1 v_1$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-cont">▶ Avançar etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-cont">Seção 1 (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Menor área transversal exige maior velocidade do fluido</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Conservação de Energia</span>
+              <h2 class="card-title">Equação de Bernoulli &amp; Efeito Venturi</h2>
+              <p class="text-sec">
+                Ao longo de uma linha de corrente em escoamento ideal, a soma das pressões estática, dinâmica e hidrostática permanece constante:
+              </p>
+              <div class="latex-block">
+                $$p + \frac{1}{2}\rho v^2 + \rho g h = \text{cte}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Efeito Venturi ($h = \text{cte}$):</strong> quando o fluido acelera no estreitamento, sua energia cinética sobe às custas da pressão estática — por isso $p_2 &lt; p_1$ e a coluna manométrica cai!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Origem energética:</strong> aplica o Teorema Trabalho–Energia Cinética ao fluido entre duas seções e divide tudo por $\Delta V$.</li><li><strong>Mesma unidade (Pa):</strong> $p$, $\frac{1}{2}\rho v^2$ e $\rho g h$ equivalem a energia por unidade de volume ($\text{J/m}^3$).</li><li><strong>Recuperação estática:</strong> com $v_1 = v_2 = 0$, a equação reduz-se ao Teorema de Stevin ($p_1 + \rho gh_1 = p_2 + \rho gh_2$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-bern" title="Clique para aumentar a vazão e observar o efeito Venturi">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Tubo de Venturi com colunas manométricas animadas">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- Manômetro 1 -->
+                <rect x="82" y="26" width="18" height="82" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+                <rect id="m8-b-col1" x="84" y="40" width="14" height="68" fill="#38BDF8" style="transition:all 0.45s ease;"/>
+                <text x="91" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">p₁</text>
+                <!-- Manômetro 2 (garganta) -->
+                <rect x="181" y="26" width="18" height="96" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+                <rect id="m8-b-col2" x="183" y="40" width="14" height="68" fill="#38BDF8" style="transition:all 0.45s ease;"/>
+                <text x="190" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">p₂</text>
+                <!-- Tubo Venturi -->
+                <path d="M24,106 L122,106 C148,106 156,122 181,122 L199,122 C224,122 232,106 258,106 L356,106 L356,174 L258,174 C232,174 224,158 199,158 L181,158 C156,158 148,174 122,174 L24,174 Z" fill="#E0F2FE" stroke="#243E6E" stroke-width="2.4"/>
+                <g class="svg-step on" data-step="0">
+                  <text x="296" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">v = 0 (Stevin)</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="252" y1="140" x2="310" y2="140" stroke="#15803D" stroke-width="3"/>
+                  <polygon points="316,140 306,134 306,146" fill="#15803D"/>
+                  <text x="190" y="144" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">p₂ &lt; p₁</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="150" y1="140" x2="224" y2="140" stroke="#15803D" stroke-width="3.6"/>
+                  <polygon points="230,140 220,134 220,146" fill="#15803D"/>
+                  <text x="190" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Δp = ½ρ(v₂² − v₁²)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-bern">1. Fluido parado ($v=0$): colunas niveladas (Teorema de Stevin)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-bern">▶ Acelerar fluido</button>
+                <span class="ilustra-passo-ind" id="ind-m8-bern">Estático (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Quanto maior a velocidade na garganta, menor a pressão estática</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Aplicação de Bernoulli</span>
+              <h2 class="card-title">Equação de Torricelli para Orifícios ($v = \sqrt{2gh}$)</h2>
+              <p class="text-sec">
+                Em um reservatório largo aberto à atmosfera com um pequeno furo à profundidade $h$ abaixo da superfície livre, a velocidade ideal de saída é idêntica à de queda livre:
+              </p>
+              <div class="latex-block">
+                $$v = \sqrt{2gh} \qquad\text{e}\qquad x = 2\sqrt{h(H - h)}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Alcance máximo:</strong> o jato horizontal vai mais longe quando o furo está exatamente na metade da altura ($h = H/2$), atingindo $x_{\max} = H$!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condições:</strong> topo aberto ($p_1 = p_{\text{atm}}$), furo muito menor que a superfície ($A_1 \gg A_2 \implies v_1 \approx 0$) e viscosidade desprezível.</li><li><strong>Profundidade certa:</strong> use $h$ medido da <em>superfície livre até o furo</em> (e não do chão até o furo!).</li><li><strong>Simetria:</strong> furos a $h$ e a $H - h$ atingem exatamente o mesmo ponto no solo.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-torr" title="Clique para alternar a posição do furo no reservatório">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Reservatório com jato parabólico de Torricelli">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <rect x="34" y="34" width="84" height="148" fill="#BAE6FD" stroke="#243E6E" stroke-width="2.4"/>
+                <line x1="20" y1="182" x2="358" y2="182" stroke="#334155" stroke-width="2.4"/>
+                <text x="76" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">p_atm (aberto)</text>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="118" cy="64" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+                  <path d="M118,64 Q194,64 236,182" fill="none" stroke="#D97706" stroke-width="3.2"/>
+                  <text x="236" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">h = 0,2H → x = 0,8H</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="118" cy="108" r="4" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+                  <path d="M118,108 Q210,108 266,182" fill="none" stroke="#15803D" stroke-width="3.6"/>
+                  <text x="266" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">h = H/2 → x_máx = H!</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="118" cy="152" r="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+                  <path d="M118,152 Q188,152 236,182" fill="none" stroke="#B91C1C" stroke-width="3.2"/>
+                  <text x="236" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">h = 0,8H → x = 0,8H</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-torr">1. Furo raso ($h = 0{,}2H$): sai devagar, mas cai por mais tempo → $x = 0{,}8H$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-torr">▶ Mudar furo</button>
+                <span class="ilustra-passo-ind" id="ind-m8-torr">Furo raso (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Furos simétricos atingem o mesmo alcance; $h = H/2$ maximiza $x$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Usinas de Energia</span>
+              <h2 class="card-title">A Energia é Fluida: Hidrelétricas &amp; Termelétricas</h2>
+              <p class="text-sec">
+                Em uma <strong>usina hidrelétrica</strong>, a queda de uma vazão $Q$ por um desnível $H$ aciona turbinas acopladas a geradores elétricos com alto rendimento ($\eta \approx 85\%$–$92\%$):
+              </p>
+              <div class="latex-block">
+                $$P = \eta\,\rho\,g\,Q\,H \qquad [\text{W}]$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Contraste com termelétricas:</strong> ciclos a vapor/gás respeitam limites termodinâmicos ($\eta \approx 30\%$–$45\%$ em usinas convencionais), rejeitando a maior parte da energia como calor!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Potência potencial:</strong> $P_{\text{bruta}} = mgh/\Delta t = \rho g (V/\Delta t) H = \rho g Q H$.</li><li><strong>Rendimento global:</strong> multiplique por $\eta$ em decimal ($0{,}85$ para $85\%$).</li><li><strong>Unidades SI:</strong> $\rho$ em $\text{kg/m}^3$, $Q$ em $\text{m}^3/\text{s}$, $H$ em $\text{m}$ resultam em $P$ em $\text{W}$ (divida por $10^6$ para $\text{MW}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-usina" title="Clique para percorrer a conversão de energia na hidrelétrica">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Esquema simplificado de usina hidrelétrica">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <g class="svg-step on" data-step="0">
+                  <rect x="20" y="42" width="110" height="74" fill="#38BDF8" opacity="0.65"/>
+                  <text x="75" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">Água (Q, H)</text>
+                  <polygon points="130,36 154,36 170,168 122,168" fill="#64748B"/>
+                  <line x1="112" y1="42" x2="112" y2="152" stroke="#B91C1C" stroke-width="2" stroke-dasharray="3,3"/>
+                  <text x="104" y="106" text-anchor="end" font-size="11" font-weight="800" fill="#B91C1C">H</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="138" y1="86" x2="224" y2="148" stroke="#0284C7" stroke-width="14" stroke-linecap="round"/>
+                  <rect x="208" y="112" width="76" height="58" rx="8" fill="#EEF2F9" stroke="#243E6E" stroke-width="2"/>
+                  <circle cx="234" cy="146" r="14" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+                  <text x="234" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">Turbina</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="256" y="124" width="22" height="22" rx="4" fill="#243E6E"/>
+                  <line x1="267" y1="124" x2="267" y2="68" stroke="#15803D" stroke-width="3"/>
+                  <line x1="267" y1="68" x2="344" y2="68" stroke="#15803D" stroke-width="3"/>
+                  <polygon points="350,68 338,62 338,74" fill="#15803D"/>
+                  <text x="312" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">P = ηρgQH</text>
+                  <text x="312" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">η ≈ 85–92%</text>
+                </g>
+                <text x="190" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">Ep (água) → Ec (duto) → Mecânica (turbina) → Elétrica</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-usina">1. Queda $H$ e vazão $Q$: energia potencial $P_{\text{hid}} = \rho g Q H$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-usina">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-usina">Barragem (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Energia gravitacional dos rios convertida com altíssimo rendimento</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS COMPLETAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M8">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="venturi">
+            <strong class="lab-sel-tit">1. Tubo de Venturi</strong>
+            <span class="lab-sel-sub">Partículas + manômetros ($p_1 &gt; p_2$)</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="torricelli">
+            <strong class="lab-sel-tit">2. Torricelli &amp; Jato</strong>
+            <span class="lab-sel-sub">$v = \sqrt{2gh}$ + alcance máx. $H/2$</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="usina">
+            <strong class="lab-sel-tit">3. Usina Hidrelétrica</strong>
+            <span class="lab-sel-sub">$P = \eta\rho gQH$ + MW &amp; casas</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: VENTURI -->
+          <div class="lab-hero-stage" data-lab-pane="venturi">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m8v-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m8v-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m8v-preset="suave">Suave</button>
+                <button type="button" class="lab-chip" data-m8v-preset="forte">Garganta forte</button>
+                <button type="button" class="lab-chip" data-m8v-preset="cavit">Cavitação</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m8v-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8v-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8v-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="venturi" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m8-venturi" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m8v-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m8v-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule $p_2$ na garganta (kPa):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m8v-chute" class="input-cfis" type="number" step="0.5" placeholder="p₂ (kPa)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m8v-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m8v-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m8v-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Vazão $Q$</span><span class="slider-val" id="m8v-q-lbl">45 L/s</span></div>
+                <input id="m8v-q" type="range" min="10" max="100" step="1" value="45" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Diâmetro garganta $d_2$</span><span class="slider-val" id="m8v-d2-lbl">11,0 cm</span></div>
+                <input id="m8v-d2" type="range" min="7" max="18" step="0.5" value="11" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Pressão entrada $p_1$</span><span class="slider-val" id="m8v-p1-lbl">180 kPa</span></div>
+                <input id="m8v-p1" type="range" min="100" max="250" step="5" value="180" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_1$ (entrada)</span><span class="lab-kpi-val" id="m8v-out-v1">—</span><span class="lab-kpi-sub">$d_1 = 20$ cm</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_2$ (garganta)</span><span class="lab-kpi-val" id="m8v-out-v2" style="color:var(--green);">—</span><span class="lab-kpi-sub">continuidade</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Razão $v_2/v_1$</span><span class="lab-kpi-val" id="m8v-out-ratio">—</span><span class="lab-kpi-sub">$(d_1/d_2)^2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Queda $\Delta p$</span><span class="lab-kpi-val" id="m8v-out-dp">—</span><span class="lab-kpi-sub">$\frac{1}{2}\rho(v_2^2-v_1^2)$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$p_2$ (garganta)</span><span class="lab-kpi-val" id="m8v-out-p2">—</span><span class="lab-kpi-sub">estática</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: TORRICELLI -->
+          <div class="lab-hero-stage" data-lab-pane="torricelli" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m8t-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m8t-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Orifício</span>
+                <button type="button" class="lab-chip" data-m8t-preset="raso">Raso (0,2H)</button>
+                <button type="button" class="lab-chip" data-m8t-preset="max">Máximo (H/2)</button>
+                <button type="button" class="lab-chip" data-m8t-preset="fundo">Fundo (0,8H)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m8t-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8t-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8t-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="torricelli" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m8-torr" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m8t-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m8t-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a velocidade $v$ do jato (m/s):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m8t-chute" class="input-cfis" type="number" step="0.1" placeholder="v (m/s)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m8t-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m8t-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m8t-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Altura total $H$</span><span class="slider-val" id="m8t-htot-lbl">8,0 m</span></div>
+                <input id="m8t-htot" type="range" min="4" max="12" step="0.5" value="8" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Profundidade do furo $h$</span><span class="slider-val" id="m8t-h-lbl">4,0 m</span></div>
+                <input id="m8t-h" type="range" min="0.5" max="7.5" step="0.1" value="4" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v = \sqrt{2gh}$</span><span class="lab-kpi-val" id="m8t-out-v">—</span><span class="lab-kpi-sub">saída do jato</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Queda $y = H-h$</span><span class="lab-kpi-val" id="m8t-out-y">—</span><span class="lab-kpi-sub">altura até o chão</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Tempo de voo</span><span class="lab-kpi-val" id="m8t-out-t">—</span><span class="lab-kpi-sub">$\sqrt{2y/g}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Alcance $x$</span><span class="lab-kpi-val" id="m8t-out-x" style="color:var(--green);">—</span><span class="lab-kpi-sub">$2\sqrt{h(H-h)}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$x_{\max}$</span><span class="lab-kpi-val" id="m8t-out-xmax">—</span><span class="lab-kpi-sub">em $h = H/2$</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: USINA HIDRELÉTRICA -->
+          <div class="lab-hero-stage" data-lab-pane="usina" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m8u-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m8u-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Usinas</span>
+                <button type="button" class="lab-chip" data-m8u-preset="pch">PCH Rural</button>
+                <button type="button" class="lab-chip" data-m8u-preset="media">Médio Porte</button>
+                <button type="button" class="lab-chip" data-m8u-preset="itaipu">1 Unidade Itaipu</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m8u-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8u-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m8u-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="usina" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m8-usina" style="width:100%;height:375px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m8u-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m8u-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a potência elétrica útil (MW):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m8u-chute" class="input-cfis" type="number" step="0.5" placeholder="P (MW)" style="width:110px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m8u-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m8u-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m8u-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Vazão turbinada $Q$</span><span class="slider-val" id="m8u-q-lbl">150 m³/s</span></div>
+                <input id="m8u-q" type="range" min="10" max="700" step="5" value="150" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Queda útil $H$</span><span class="slider-val" id="m8u-h-lbl">80 m</span></div>
+                <input id="m8u-h" type="range" min="10" max="150" step="2" value="80" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:170px;">
+                <div class="slider-label"><span>Rendimento global $\eta$</span><span class="slider-val" id="m8u-eta-lbl">85%</span></div>
+                <input id="m8u-eta" type="range" min="50" max="95" step="1" value="85" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{bruta}}$</span><span class="lab-kpi-val" id="m8u-out-pbruta">—</span><span class="lab-kpi-sub">$\rho g Q H$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$P_{\text{elétrica}}$</span><span class="lab-kpi-val" id="m8u-out-putil" style="color:var(--green);">—</span><span class="lab-kpi-sub">$\eta \rho g Q H$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Residências</span><span class="lab-kpi-val" id="m8u-out-casas">—</span><span class="lab-kpi-sub">0,5 kW/casa</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Termelétrica equiv.</span><span class="lab-kpi-val" id="m8u-out-term" style="color:var(--red);">—</span><span class="lab-kpi-sub">combustível ($\eta=35\%$)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Hidrodinâmica</span>
+              <h2 class="card-title">Equação de Torricelli ($v = \sqrt{2gh}$) &amp; Vazão Experimental</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M8</button>
+              <a href="../lab-dados.html?preset=stevin&amp;origem=modulos/m8-hidrodinamica-usinas.html&amp;origemNome=M8%20%E2%80%A2%20Hidrodin%C3%A2mica" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> ensaios de vazão e alcance em orifícios validam a equação de Bernoulli/Torricelli e permitem determinar o <em>coeficiente de descarga</em> $C_d$ real de válvulas, vertedouros e tubulações industriais.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Medir experimentalmente a vazão $Q = V/\Delta t$ e o alcance horizontal $x$ de um jato lateral.</li>
+                <li>Verificar que o alcance máximo ocorre em $h \approx H/2$ e estimar o fator real de perda por atrito.</li>
+                <li>Garrafa PET cilíndrica ou tubo de Torricelli com 3 furos laterais vedáveis (20%, 50% e 80% de $H$).</li>
+                <li>Trena, proveta graduada ($1\,\text{L}$), bandeja coletora e cronômetro digital.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça a altura total da coluna d’água $H$ e as profundidades $h_1, h_2, h_3$ de cada orifício abaixo da superfície.</li>
+                <li>Com o recipiente mantido em nível constante (ou logo nos primeiros segundos), abra um furo de cada vez e meça o alcance horizontal $x$ na bandeja.</li>
+                <li>Repita $n = 3$ leituras por furo e compare $x_{\text{exp}}$ com o valor teórico $x_{\text{teo}} = 2\sqrt{h(H-h)}$.</li>
+                <li>Colete $500\,\text{mL}$ com proveta e cronômetro para calcular a vazão real $Q_{\text{exp}} = V/\overline{\Delta t}$ e comparar com $Q_{\text{teo}} = A_{\text{furo}}\sqrt{2gh}$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$v_{\text{teo}} = \sqrt{2gh} \qquad x_{\text{teo}} = 2\sqrt{h(H-h)} \qquad C_d = \frac{Q_{\text{exp}}}{Q_{\text{teo}}}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Orifício</th>
+                  <th>Profundidade $h$ (m)</th>
+                  <th>$x_{\text{teo}}$ (m)</th>
+                  <th>$\overline{x}_{\text{exp}}$ (m)</th>
+                  <th>$x_{\text{exp}}/x_{\text{teo}}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Superior</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}20\,H$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}80\,H$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">medir 3×</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~0,85–0,95</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Central</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}50\,H$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00\,H$ (máx)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">medir 3×</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~0,85–0,95</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Inferior</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}80\,H$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}80\,H$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">medir 3×</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">~0,85–0,95</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Tampa fechada:</strong> se a garrafa estiver tampada, a depressão do ar acima da água freia ou interrompe o jato!</li>
+              <li><strong>Contração da veia fluida e atrito na borda:</strong> explicam por que $Q_{\text{exp}}$ é menor que $Q_{\text{teo}}$ ($C_d \approx 0{,}62$ em furos de borda viva).</li>
+              <li><strong>Queda do nível $H$ durante a medida:</strong> alterando $h$, reduz $v$ instantaneamente — registre logo no início ou reponha água continuamente.</li>
+              <li><strong>Discussão:</strong> como a perda de carga hidráulica afeta também os dutos forçados de uma usina hidrelétrica?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M8',
+      titulo: 'Hidrodinâmica & Usinas de Energia',
+      resumo: 'Vazão volumétrica (Q = A·v), Equação da Continuidade (A₁v₁ = A₂v₂), Equação de Bernoulli e efeito Venturi (p + ½ρv² + ρgh = cte), Equação de Torricelli (v = √2gh, alcance máximo em h = H/2) e usinas hidrelétricas e termelétricas (P = ηρgQH).',
+      equacoes: ['Q = ΔV/Δt = A·v', 'A₁v₁ = A₂v₂', 'p + ½ρv² + ρgh = cte', 'v = √(2gh)', 'x = 2√(h(H−h))', 'P = ηρgQH'],
+      topicos: ['Vazão & Continuidade', 'Bernoulli & Venturi', 'Torricelli & Alcance', 'Usinas Hidrelétricas & Termelétricas']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m8-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m8-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M8_QUESTOES, storageKey: 'cfis2_m8_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

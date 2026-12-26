@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M11 — Dilatação Térmica de Sólidos e Líquidos • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m11-dilatacao.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 4</span><span>›</span><strong>M11 • Dilatação Térmica</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=dilatacao&amp;origem=modulos/m11-dilatacao.html&amp;origemNome=M11%20%E2%80%A2%20Dilata%C3%A7%C3%A3o" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 4 • Saggioro (Cap. 10) &amp; Maceti (BAE165, Aula 6.6–6.7)</span>
+        <h1 class="tela-titulo">M11 — Dilatação Térmica de Sólidos e Líquidos</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Dilatação linear e lâminas bimetálicas ($\Delta L = L_0\alpha\Delta T$), dilatação superficial e furos ($\beta = 2\alpha$), volumétrica de sólidos ($\gamma = 3\alpha$), dilatação de líquidos ($\Delta V_{\text{real}} = \Delta V_{\text{ap}} + \Delta V_{\text{recip}}$) e anomalia da água ($0\,\text{°C}$ a $4\,\text{°C}$). Clique nas ilustrações para animar e nos cartões <em>Exemplo resolvido / Desafio</em> para praticar.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS + EXDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Dilatação Linear</span>
+              <h2 class="card-title">Dilatação Linear &amp; Lâminas Bimetálicas ($\Delta L = L_0 \alpha \Delta T$)</h2>
+              <p class="text-sec">
+                Ao aquecer uma barra sólida, a amplitude média de vibração dos átomos aumenta e a distância média entre eles cresce. O alongamento $\Delta L$ é proporcional ao comprimento inicial $L_0$, à variação de temperatura $\Delta T$ e ao coeficiente linear $\alpha$ do material.
+              </p>
+              <div class="latex-block">
+                $$\Delta L = L_0\,\alpha\,\Delta T \qquad \text{e} \qquad L = L_0\,(1 + \alpha\,\Delta T)$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Lâmina bimetálica (termostatos):</strong> ao unir dois metais diferentes ($\alpha_2 &gt; \alpha_1$) e <em>aquecer</em>, a lâmina curva em direção ao metal de <strong>menor $\alpha$</strong> (o maior fica por fora). Ao <em>resfriar</em>, inverte!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Unidades consistentes:</strong> $\alpha$ tem unidade $^\circ\text{C}^{-1}$ (ou $\text{K}^{-1}$); logo $\Delta L$ sai automaticamente na <em>mesma</em> unidade de $L_0$ (m, cm ou mm).</li><li><strong>Sinal de $\Delta T$:</strong> aquecimento ($\Delta T &gt; 0$) provoca expansão ($\Delta L &gt; 0$); resfriamento ($\Delta T &lt; 0$) provoca contração ($\Delta L &lt; 0$).</li><li><strong>Juntas de dilatação:</strong> pontes, viadutos e trilhos deixam folgas $\ge \Delta L_{\max}$ para evitar flambagem e trincas térmicas.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-lin" title="Clique para aquecer ou resfriar a lâmina bimetálica">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Lâmina bimetálica encurvando ao aquecer e resfriar">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <text x="190" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Aço (α = 12×10⁻⁶) em cima • Cobre (α = 17×10⁻⁶) embaixo</text>
+                <!-- Engaste esquerdo -->
+                <rect x="34" y="72" width="22" height="68" rx="4" fill="#334155"/>
+                <!-- Estado 0: reta -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="56" y="92" width="268" height="14" rx="2" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/>
+                  <rect x="56" y="106" width="268" height="14" rx="2" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+                  <text x="190" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">ΔT = 0 °C (reta)</text>
+                </g>
+                <!-- Estado 1: aquecida (curva para cima — cobre fora!) -->
+                <g class="svg-step dim" data-step="1">
+                  <path d="M56,92 Q200,82 320,42 L324,55 Q204,98 56,106 Z" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/>
+                  <path d="M56,106 Q204,98 324,55 L329,68 Q208,113 56,120 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+                  <text x="235" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Aquecida: curva p/ aço (cobre dilata +)</text>
+                </g>
+                <!-- Estado 2: resfriada (curva para baixo — cobre encolhe +!) -->
+                <g class="svg-step dim" data-step="2">
+                  <path d="M56,92 Q204,100 326,144 L321,156 Q200,114 56,106 Z" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/>
+                  <path d="M56,106 Q200,114 321,156 L316,168 Q196,128 56,120 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+                  <text x="190" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369A1">Resfriada: curva p/ cobre (cobre encolhe +)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-lin">1. Temperatura ambiente ($\Delta T = 0$): $L_{\text{aço}} = L_{\text{cobre}}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-lin">▶ Alterar ΔT</button>
+                <span class="ilustra-passo-ind" id="ind-m11-lin">Reta (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Ao aquecer, o metal de maior $\alpha$ fica sempre no lado externo (convexo)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Dilatação Superficial</span>
+              <h2 class="card-title">Dilatação Superficial &amp; Furos ($\beta = 2\alpha$)</h2>
+              <p class="text-sec">
+                Em chapas finas isotrópicas, o comprimento e a largura dilatam juntos. Desprezando o termo minúsculo $(\alpha\Delta T)^2$, obtemos o coeficiente superficial $\beta \approx 2\alpha$.
+              </p>
+              <div class="latex-block">
+                $$\Delta A = A_0\,\beta\,\Delta T \qquad \text{com} \qquad \beta \approx 2\alpha$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>O furo dilata junto!</strong> Ao aquecer uma chapa com um furo (ou um anel), o furo <em>aumenta</em> exatamente como se fosse preenchido pelo mesmo material da chapa — é como dar um zoom fotográfico na peça inteira!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Dedução algébrica:</strong> $A = L_0(1+\alpha\Delta T)\cdot W_0(1+\alpha\Delta T) = A_0(1 + 2\alpha\Delta T + \alpha^2\Delta T^2)$.</li><li><strong>Aproximação linear:</strong> como $\alpha \sim 10^{-5}\,\text{°C}^{-1}$, o termo $\alpha^2\Delta T^2 \sim 10^{-6}$ é desprezível frente a $2\alpha\Delta T \sim 10^{-3}$.</li><li><strong>Engenharia (ajuste por interferência):</strong> mecânicos aquecem rolamentos ou anéis para ampliar seu furo interno e encaixá-los firmemente sobre eixos!</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-sup" title="Clique para aquecer a chapa com furo e observar a expansão homogênea">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Chapa com furo dilatando homogeneamente ao aquecer">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <text x="190" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Dilatação isotrópica: zoom fotográfico uniforme</text>
+                <!-- Referência original -->
+                <rect x="115" y="48" width="150" height="114" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <circle cx="190" cy="105" r="28" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <!-- Chapa móvel -->
+                <g id="m11-s-plate" style="transition:transform 0.55s ease;transform-origin:190px 105px;">
+                  <rect x="115" y="48" width="150" height="114" rx="8" fill="#CBD5E1" stroke="#243E6E" stroke-width="2.4"/>
+                  <circle cx="190" cy="105" r="28" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.4"/>
+                </g>
+                <!-- Setas radiais (visíveis quando aquecida) -->
+                <g class="svg-step dim" data-step="1">
+                  <line x1="190" y1="74" x2="190" y2="62" stroke="#B91C1C" stroke-width="2.2"/><polygon points="190,57 186,65 194,65" fill="#B91C1C"/>
+                  <line x1="190" y1="136" x2="190" y2="148" stroke="#B91C1C" stroke-width="2.2"/><polygon points="190,153 186,145 194,145" fill="#B91C1C"/>
+                  <line x1="158" y1="105" x2="146" y2="105" stroke="#B91C1C" stroke-width="2.2"/><polygon points="141,105 149,101 149,109" fill="#B91C1C"/>
+                  <line x1="222" y1="105" x2="234" y2="105" stroke="#B91C1C" stroke-width="2.2"/><polygon points="239,105 231,101 231,109" fill="#B91C1C"/>
+                </g>
+                <text id="m11-s-lbl" x="190" y="188" text-anchor="middle" font-size="10.8" font-weight="800" fill="#243E6E">Estado inicial: A_furo = A₀</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-sup">1. Chapa à temperatura inicial ($\Delta T = 0$): referência tracejada</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-sup">▶ Aquecer chapa</button>
+                <span class="ilustra-passo-ind" id="ind-m11-sup">Inicial (1/2)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O diâmetro interno do furo <em>cresce</em> na mesma razão que as bordas externas</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Dilatação Volumétrica</span>
+              <h2 class="card-title">Dilatação Volumétrica de Sólidos ($\gamma = 3\alpha$)</h2>
+              <p class="text-sec">
+                Em corpos tridimensionais (blocos, tanques, esferas e cavidades internas), as três dimensões ($x, y, z$) dilatam simultaneamente, gerando o coeficiente volumétrico $\gamma \approx 3\alpha$.
+              </p>
+              <div class="latex-block">
+                $$\Delta V = V_0\,\gamma\,\Delta T \qquad \text{com} \qquad \gamma \approx 3\alpha$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Relação universal para sólidos isotrópicos:</strong> $\dfrac{\alpha}{1} = \dfrac{\beta}{2} = \dfrac{\gamma}{3}$. Além disso, o volume <em>interno</em> de um frasco vazio dilata como se fosse sólido maciço!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Expansão cúbica:</strong> $V = V_0(1+\alpha\Delta T)^3 = V_0(1 + 3\alpha\Delta T + 3\alpha^2\Delta T^2 + \alpha^3\Delta T^3)$.</li><li><strong>Truncamento de 1ª ordem:</strong> desprezando termos em $\alpha^2$ e $\alpha^3$, temos $\Delta V = V_0(3\alpha)\Delta T$.</li><li><strong>Efeito na densidade:</strong> como a massa $m$ é constante e $V$ aumenta ao aquecer, a densidade $\rho = m/V$ <em>diminui</em>: $\rho \approx \rho_0/(1 + \gamma\Delta T)$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-vol" title="Clique para alternar entre as proporções 1D (α), 2D (β = 2α) e 3D (γ = 3α)">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Comparação 1D, 2D e 3D dos coeficientes alfa, beta e gama">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <!-- 1D -->
+                <g class="svg-step on" data-step="0">
+                  <rect x="20" y="34" width="102" height="130" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.2"/>
+                  <text x="71" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">1D • Linear</text>
+                  <line x1="36" y1="100" x2="94" y2="100" stroke="#243E6E" stroke-width="8" stroke-linecap="round"/>
+                  <line x1="94" y1="100" x2="109" y2="100" stroke="#D97706" stroke-width="8" stroke-linecap="round"/>
+                  <text x="71" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#243E6E">α</text>
+                  <text x="71" y="154" text-anchor="middle" font-size="9.2" fill="#475569">ΔL = L₀ α ΔT</text>
+                </g>
+                <!-- 2D -->
+                <g class="svg-step dim" data-step="1">
+                  <rect x="139" y="34" width="102" height="130" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+                  <text x="190" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">2D • Área</text>
+                  <rect x="160" y="74" width="60" height="44" rx="4" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+                  <rect x="160" y="74" width="48" height="34" rx="3" fill="#FFFFFF" stroke="#243E6E" stroke-width="1.6"/>
+                  <text x="190" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#B45309">β = 2α</text>
+                  <text x="190" y="154" text-anchor="middle" font-size="9.2" fill="#475569">ΔA = A₀ β ΔT</text>
+                </g>
+                <!-- 3D -->
+                <g class="svg-step dim" data-step="2">
+                  <rect x="258" y="34" width="102" height="130" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.2"/>
+                  <text x="309" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">3D • Volume</text>
+                  <polygon points="282,86 312,72 338,84 308,98" fill="#86EFAC" stroke="#15803D" stroke-width="1.6"/>
+                  <polygon points="282,86 308,98 308,124 282,112" fill="#4ADE80" stroke="#15803D" stroke-width="1.6"/>
+                  <polygon points="308,98 338,84 338,110 308,124" fill="#22C55E" stroke="#15803D" stroke-width="1.6"/>
+                  <text x="309" y="140" text-anchor="middle" font-size="12" font-weight="900" fill="#15803D">γ = 3α</text>
+                  <text x="309" y="154" text-anchor="middle" font-size="9.2" fill="#475569">ΔV = V₀ γ ΔT</text>
+                </g>
+                <text x="190" y="189" text-anchor="middle" font-size="10.8" font-weight="800" fill="#243E6E">Proporção de ouro: α / 1 = β / 2 = γ / 3</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-vol">1D: $\Delta L = L_0\,\alpha\,\Delta T$ (fios, barras, trilhos, pontes)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-vol">▶ Próxima dimensão</button>
+                <span class="ilustra-passo-ind" id="ind-m11-vol">1D (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Cada dimensão adicional soma um fator $\alpha$ ao coeficiente</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Líquidos &amp; Anomalia da Água</span>
+              <h2 class="card-title">Dilatação de Líquidos &amp; Anomalia da Água (0–4 °C)</h2>
+              <p class="text-sec">
+                Líquidos sempre são aquecidos dentro de um recipiente que também dilata. Por isso, o volume que parece subir (ou transborda) é a <strong>dilatação aparente</strong>, menor que a dilatação real do líquido.
+              </p>
+              <div class="latex-block">
+                $$\Delta V_{\text{real}} = \Delta V_{\text{aparente}} + \Delta V_{\text{recipiente}} \qquad (\gamma_{\text{real}} = \gamma_{\text{ap}} + \gamma_{\text{recip}})$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Anomalia da água ($0\,\text{°C}$ a $4\,\text{°C}$):</strong> ao aquecer de $0$ a $4\,\text{°C}$, a água <em>contrai</em> (sua densidade é <strong>máxima em $4\,\text{°C}$</strong>!). Acima de $4\,\text{°C}$ ela volta a dilatar normalmente — fenômeno que salva a vida em lagos congelados!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Por que transborda?</strong> em geral $\gamma_{\text{líquido}} \gg \gamma_{\text{recipiente}}$ (ex.: gasolina $95\times 10^{-5}$ vs. aço $3{,}6\times 10^{-5}$), logo $\Delta V_{\text{ap}} &gt; 0$.</li><li><strong>Líquido e recipiente iguais:</strong> se $\gamma_{\text{líq}} = \gamma_{\text{recip}}$, $\Delta V_{\text{ap}} = 0$ (o nível não muda!).</li><li><strong>Lagos congelados:</strong> água a $4\,\text{°C}$ (mais densa) afunda; água próxima de $0\,\text{°C}$ e gelo ($\rho \approx 0{,}92\,\text{g/cm}^3$) ficam na superfície, formando um isolante térmico natural.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-anom" title="Clique para percorrer a anomalia da água entre 0 °C, 4 °C e 20 °C">
+              <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico de volume específico da água mostrando mínimo em 4 °C">
+                <rect x="6" y="6" width="368" height="200" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <text x="190" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">Volume de 1 kg de água pura (anomalia 0–4 °C)</text>
+                <line x1="54" y1="176" x2="346" y2="176" stroke="#334155" stroke-width="2"/>
+                <line x1="54" y1="38" x2="54" y2="176" stroke="#334155" stroke-width="2"/>
+                <text x="46" y="46" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">V</text>
+                <text x="346" y="191" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">T (°C)</text>
+                <!-- Curva V(T) com mínimo em 4 °C -->
+                <path d="M74,102 Q132,162 150,152 Q215,120 330,48" fill="none" stroke="#0284C7" stroke-width="3.6" stroke-linecap="round"/>
+                <!-- Destaque 0–4 °C -->
+                <rect x="74" y="42" width="76" height="134" fill="rgba(217,119,6,0.10)"/>
+                <line x1="150" y1="42" x2="150" y2="176" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <text x="74" y="190" text-anchor="middle" font-size="9.8" font-weight="700" fill="#64748B">0°C</text>
+                <text x="150" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">4°C</text>
+                <text x="320" y="190" text-anchor="middle" font-size="9.8" font-weight="700" fill="#64748B">100°C</text>
+                <!-- Pontos -->
+                <g class="svg-step on" data-step="0">
+                  <circle cx="74" cy="102" r="6" fill="#243E6E"/>
+                  <text x="90" y="88" font-size="9.8" font-weight="800" fill="#243E6E">0 °C: contrai ao aquecer!</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="150" cy="152" r="6.5" fill="#D97706"/>
+                  <text x="160" y="142" font-size="9.8" font-weight="800" fill="#B45309">4 °C: V mín / ρ máx</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="268" cy="86" r="6" fill="#15803D"/>
+                  <text x="242" y="72" text-anchor="end" font-size="9.8" font-weight="800" fill="#15803D">&gt; 4 °C: dilata normal</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-anom">Entre $0\,\text{°C}$ e $4\,\text{°C}$: $\Delta T &gt; 0 \implies \Delta V &lt; 0$ (contração anômala!)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-anom">▶ Percorrer curva</button>
+                <span class="ilustra-passo-ind" id="ind-m11-anom">0 °C (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A $4\,\text{°C}$ a água atinge seu volume mínimo e sua densidade máxima</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (2 BANCADAS HERO) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M11">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="linear">
+            <strong class="lab-sel-tit">1. Barra &amp; Lâmina Bimetálica</strong>
+            <span class="lab-sel-sub">$\Delta L = L_0\alpha\Delta T$ + encurvamento</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="liquidos">
+            <strong class="lab-sel-tit">2. Recipiente &amp; Líquidos</strong>
+            <span class="lab-sel-sub">Real/aparente + anomalia da água</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: LINEAR + BIMETÁLICA -->
+          <div class="lab-hero-stage" data-lab-pane="linear">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m11l-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m11l-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m11l-preset="termostato">Aço + Cobre</button>
+                <button type="button" class="lab-chip" data-m11l-preset="extremo">Invar + Al</button>
+                <button type="button" class="lab-chip" data-m11l-preset="frio">Resfriar −60°C</button>
+                <button type="button" class="lab-chip" data-m11l-preset="iguais">Iguais (reta)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m11l-play">▶ Aquecer/Esfriar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m11l-reset">↺ ΔT = 0</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m11l-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="linear" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m11-linear" style="width:100%;height:380px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m11l-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m11l-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a dilatação $\Delta L_1$ (em mm):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m11l-chute" class="input-cfis" type="number" step="0.01" placeholder="ΔL1 (mm)" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m11l-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m11l-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m11l-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m11l-sliders" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="slider-grupo" style="flex:1;min-width:145px;">
+                <div class="slider-label"><span>Material 1 (barra &amp; topo)</span></div>
+                <select id="m11-mat1" class="input-cfis" style="padding:0.32rem 0.5rem;">
+                  <option value="invar">Invar (α = 1,2)</option>
+                  <option value="vidro">Vidro (α = 9,0)</option>
+                  <option value="aco" selected>Aço (α = 12)</option>
+                  <option value="cobre">Cobre (α = 17)</option>
+                  <option value="aluminio">Alumínio (α = 24)</option>
+                </select>
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:145px;">
+                <div class="slider-label"><span>Material 2 (base bimetálica)</span></div>
+                <select id="m11-mat2" class="input-cfis" style="padding:0.32rem 0.5rem;">
+                  <option value="invar">Invar (α = 1,2)</option>
+                  <option value="vidro">Vidro (α = 9,0)</option>
+                  <option value="aco">Aço (α = 12)</option>
+                  <option value="cobre" selected>Cobre (α = 17)</option>
+                  <option value="aluminio">Alumínio (α = 24)</option>
+                </select>
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:145px;">
+                <div class="slider-label"><span>Comp. Inicial $L_0$</span><span class="slider-val" id="m11-l0-lbl">2,0 m</span></div>
+                <input id="m11-l0" type="range" min="0.5" max="20" step="0.5" value="2" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:155px;">
+                <div class="slider-label"><span>Variação $\Delta T$</span><span class="slider-val" id="m11-dt-lbl">+80 °C</span></div>
+                <input id="m11-dt" type="range" min="-80" max="200" step="5" value="80" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta L_1$ (Material 1)</span><span class="lab-kpi-val" id="m11-out-dl1">—</span><span class="lab-kpi-sub">em mm</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta L_2$ (Material 2)</span><span class="lab-kpi-val" id="m11-out-dl2">—</span><span class="lab-kpi-sub">em mm</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Diferença $|\Delta L_2 - \Delta L_1|$</span><span class="lab-kpi-val" id="m11-out-diff">—</span><span class="lab-kpi-sub">gera curvatura</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Lado externo (convexo)</span><span class="lab-kpi-val" id="m11-out-curva" style="font-size:0.96rem;">—</span><span class="lab-kpi-sub">sentido da dobra</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: DILATAÇÃO DE LÍQUIDOS & ANOMALIA DA ÁGUA -->
+          <div class="lab-hero-stage" data-lab-pane="liquidos" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m11q-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m11q-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m11q-preset="anomalia">Água 0→4 °C</button>
+                <button type="button" class="lab-chip" data-m11q-preset="gasolina">Gasolina (verão)</button>
+                <button type="button" class="lab-chip" data-m11q-preset="alcool">Álcool</button>
+                <button type="button" class="lab-chip" data-m11q-preset="mercurio">Mercúrio</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m11q-play">▶ Aquecer</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m11q-reset">↺ Zerar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m11q-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="liquidos" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m11-liquidos" style="width:100%;height:385px;border:1px solid var(--border);border-radius:12px;display:block;background:#FFFFFF;"></canvas>
+            </div>
+
+            <div id="m11q-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m11q-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a dilatação aparente $\Delta V_{\text{ap}}$ (em mL):</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m11q-chute" class="input-cfis" type="number" step="0.1" placeholder="ΔV_ap (mL)" style="width:120px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m11q-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m11q-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m11q-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" id="m11q-sliders" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="slider-grupo" style="flex:1;min-width:145px;">
+                <div class="slider-label"><span>Líquido</span></div>
+                <select id="m11-liq" class="input-cfis" style="padding:0.32rem 0.5rem;">
+                  <option value="agua">Água (anomalia 0–4 °C!)</option>
+                  <option value="gasolina" selected>Gasolina (γ = 95×10⁻⁵)</option>
+                  <option value="alcool">Álcool etílico (γ = 112×10⁻⁵)</option>
+                  <option value="mercurio">Mercúrio (γ = 18,2×10⁻⁵)</option>
+                </select>
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>Volume $V_0$</span><span class="slider-val" id="m11-v0-lbl">1000 mL</span></div>
+                <input id="m11-v0" type="range" min="200" max="2000" step="100" value="1000" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>$T_i$</span><span class="slider-val" id="m11-ti-lbl">20 °C</span></div>
+                <input id="m11-ti" type="range" min="0" max="60" step="1" value="20" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:140px;">
+                <div class="slider-label"><span>$T_f$</span><span class="slider-val" id="m11-tf-lbl">50 °C</span></div>
+                <input id="m11-tf" type="range" min="0" max="80" step="1" value="50" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta V_{\text{real}}$ (líquido)</span><span class="lab-kpi-val" id="m11-out-dvreal">—</span><span class="lab-kpi-sub">mL</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta V_{\text{recip}}$ (vidro)</span><span class="lab-kpi-val" id="m11-out-dvrec">—</span><span class="lab-kpi-sub">mL</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta V_{\text{ap}}$ (líq.−recip.)</span><span class="lab-kpi-val" id="m11-out-dvap">—</span><span class="lab-kpi-sub">transborda se &gt; 0</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Situação</span><span class="lab-kpi-val" id="m11-out-status" style="font-size:0.96rem;">—</span><span class="lab-kpi-sub">frasco cheio em $T_i$</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Dilatação Térmica</span>
+              <h2 class="card-title">Dilatômetro Linear ($\alpha = \Delta L / (L_0\Delta T)$) em Bancada</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M11</button>
+              <a href="../lab-dados.html?preset=dilatacao&amp;origem=modulos/m11-dilatacao.html&amp;origemNome=M11%20%E2%80%A2%20Dilata%C3%A7%C3%A3o" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Dilatação) →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> em pontes, ferrovias, tubulações de vapor e tanques de combustível, prever exatamente $\Delta L$ e $\Delta V$ evita flambagens, trincas estruturais e transbordamentos sazonais.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Medir experimentalmente o coeficiente de dilatação linear $\alpha$ de tubos metálicos (aço, cobre e alumínio).</li>
+                <li>Linearizar o gráfico $\Delta L \times \Delta T$ e comparar a inclinação obtida ($L_0\alpha$) com o valor tabelado.</li>
+                <li>Dilatômetro linear com relógio comparador ($0{,}01\,\text{mm}$), tubos metálicos de $L_0 \approx 500\,\text{mm}$ e trena.</li>
+                <li>Gerador de vapor (ou banho térmico com bomba) e termômetro digital encostado ao tubo.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça $L_0$ entre o pino fixo e o apalpador do relógio comparador à temperatura ambiente $T_0$.</li>
+                <li>Zere o relógio comparador e inicie a passagem de água aquecida ou vapor pelo interior do tubo metálico.</li>
+                <li>Anote os pares $(T,\, \Delta L)$ a cada $10\,\text{°C}$ (ou ao estabilizar em $T_{\max} \approx 95\,\text{°C}$).</li>
+                <li>Repita para alumínio, cobre e aço. Lance os dados no <strong>Preset Dilatação</strong> do Laboratório de Dados para obter $\alpha$ via regressão linear!</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$\Delta L = (L_0\,\alpha)\,\Delta T \qquad\implies\qquad \alpha = \frac{\text{inclinação}(\Delta L \times \Delta T)}{L_0}$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Tubo Metálico</th>
+                  <th>$L_0$ (mm)</th>
+                  <th>$\Delta T$ ($^\circ$C)</th>
+                  <th>$\Delta L$ medido (mm)</th>
+                  <th>$\alpha_{\text{exp}}$ vs. tabelado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Aço</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\approx 500$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T - T_0$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">relógio ($0{,}01\,\text{mm}$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$12 \times 10^{-6}\,\text{°C}^{-1}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Cobre</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\approx 500$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T - T_0$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">relógio ($0{,}01\,\text{mm}$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$17 \times 10^{-6}\,\text{°C}^{-1}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Alumínio</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\approx 500$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$T - T_0$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">relógio ($0{,}01\,\text{mm}$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$24 \times 10^{-6}\,\text{°C}^{-1}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Folga ou deslizamento da base do dilatômetro:</strong> qualquer deslocamento mecânico gera erro maior que a própria dilatação ($\sim 0{,}5\,\text{mm}$).</li>
+              <li><strong>Gradiente térmico ao longo do tubo:</strong> aguarde a estabilização antes de registrar $(T,\, \Delta L)$.</li>
+              <li><strong>Discussão:</strong> por que precisamos de um relógio comparador de $0{,}01\,\text{mm}$ e não de uma régua comum de $1\,\text{mm}$?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M11',
+      titulo: 'Dilatação Térmica de Sólidos e Líquidos',
+      resumo: 'Dilatação linear (ΔL = L₀αΔT), lâminas bimetálicas, dilatação superficial e furos (β = 2α), dilatação volumétrica de sólidos (γ = 3α), dilatação real e aparente de líquidos (ΔV_real = ΔV_ap + ΔV_recip) e anomalia da água entre 0 °C e 4 °C.',
+      equacoes: ['ΔL = L₀·α·ΔT', 'ΔA = A₀·β·ΔT (β = 2α)', 'ΔV = V₀·γ·ΔT (γ = 3α)', 'ΔV_real = ΔV_ap + ΔV_recip', 'α/1 = β/2 = γ/3'],
+      topicos: ['Dilatação Linear', 'Lâminas Bimetálicas', 'Superficial & Furos', 'Volumétrica de Sólidos', 'Líquidos & Anomalia da Água']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m11-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m11-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M11_QUESTOES, storageKey: 'cfis2_m11_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4 — Leis de Kepler, Gravitação Universal &amp; Órbitas • CFIS II</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m4-gravitacao-kepler.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS II" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 2</span><span>›</span><strong>M4 • Kepler &amp; Gravitação</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?origem=modulos/m4-gravitacao-kepler.html&amp;origemNome=M4%20%E2%80%A2%20Gravita%C3%A7%C3%A3o" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS II">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS II — Central de Física II</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <span class="kicker">Unidade 2 • Gravitação Universal • Saggioro (Cap. 5)</span>
+        <h1 class="tela-titulo">M4 — Leis de Kepler, Gravitação Universal &amp; Órbitas</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Órbitas elípticas, lei das áreas e lei harmônica ($T^2/r^3 = k$), gravitação de Newton ($F = GMm/r^2$), variação de $g(h)$ com a altitude, velocidade orbital, período de translação e órbita geoestacionária.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ==================== ABA 1: CONCEITO & SÍNTESE (4 SLIDES) ==================== -->
+      <section class="tab-panel ativo" data-panel="conceito">
+
+        <!-- SLIDE 1: TRÊS LEIS DE KEPLER -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Cinemática Celeste</span>
+              <h2 class="card-title">As Três Leis de Kepler</h2>
+              <p class="text-sec">
+                Baseado nas medições de Tycho Brahe, Kepler formulou três leis para o movimento planetário: (1) <strong>órbitas elípticas</strong> com o Sol em um foco; (2) o raio vetor varre <strong>áreas iguais em tempos iguais</strong>; (3) a razão entre $T^2$ e $r^3$ é constante.
+              </p>
+              <div class="latex-block">
+                $$\frac{A_1}{\Delta t_1} = \frac{A_2}{\Delta t_2} \qquad\text{e}\qquad \frac{T^2}{r^3} = k = \frac{4\pi^2}{GM}$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Em unidades práticas:</strong> para planetas orbitando o Sol, medindo $T$ em <strong>anos</strong> e $r$ (semieixo maior $a$) em <strong>UA</strong>, temos $k = 1\,\text{ano}^2/\text{UA}^3$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>1ª Lei (Órbitas):</strong> $r_p = a(1-e)$ no periélio e $r_a = a(1+e)$ no afélio; para $e = 0$ a elipse reduz-se a um círculo.</li><li><strong>2ª Lei (Áreas):</strong> decorre da conservação do momento angular em forças centrais, resultando em $r_p v_p = r_a v_a$ (mais rápido perto do Sol!).</li><li><strong>3ª Lei (Harmônica):</strong> o valor de $k = 4\pi^2/(GM)$ depende <em>somente</em> da massa $M$ do corpo central — vale para planetas em torno do Sol ou luas em torno de Júpiter.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-kepler" title="Clique para percorrer as três leis de Kepler">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Órbita elíptica de Kepler com setores de áreas iguais">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="28" y1="108" x2="352" y2="108" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <g class="svg-step on" data-step="0">
+                  <ellipse cx="190" cy="108" rx="136" ry="62" fill="none" stroke="#243E6E" stroke-width="2.6"/>
+                  <circle cx="272" cy="108" r="11" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                  <text x="272" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">Sol (F₁)</text>
+                  <circle cx="108" cy="108" r="3.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+                  <text x="108" y="126" text-anchor="middle" font-size="9" fill="#64748B">F₂</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <path d="M 272 108 L 319 77 A 136 62 0 0 1 319 139 Z" fill="rgba(21,128,61,0.25)" stroke="#15803D" stroke-width="1.6"/>
+                  <path d="M 272 108 L 57 96 A 136 62 0 0 0 57 120 Z" fill="rgba(217,119,6,0.25)" stroke="#D97706" stroke-width="1.6"/>
+                  <text x="307" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">A₁</text>
+                  <text x="148" y="111" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">A₂ = A₁</text>
+                  <circle cx="326" cy="108" r="5" fill="#243E6E"/>
+                  <line x1="326" y1="108" x2="326" y2="66" stroke="#15803D" stroke-width="2.4"/><polygon points="326,60 321,69 331,69" fill="#15803D"/>
+                  <text x="348" y="72" text-anchor="middle" font-size="9" font-weight="800" fill="#15803D">v_p</text>
+                  <circle cx="54" cy="108" r="5" fill="#243E6E"/>
+                  <line x1="54" y1="108" x2="54" y2="132" stroke="#B91C1C" stroke-width="2.4"/><polygon points="54,138 49,129 59,129" fill="#B91C1C"/>
+                  <text x="32" y="136" text-anchor="middle" font-size="9" font-weight="800" fill="#B91C1C">v_a</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="64" y="176" width="252" height="24" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="1.4"/>
+                  <text x="190" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">T² / r³ = k  (1 ano² / UA³ no Sistema Solar)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-kepler">1ª Lei: órbita <strong>elíptica</strong> com o Sol em um dos focos ($F_1$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-kepler">▶ Próxima lei</button>
+                <span class="ilustra-passo-ind" id="ind-m4-kepler">1ª Lei (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Perto do Sol o planeta acelera; longe do Sol ele desacelera</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: GRAVITAÇÃO UNIVERSAL -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Lei de Newton</span>
+              <h2 class="card-title">Lei da Gravitação Universal ($F = G\frac{Mm}{r^2}$)</h2>
+              <p class="text-sec">
+                Quaisquer dois corpos com massas $M$ e $m$ separados por uma distância $r$ entre seus centros atraem-se mutuamente com força proporcional ao produto das massas e inversamente proporcional ao quadrado da distância.
+              </p>
+              <div class="latex-block">
+                $$F = G\frac{Mm}{r^2} \qquad \left(G = 6{,}674\times 10^{-11}\,\frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}\right)$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Ação e reação:</strong> a Terra atrai a Lua com a mesma intensidade $F$ com que a Lua atrai a Terra. As forças nunca se anulam porque atuam em <strong>corpos distintos</strong>!
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Distância $r$:</strong> sempre medida de <em>centro a centro</em> (fora de esferas homogêneas, toda a massa comporta-se como concentrada no centro).</li><li><strong>Escala $1/r^2$:</strong> dobrar $r$ divide $F$ por $4$; triplicar $r$ divide $F$ por $9$; reduzir $r$ pela metade multiplica $F$ por $4$.</li><li><strong>Constante $G$:</strong> medida pela primeira vez por Henry Cavendish (1798) com uma balança de torção.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-newton" title="Clique para ver como F cai com o quadrado da distância">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Atração gravitacional em r0, 2r0 e 3r0">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <g class="svg-step on" data-step="0">
+                  <rect x="20" y="24" width="340" height="52" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                  <circle cx="58" cy="50" r="16" fill="#243E6E"/><text x="58" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">M</text>
+                  <circle cx="164" cy="50" r="10" fill="#D97706"/><text x="164" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">m</text>
+                  <line x1="76" y1="50" x2="112" y2="50" stroke="#15803D" stroke-width="3"/><polygon points="118,50 109,45 109,55" fill="#15803D"/>
+                  <line x1="152" y1="50" x2="128" y2="50" stroke="#15803D" stroke-width="3"/><polygon points="122,50 131,45 131,55" fill="#15803D"/>
+                  <text x="276" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">r = r₀ → F₀</text>
+                  <text x="276" y="63" text-anchor="middle" font-size="9.5" fill="#334155">100% da força</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="20" y="84" width="340" height="52" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                  <circle cx="58" cy="110" r="16" fill="#243E6E"/><text x="58" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">M</text>
+                  <circle cx="212" cy="110" r="10" fill="#D97706"/><text x="212" y="114" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">m</text>
+                  <line x1="76" y1="110" x2="98" y2="110" stroke="#D97706" stroke-width="2.6"/><polygon points="103,110 95,105 95,115" fill="#D97706"/>
+                  <line x1="200" y1="110" x2="178" y2="110" stroke="#D97706" stroke-width="2.6"/><polygon points="173,110 181,105 181,115" fill="#D97706"/>
+                  <text x="295" y="107" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">2r₀ → F₀/4</text>
+                  <text x="295" y="123" text-anchor="middle" font-size="9.5" fill="#334155">25% da força</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="20" y="144" width="340" height="52" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+                  <circle cx="58" cy="170" r="16" fill="#243E6E"/><text x="58" y="174" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">M</text>
+                  <circle cx="252" cy="170" r="10" fill="#D97706"/><text x="252" y="174" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">m</text>
+                  <line x1="76" y1="170" x2="88" y2="170" stroke="#B91C1C" stroke-width="2.2"/><polygon points="93,170 86,166 86,174" fill="#B91C1C"/>
+                  <line x1="240" y1="170" x2="228" y2="170" stroke="#B91C1C" stroke-width="2.2"/><polygon points="223,170 230,166 230,174" fill="#B91C1C"/>
+                  <text x="312" y="167" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">3r₀ → F₀/9</text>
+                  <text x="312" y="183" text-anchor="middle" font-size="9.5" fill="#334155">11% da força</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-newton">Distância $r_0$: atração mútua $F_0 = G\dfrac{Mm}{r_0^2}$ (ação e reação)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-newton">▶ Afastar corpos</button>
+                <span class="ilustra-passo-ind" id="ind-m4-newton">r₀ → F₀ (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A gravidade cai rapidamente com o quadrado da distância ($1/r^2$)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: ACELERAÇÃO DA GRAVIDADE & ALTITUDE -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Campo Gravitacional</span>
+              <h2 class="card-title">Aceleração da Gravidade &amp; Altitude ($g(h)$)</h2>
+              <p class="text-sec">
+                Igualando o peso $P = m\,g(h)$ à atração gravitacional, a massa $m$ cancela: o campo gravitacional depende apenas da massa $M$ do planeta e da distância $r = R + h$ ao seu centro.
+              </p>
+              <div class="latex-block">
+                $$g(h) = \frac{GM}{(R+h)^2} = g_0\left(\frac{R}{R+h}\right)^2$$
+              </div>
+              <div class="callout callout-primary">
+                <strong>Mito da “gravidade zero”:</strong> na ISS ($h = 408\,\text{km}$), $g$ ainda vale <strong>88% de $g_0$</strong>! Os astronautas flutuam por estarem em <strong>queda livre contínua</strong> ($N = 0$).
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Igualdade dinâmica:</strong> $mg(h) = GMm/(R+h)^2 \implies g(h) = GM/(R+h)^2$.</li><li><strong>Razão com a superfície:</strong> como $g_0 = GM/R^2$, dividir $g(h)$ por $g_0$ elimina $G$ e $M$.</li><li><strong>Aproximação linear ($h \ll R$):</strong> $g(h) \approx g_0(1 - 2h/R)$ — subir $10\,\text{km}$ reduz $g$ em apenas $0{,}3\%$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-grav" title="Clique para percorrer a queda de g(h) com a altitude">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico de g(r) da superfície até 3R">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>
+                <line x1="56" y1="170" x2="348" y2="170" stroke="#334155" stroke-width="2"/>
+                <line x1="56" y1="28" x2="56" y2="170" stroke="#334155" stroke-width="2"/>
+                <path d="M 96 48 Q 144 114 206 140 T 336 162" fill="none" stroke="#243E6E" stroke-width="3"/>
+                <line x1="56" y1="170" x2="96" y2="48" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,3"/>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="96" cy="48" r="6" fill="#15803D"/>
+                  <text x="108" y="44" font-size="10.5" font-weight="800" fill="#15803D">Solo: g₀ (9,82 m/s²)</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="106" cy="64" r="6" fill="#D97706"/>
+                  <text x="118" y="70" font-size="10.5" font-weight="800" fill="#B45309">ISS (408 km): 88% g₀</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="206" cy="140" r="6" fill="#B91C1C"/>
+                  <text x="218" y="128" font-size="10.5" font-weight="800" fill="#B91C1C">r = 2R → g₀/4</text>
+                </g>
+                <text x="96" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">R</text>
+                <text x="206" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2R</text>
+                <text x="316" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">3R</text>
+                <text x="48" y="52" text-anchor="end" font-size="10" font-weight="800" fill="#334155">g₀</text>
+                <text x="48" y="173" text-anchor="end" font-size="10" fill="#334155">0</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-grav">Superfície ($h = 0$): $g_0 = \dfrac{GM}{R^2} \approx 9{,}82\,\text{m/s}^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-grav">▶ Subir altitude</button>
+                <span class="ilustra-passo-ind" id="ind-m4-grav">Solo (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Mesmo a centenas de km da Terra, a gravidade continua muito forte</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: VELOCIDADE ORBITAL & PERÍODO -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Órbitas Circulares</span>
+              <h2 class="card-title">Velocidade Orbital, Período &amp; Órbita Geoestacionária</h2>
+              <p class="text-sec">
+                Em uma órbita circular, a gravidade atua como resultante centrípeta ($F_g = mv^2/r$). Quanto <strong>mais alto</strong> o satélite, <strong>menor</strong> é sua velocidade orbital e <strong>maior</strong> é seu período de revolução.
+              </p>
+              <div class="latex-block">
+                $$v = \sqrt{\frac{GM}{r}} \qquad\text{e}\qquad T = 2\pi\sqrt{\frac{r^3}{GM}}$$
+              </div>
+              <div class="callout callout-amber">
+                <strong>Órbita Geoestacionária (GEO):</strong> sobre o equador, girando no sentido oeste→leste com $T \approx 23\text{ h }56\text{ min}$ (dia sideral), fica a $h \approx <strong>35.786\,\text{km}</strong>$.
+              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Equilíbrio radial:</strong> $GMm/r^2 = mv^2/r \implies v = \sqrt{GM/r}$ (independe da massa $m$ do satélite!).</li><li><strong>Período orbital:</strong> substituindo $v = 2\pi r/T$, obtemos $T = 2\pi\sqrt{r^3/(GM)}$.</li><li><strong>Comparação com $g_0$:</strong> como $GM = g_0 R^2$, em órbita rasante ($h \approx 0$) temos $v_1 = \sqrt{g_0 R} \approx 7{,}91\,\text{km/s}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-orb" title="Clique para comparar LEO/ISS, GPS e Geoestacionária">
+              <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg" aria-label="Órbitas concêntricas LEO, GPS e GEO">
+                <rect x="6" y="6" width="368" height="206" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+                <circle cx="190" cy="109" r="24" fill="#2563EB" stroke="#93C5FD" stroke-width="2"/>
+                <text x="190" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Terra</text>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="190" cy="109" r="36" fill="none" stroke="#4ADE80" stroke-width="2.4"/>
+                  <circle cx="226" cy="109" r="5" fill="#4ADE80"/>
+                  <text x="242" y="112" font-size="10" font-weight="800" fill="#86EFAC">ISS • 7,67 km/s</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="190" cy="109" r="60" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="5,3"/>
+                  <circle cx="190" cy="49" r="5" fill="#FBBF24"/>
+                  <text x="206" y="47" font-size="10" font-weight="800" fill="#FDE68A">GPS • 3,87 km/s</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="190" cy="109" r="88" fill="none" stroke="#F87171" stroke-width="2.4" stroke-dasharray="6,4"/>
+                  <circle cx="102" cy="109" r="5.5" fill="#F87171"/>
+                  <text x="54" y="109" text-anchor="middle" font-size="10" font-weight="800" fill="#FCA5A5">GEO</text>
+                  <text x="54" y="123" text-anchor="middle" font-size="9" fill="#FCA5A5">3,07 km/s</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-orb">LEO / ISS ($408\,\text{km}$): $v \approx 7{,}67\,\text{km/s}$ • $T \approx 92{,}6\,\text{min}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-orb">▶ Próxima órbita</button>
+                <span class="ilustra-passo-ind" id="ind-m4-orb">LEO / ISS (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Quanto maior a altitude, menor a velocidade orbital e maior o período</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO (2 BANCADAS) ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M4">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="kepler">
+            <strong class="lab-sel-tit">1. Órbita de Kepler</strong>
+            <span class="lab-sel-sub">Elipse, excentricidade $e$ &amp; áreas iguais</span>
+          </button>
+          <button type="button" class="lab-sel-btn" data-lab-id="orbita">
+            <strong class="lab-sel-tit">2. Satélite Orbital</strong>
+            <span class="lab-sel-sub">LEO/ISS, GPS, Geoestacionária &amp; $g(h)$</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: KEPLER -->
+          <div class="lab-hero-stage" data-lab-pane="kepler">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m4k-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m4k-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-m4k-preset="terra">Terra</button>
+                <button type="button" class="lab-chip" data-m4k-preset="marte">Marte</button>
+                <button type="button" class="lab-chip" data-m4k-preset="mercurio">Mercúrio</button>
+                <button type="button" class="lab-chip" data-m4k-preset="cometa">Excêntrica</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m4k-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m4k-reset">↺ Periélio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m4k-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="kepler" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m4-kepler" style="width:100%;height:390px;border:1px solid var(--border);border-radius:12px;display:block;background:#0F172A;"></canvas>
+            </div>
+
+            <div id="m4k-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m4k-desafio-txt" style="font-size:0.88rem;font-weight:600;">Desafio de Kepler:</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m4k-chute" class="input-cfis" type="number" step="0.01" placeholder="Resposta" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m4k-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m4k-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m4k-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Excentricidade $e$</span><span class="slider-val" id="m4k-e-lbl">0,45</span></div>
+                <input id="m4k-e" type="range" min="0" max="0.80" step="0.01" value="0.45" />
+              </div>
+              <div class="slider-grupo" style="flex:1;min-width:190px;">
+                <div class="slider-label"><span>Semieixo maior $a$</span><span class="slider-val" id="m4k-a-lbl">1,50 UA</span></div>
+                <input id="m4k-a" type="range" min="0.4" max="5.5" step="0.05" value="1.5" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Período $T$</span><span class="lab-kpi-val" id="m4k-out-t">—</span><span class="lab-kpi-sub">$a^{3/2}$ anos</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Distância $r$</span><span class="lab-kpi-val" id="m4k-out-r">—</span><span class="lab-kpi-sub">instantânea</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Velocidade $v$</span><span class="lab-kpi-val" id="m4k-out-v">—</span><span class="lab-kpi-sub">vis-viva</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_p$ (periélio)</span><span class="lab-kpi-val" id="m4k-out-vp" style="color:var(--green);">—</span><span class="lab-kpi-sub">máxima</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_a$ (afélio)</span><span class="lab-kpi-val" id="m4k-out-va" style="color:var(--red);">—</span><span class="lab-kpi-sub">mínima</span></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: SATÉLITE ORBITAL -->
+          <div class="lab-hero-stage" data-lab-pane="orbita" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-m4o-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-m4o-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Órbitas</span>
+                <button type="button" class="lab-chip" data-m4o-preset="iss">ISS / LEO</button>
+                <button type="button" class="lab-chip" data-m4o-preset="r1">h = R_T</button>
+                <button type="button" class="lab-chip" data-m4o-preset="gps">GPS</button>
+                <button type="button" class="lab-chip" data-m4o-preset="geo">Geoestacionária</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-m4o-play">⏸ Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m4o-reset">↺ Reiniciar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-m4o-exp">PNG 2x</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="orbita" title="Como usar esta bancada">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="cv-m4-orbita" style="width:100%;height:390px;border:1px solid var(--border);border-radius:12px;display:block;background:#0F172A;"></canvas>
+            </div>
+
+            <div id="m4o-desafio-box" class="callout callout-amber" style="display:none;margin-top:0.7rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+                <span id="m4o-desafio-txt" style="font-size:0.88rem;font-weight:600;">Calcule a velocidade orbital:</span>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                  <input id="m4o-chute" class="input-cfis" type="number" step="0.01" placeholder="km/s" style="width:115px;padding:0.35rem 0.55rem;" />
+                  <button type="button" class="btn btn-amber btn-sm" id="btn-m4o-check">Verificar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-m4o-novo">Novo</button>
+                </div>
+              </div>
+              <div id="m4o-feedback" style="margin-top:0.4rem;font-size:0.84rem;font-weight:700;"></div>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.9rem;">
+              <div class="slider-grupo" style="flex:1;min-width:240px;">
+                <div class="slider-label"><span>Altitude $h$ acima da superfície</span><span class="slider-val" id="m4o-h-lbl">408 km</span></div>
+                <input id="m4o-h" type="range" min="160" max="42000" step="10" value="408" />
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$g(h)$</span><span class="lab-kpi-val" id="m4o-out-g">—</span><span class="lab-kpi-sub">aceleração local</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Fração de $g_0$</span><span class="lab-kpi-val" id="m4o-out-gpct">—</span><span class="lab-kpi-sub">superfície = 9,82</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_{\text{orb}}$</span><span class="lab-kpi-val" id="m4o-out-v" style="color:var(--green);">—</span><span class="lab-kpi-sub">$\sqrt{GM/r}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Período $T$</span><span class="lab-kpi-val" id="m4o-out-t">—</span><span class="lab-kpi-sub">1 volta completa</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Latência RTT</span><span class="lab-kpi-val" id="m4o-out-rtt">—</span><span class="lab-kpi-sub">rádio ($2h/c$)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: BANCADA EXPERIMENTAL ==================== -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Kepler &amp; Gravidade Local</span>
+              <h2 class="card-title">3ª Lei de Kepler com Dados Planetários &amp; Pêndulo para $g_0$</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M4</button>
+              <a href="../lab-dados.html?origem=modulos/m4-gravitacao-kepler.html&amp;origemNome=M4%20%E2%80%A2%20Gravita%C3%A7%C3%A3o" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto Científico:</strong> nesta bancada virtual/real, combinamos dados astronômicos reais do Sistema Solar para linearizar a 3ª Lei de Kepler ($\log T \times \log a$) e um pêndulo simples ($T = 2\pi\sqrt{L/g_0}$) para aferir $g_0$ na bancada e extrapolar $g(h)$ para altitudes orbitais.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Verificar a constante $k = T^2/a^3$ para os planetas do Sistema Solar e estimar a massa do Sol $M_\odot$.</li>
+                <li>Medir experimentalmente $g_0$ no laboratório usando pêndulo simples de fio leve.</li>
+                <li>Esfera metálica pequena, fio inextensível, suporte universal, trena e cronômetro digital.</li>
+                <li>Tabela astronômica (NASA/IAG) e planilha/Lab de Dados para ajuste linear.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Monte o pêndulo com $L = 0{,}80\,\text{m}$ e desloque-o por um pequeno ângulo ($\theta &lt; 10^\circ$).</li>
+                <li>Meça o tempo de $10$ oscilações completas (repita $n = 3$ vezes), calcule $T$ e obtenha $g_0 = 4\pi^2 L / T^2$.</li>
+                <li>Preencha a tabela planetária abaixo calculando $T^2$, $a^3$ e a razão $k = T^2/a^3$ em $\text{ano}^2/\text{UA}^3$.</li>
+                <li>Use o $g_0$ medido e $R_T = 6.371\,\text{km}$ para estimar a velocidade orbital rasante $v_1 = \sqrt{g_0 R_T}$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$g_0 = \frac{4\pi^2 L}{T^2} \qquad\text{e}\qquad M_\odot = \frac{4\pi^2 a^3}{G T^2} \quad\left(\frac{T^2}{a^3} \approx 1{,}00\,\frac{\text{ano}^2}{\text{UA}^3}\right)$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Planeta</th>
+                  <th>Semieixo $a$ (UA)</th>
+                  <th>Período $T$ (anos)</th>
+                  <th>$a^3$ ($\text{UA}^3$)</th>
+                  <th>$T^2$ ($\text{ano}^2$)</th>
+                  <th>$T^2/a^3$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Mercúrio</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}387$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}241$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}058$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$0{,}058$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Terra</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}000$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}000$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}000$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}000$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Marte</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}524$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}881$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$3{,}54$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$3{,}54$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Júpiter</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$5{,}203$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$11{,}86$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$140{,}9$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$140{,}7$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$1{,}00$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Ângulo grande no pêndulo ($\theta &gt; 15^\circ$):</strong> viola a aproximação $\sin\theta \approx \theta$ e superestima o período $T$.</li>
+              <li><strong>Medição de $L$:</strong> deve ir do ponto de suspensão até o <em>centro de massa</em> da esfera (não até o nó superior).</li>
+              <li><strong>Discussão:</strong> por que o fator $T^2/a^3$ das luas de Júpiter difere do fator dos planetas em torno do Sol?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: EXERCÍCIOS & PRÁTICA ==================== -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
+        </div>
+
+        <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador</button>
+            </div>
+            <span id="banco-progresso" class="badge badge-primary">0 / 21 concluídos</span>
+          </div>
+          <div id="banco-lista" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS II — Central de Física II • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M4',
+      titulo: 'Leis de Kepler, Gravitação Universal & Órbitas',
+      resumo: 'Três Leis de Kepler (órbitas elípticas, lei das áreas A₁/Δt = A₂/Δt e lei harmônica T²/r³ = k), Lei da Gravitação Universal (F = GMm/r²), aceleração da gravidade com a altitude g(h) = GM/(R+h)², velocidade orbital v = √(GM/r), período orbital T = 2π√(r³/GM) e órbita geoestacionária.',
+      equacoes: ['T² / r³ = 4π² / (GM)', 'F = G M m / r²', 'g(h) = GM / (R + h)²', 'v = √(GM / r)', 'T = 2π √(r³ / GM)', 'r_p v_p = r_a v_a'],
+      topicos: ['Três Leis de Kepler', 'Gravitação Universal', 'Gravidade & Altitude', 'Velocidade Orbital & GEO']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m4-questoes.js"></script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m4-labs.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M4_QUESTOES, storageKey: 'cfis2_m4_banco_feitos_v1' });
+      }
+      var btnVoltarBancada = document.getElementById('btn-bancada-voltar');
+      if (btnVoltarBancada) {
+        btnVoltarBancada.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
