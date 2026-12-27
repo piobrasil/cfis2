@@ -10,6 +10,49 @@
   var estavaEmFullscreen = false;
   var CHAVE_LIBERADOS = 'cfis2_unidades_liberadas_v1';
   var CHAVE_MODULOS_LIB = 'cfis2_modulos_liberados_v1';
+  var CHAVE_PROGRESSO = 'cfis2_progresso_estudo_v1';
+  var CHAVE_TEMA = 'cfis2_tema_v1';
+
+  function aplicarTema(tema) {
+    var t = tema === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { window.localStorage.setItem(CHAVE_TEMA, t); } catch (e) {}
+    var btn = byId('btn-tema-topo');
+    if (btn) {
+      btn.setAttribute('title', t === 'dark' ? 'Mudar para modo claro' : 'Mudar para modo escuro');
+      btn.setAttribute('aria-label', t === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro');
+      btn.innerHTML = t === 'dark'
+        ? '<svg class="tema-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>'
+        : '<svg class="tema-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
+  }
+
+  function alternarTema() {
+    var atual = document.documentElement.getAttribute('data-theme') || 'light';
+    aplicarTema(atual === 'dark' ? 'light' : 'dark');
+  }
+
+  // Aplica tema salvo o quanto antes para evitar flash
+  try {
+    var temaSalvo = window.localStorage.getItem(CHAVE_TEMA);
+    if (temaSalvo === 'dark' || temaSalvo === 'light') {
+      document.documentElement.setAttribute('data-theme', temaSalvo);
+    }
+  } catch (e) {}
+
+  function injetarCssExtras() {
+    if (!document.head || document.querySelector('link[data-cfis-extras]')) return;
+    var lnk = document.createElement('link');
+    lnk.rel = 'stylesheet';
+    lnk.href = getBase() + 'assets/css/cfis-extras.css?v=' + encodeURIComponent(getAssetVersion());
+    lnk.setAttribute('data-cfis-extras', 'true');
+    document.head.appendChild(lnk);
+  }
+
+  function getAssetVersion() {
+    var cfg = getConfig();
+    return String(cfg.assetVersion || cfg.storageVersion || 'v1');
+  }
 
   function byId(id) {
     return document.getElementById(id);
@@ -94,7 +137,36 @@
     var icoForms = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h5"></path><path d="M8 17h3"></path><circle cx="16.5" cy="16" r="1.6" fill="currentColor"></circle></svg>';
     var icoVotacao = '<svg class="topbar-link-ico topbar-votacao-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg>';
 
+    injetarCssExtras();
     var topbarRight = document.querySelector('.topbar-right');
+    if (topbarRight && !topbarRight.querySelector('[data-abrir-busca-global]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
+      var icoBusca = '<svg class="busca-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
+      var btnBusca = document.createElement('button');
+      btnBusca.type = 'button';
+      btnBusca.className = 'topbar-link topbar-btn-busca';
+      btnBusca.setAttribute('data-abrir-busca-global', '');
+      btnBusca.setAttribute('title', 'Busca Rápida (Ctrl+K)');
+      btnBusca.setAttribute('aria-label', 'Buscar módulos, tópicos e equações');
+      btnBusca.innerHTML = icoBusca;
+      btnBusca.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        abrirBuscaGlobal();
+      });
+      topbarRight.insertBefore(btnBusca, topbarRight.firstChild);
+    }
+
+    if (topbarRight && !byId('btn-tema-topo') && document.body.getAttribute('data-pagina') !== 'votar.html') {
+      var btnTema = document.createElement('button');
+      btnTema.type = 'button';
+      btnTema.id = 'btn-tema-topo';
+      btnTema.className = 'topbar-link topbar-btn-tema';
+      btnTema.addEventListener('click', alternarTema);
+      var projRef = topbarRight.querySelector('#btn-projetor');
+      if (projRef) topbarRight.insertBefore(btnTema, projRef);
+      else topbarRight.appendChild(btnTema);
+      aplicarTema(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+
     if (topbarRight && !topbarRight.querySelector('[data-abrir-votacao-rapida]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
       var btnVot = document.createElement('button');
       btnVot.type = 'button';
@@ -139,7 +211,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = getBase() + 'assets/js/cfis-classroom.js?v=' + Date.now();
+    s.src = getBase() + 'assets/js/cfis-classroom.js?v=' + encodeURIComponent(getAssetVersion());
     s.onload = function () {
       if (window.CFIS_CLASSROOM && typeof window.CFIS_CLASSROOM.abrirModal === 'function') {
         window.CFIS_CLASSROOM.abrirModal();
@@ -157,7 +229,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = getBase() + 'assets/js/cfis-eleicao.js?v=' + Date.now();
+    s.src = getBase() + 'assets/js/cfis-eleicao.js?v=' + encodeURIComponent(getAssetVersion());
     s.onload = function () {
       if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
         autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
@@ -416,6 +488,26 @@
         '<span class="nav-item-top">Laboratório de Dados</span>' +
         '<span class="nav-item-sub">Linearização, MMQ e Exportação PNG</span>' +
       '</a>' +
+      '<a class="nav-item' + (pagina === 'formulas.html' ? ' ativo' : '') + '" href="' + base + 'formulas.html">' +
+        '<span class="nav-item-top">Folha de Fórmulas</span>' +
+        '<span class="nav-item-sub">Resumo imprimível A4 (pré-prova)</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
+        '<span class="nav-item-top">Gerador de Listas</span>' +
+        '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
+        '<span class="nav-item-top">Simulado Cronometrado</span>' +
+        '<span class="nav-item-sub">Quiz interativo dos bancos 11/6/4</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
+        '<span class="nav-item-top">Apresentação / Pitch</span>' +
+        '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
+      '</a>' +
+      '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
+        '<span class="nav-item-top">Meu Progresso</span>' +
+        '<span class="nav-item-sub">Resumo por módulo e backup JSON</span>' +
+      '</button>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
         '<span class="nav-item-top">Forms</span>' +
         '<span class="nav-item-sub">Links, QR-Codes e resultados em tempo real</span>' +
@@ -503,6 +595,15 @@
         ev.stopPropagation();
         fecharGaveta();
         abrirClassroomGlobal();
+      });
+    }
+
+    var btnGavetaProg = byId('btn-gaveta-progresso');
+    if (btnGavetaProg) {
+      btnGavetaProg.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        fecharGaveta();
+        abrirPainelProgresso();
       });
     }
 
@@ -683,12 +784,556 @@
       });
     });
 
-    var hash = (window.location.hash || '').replace('#', '');
+    var hashBruto = (window.location.hash || '').replace('#', '');
+    var mHashSlide = /^conceito-s(\d+)$/.exec(hashBruto);
+    var hash = mHashSlide ? 'conceito' : hashBruto;
     var padrao = document.body.getAttribute('data-aba-inicial') || botoes[0].getAttribute('data-tab');
     var btnHash = hash ? document.querySelector('.tab-btn[data-tab="' + hash + '"]') : null;
     var hashPermitido = btnHash && (btnHash.getAttribute('data-requer-senha') !== 'true' || professorAutenticado());
     var inicial = hashPermitido ? hash : padrao;
     selecionarAba(inicial);
+  }
+
+  function lerSlideInicialDaUrl(totalSlides) {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var viaParam = parseInt(params.get('slide'), 10);
+      if (viaParam >= 1 && viaParam <= totalSlides) return viaParam - 1;
+    } catch (e) {}
+    var m = /^#?conceito-s(\d+)$/.exec(window.location.hash || '');
+    if (m) {
+      var n = parseInt(m[1], 10);
+      if (n >= 1 && n <= totalSlides) return n - 1;
+    }
+    return -1;
+  }
+
+  /* =======================================================================
+     DIÁLOGO DE CONFIRMAÇÃO ESTILIZADO (Substitui window.confirm nativo)
+     ======================================================================= */
+  var confirmarResolver = null;
+
+  function fecharModalConfirmar(resposta) {
+    var f = byId('modal-confirmar-fundo');
+    if (f) f.classList.remove('aberto');
+    if (confirmarResolver) {
+      var fn = confirmarResolver;
+      confirmarResolver = null;
+      fn(!!resposta);
+    }
+  }
+
+  function confirmar(mensagem, opcoes) {
+    var opts = opcoes || {};
+    return new Promise(function (resolve) {
+      if (confirmarResolver) confirmarResolver(false);
+      confirmarResolver = resolve;
+
+      var f = byId('modal-confirmar-fundo');
+      if (!f) {
+        f = document.createElement('div');
+        f.id = 'modal-confirmar-fundo';
+        f.className = 'modal-fundo';
+        f.innerHTML =
+          '<div id="modal-confirmar-caixa" class="modal-caixa modal-confirmar-caixa" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo">' +
+            '<div class="modal-topo">' +
+              '<div>' +
+                '<span class="kicker" id="modal-confirmar-kicker">Confirmação</span>' +
+                '<h3 class="card-title" id="modal-confirmar-titulo">Confirmar ação</h3>' +
+              '</div>' +
+              '<button id="btn-confirmar-x" type="button" class="btn-fechar" aria-label="Cancelar">✕</button>' +
+            '</div>' +
+            '<p id="modal-confirmar-msg" class="text-sec modal-confirmar-msg"></p>' +
+            '<div class="modal-confirmar-acoes">' +
+              '<button id="btn-confirmar-nao" type="button" class="btn btn-outline">Cancelar</button>' +
+              '<button id="btn-confirmar-sim" type="button" class="btn btn-primary">Confirmar</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(f);
+        f.addEventListener('click', function () { fecharModalConfirmar(false); });
+        byId('modal-confirmar-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+        byId('btn-confirmar-x').addEventListener('click', function () { fecharModalConfirmar(false); });
+        byId('btn-confirmar-nao').addEventListener('click', function () { fecharModalConfirmar(false); });
+        byId('btn-confirmar-sim').addEventListener('click', function () { fecharModalConfirmar(true); });
+      }
+
+      byId('modal-confirmar-kicker').textContent = opts.kicker || 'Confirmação';
+      byId('modal-confirmar-titulo').textContent = opts.titulo || 'Confirmar ação';
+      byId('modal-confirmar-msg').textContent = String(mensagem || '');
+      byId('btn-confirmar-nao').textContent = opts.cancelarTexto || 'Cancelar';
+      var btnSim = byId('btn-confirmar-sim');
+      btnSim.textContent = opts.confirmarTexto || 'Confirmar';
+      btnSim.className = 'btn ' + (opts.perigoso === false ? 'btn-primary' : 'btn-danger');
+      f.classList.add('aberto');
+      window.setTimeout(function () { btnSim.focus(); }, 30);
+    });
+  }
+
+  /* =======================================================================
+     PROGRESSO LOCAL DO ESTUDANTE (localStorage)
+     ======================================================================= */
+  function lerProgresso() {
+    try {
+      var raw = window.localStorage.getItem(CHAVE_PROGRESSO);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function salvarProgresso(obj) {
+    try {
+      window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(obj));
+      document.dispatchEvent(new CustomEvent('cfis:progresso-atualizado', { detail: obj }));
+    } catch (e) {}
+  }
+
+  function normModCod(cod) {
+    return String(cod || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  var progressoApi = {
+    obter: function (cod) {
+      var p = lerProgresso();
+      var k = normModCod(cod);
+      return p[k] || { slides: [], saiba: [], ultimaVisita: '' };
+    },
+    marcarSlide: function (cod, idxZero) {
+      var k = normModCod(cod);
+      if (!k || typeof idxZero !== 'number' || idxZero < 0) return;
+      var p = lerProgresso();
+      if (!p[k]) p[k] = { slides: [], saiba: [], ultimaVisita: '' };
+      if (!Array.isArray(p[k].slides)) p[k].slides = [];
+      if (p[k].slides.indexOf(idxZero) === -1) p[k].slides.push(idxZero);
+      p[k].ultimaVisita = new Date().toISOString();
+      salvarProgresso(p);
+    },
+    marcarSaibaMais: function (cod, topicoId, revisado) {
+      var k = normModCod(cod);
+      if (!k || !topicoId) return;
+      var p = lerProgresso();
+      if (!p[k]) p[k] = { slides: [], saiba: [], ultimaVisita: '' };
+      if (!Array.isArray(p[k].saiba)) p[k].saiba = [];
+      var pos = p[k].saiba.indexOf(topicoId);
+      if (revisado === false) {
+        if (pos >= 0) p[k].saiba.splice(pos, 1);
+      } else if (pos === -1) {
+        p[k].saiba.push(topicoId);
+      }
+      p[k].ultimaVisita = new Date().toISOString();
+      salvarProgresso(p);
+    },
+    resumoModulo: function (cod) {
+      var k = normModCod(cod);
+      var reg = progressoApi.obter(k);
+      var smCfg = (typeof SAIBA_MAIS_DISPONIVEIS !== 'undefined' && SAIBA_MAIS_DISPONIVEIS[k]) || null;
+      var totalSaiba = smCfg ? smCfg.total : 0;
+      var feitosSaiba = Array.isArray(reg.saiba) ? reg.saiba.length : 0;
+      var feitosSlides = Array.isArray(reg.slides) ? reg.slides.length : 0;
+      var feitosBanco = 0;
+      var totalBanco = 21;
+      try {
+        var chaves = (k === 'm2')
+          ? ['cfis2_m2_banco_feitos_v2', 'cfis2_m2_banco_feitos_v1', 'cfis2_m2_banco_v1']
+          : ['cfis2_' + k + '_banco_v1', 'cfis2_' + k + '_banco_feitos_v1'];
+        for (var ci = 0; ci < chaves.length; ci++) {
+          var rawB = window.localStorage.getItem(chaves[ci]);
+          if (rawB) {
+            var objB = JSON.parse(rawB) || {};
+            feitosBanco = Object.keys(objB).filter(function (id) { return !!objB[id]; }).length;
+            break;
+          }
+        }
+      } catch (e) {}
+      var totalItens = totalSaiba + (smCfg ? smCfg.total : 0) + totalBanco;
+      var concluidos = Math.min(feitosSaiba, totalSaiba) + Math.min(feitosSlides, smCfg ? smCfg.total : 0) + Math.min(feitosBanco, totalBanco);
+      var pct = totalItens > 0 ? Math.round((concluidos / totalItens) * 100) : 0;
+      return {
+        codigo: k,
+        slidesVistos: feitosSlides,
+        saibaRevisados: feitosSaiba,
+        saibaTotal: totalSaiba,
+        bancoFeitos: feitosBanco,
+        bancoTotal: totalBanco,
+        percentual: Math.max(0, Math.min(100, pct))
+      };
+    },
+    resetar: function () {
+      try { window.localStorage.removeItem(CHAVE_PROGRESSO); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('cfis:progresso-atualizado', { detail: {} }));
+    }
+  };
+
+  function aplicarProgressoNosCards() {
+    var pagAtual = getPaginaAtual();
+    if (pagAtual !== 'index.html') return;
+    document.querySelectorAll('.mod-link.pronto').forEach(function (card) {
+      var codEl = card.querySelector('.mod-cod');
+      if (!codEl) return;
+      var cod = codEl.textContent.trim().toLowerCase();
+      var res = progressoApi.resumoModulo(cod);
+      var existente = card.querySelector('.mod-progresso-wrap');
+      if (res.percentual <= 0 && res.slidesVistos === 0 && res.saibaRevisados === 0 && res.bancoFeitos === 0) {
+        if (existente) existente.remove();
+        return;
+      }
+      if (!existente) {
+        existente = document.createElement('div');
+        existente.className = 'mod-progresso-wrap';
+        existente.innerHTML =
+          '<div class="mod-progresso-barra"><span class="mod-progresso-fill"></span></div>' +
+          '<span class="mod-progresso-txt"></span>';
+        card.appendChild(existente);
+      }
+      var fill = existente.querySelector('.mod-progresso-fill');
+      var txt = existente.querySelector('.mod-progresso-txt');
+      if (fill) fill.style.width = res.percentual + '%';
+      if (txt) txt.textContent = res.percentual + '%';
+    });
+  }
+
+  function canvasVisivel(cv) {
+    if (!cv || document.hidden) return false;
+    var r = cv.getBoundingClientRect ? cv.getBoundingClientRect() : null;
+    if (r && (r.width === 0 || r.height === 0)) return false;
+    return true;
+  }
+
+  function prepararCanvasHiDPI(cv, logicalW, logicalH) {
+    if (!cv) return null;
+    var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    var w = logicalW || cv.width || 960;
+    var h = logicalH || cv.height || 400;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = '100%';
+      cv.style.height = 'auto';
+      cv.style.aspectRatio = w + ' / ' + h;
+    }
+    var ctx = cv.getContext('2d');
+    if (ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function abrirPainelProgresso() {
+    if (window.CFIS_PROGRESSO_UI && typeof window.CFIS_PROGRESSO_UI.abrir === 'function') {
+      window.CFIS_PROGRESSO_UI.abrir();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = getBase() + 'assets/js/cfis-progresso-ui.js?v=' + encodeURIComponent(getAssetVersion());
+    s.onload = function () {
+      if (window.CFIS_PROGRESSO_UI && typeof window.CFIS_PROGRESSO_UI.abrir === 'function') {
+        window.CFIS_PROGRESSO_UI.abrir();
+      }
+    };
+    document.body.appendChild(s);
+  }
+
+  /* =======================================================================
+     BUSCA GLOBAL RÁPIDA (Ctrl+K / Cmd+K)
+     ======================================================================= */
+  var buscaItensCache = null;
+  var buscaAtivoIdx = 0;
+  var buscaTopicosCarregado = false;
+
+  function construirIndiceBusca() {
+    if (buscaItensCache) return buscaItensCache;
+    var base = getBase();
+    var itens = [
+      { tipo: 'Página', titulo: 'Início — Unidades e Módulos', desc: 'Grade completa da disciplina', href: base + 'index.html', tags: 'inicio home grade unidades modulos' },
+      { tipo: 'Página', titulo: 'Aula Inaugural', desc: 'Apresentação interativa em Atos (Capa + Atos 1–8)', href: base + 'aula-inaugural.html', tags: 'aula inaugural mars orbiter notacao ordem grandeza' },
+      { tipo: 'Ferramenta', titulo: 'Laboratório de Dados (MMQ)', desc: 'Linearização, regressão linear, incertezas e gráfico HiDPI', href: base + 'lab-dados.html', tags: 'lab dados mmq regressao linear incerteza grafico png' },
+      { tipo: 'Ferramenta', titulo: 'Folha de Fórmulas (PDF)', desc: 'Formulário consolidado imprimível em 1–2 páginas A4', href: base + 'formulas.html', tags: 'folha formulas cola revisao prova pdf imprimir' },
+      { tipo: 'Ferramenta', titulo: 'Gerador de Listas (PDF)', desc: 'Gera Lista do Aluno e Gabarito dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista pdf exercicios gabarito' },
+      { tipo: 'Ferramenta', titulo: 'Simulado Cronometrado (Quiz)', desc: 'Quiz interativo com timer, autocorreção e revisão no Saiba Mais', href: base + 'simulado.html', tags: 'simulado quiz cronometrado treino prova revisao' },
+      { tipo: 'Apresentação', titulo: 'Pitch / Apresentação da CFIS II', desc: 'Recursos, diferenciais e guia completo para instalar como app (PWA)', href: base + 'pitch.html', tags: 'pitch apresentacao instalar app pwa offline android ios' },
+      { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
+      { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
+    ];
+
+    if (Array.isArray(window.CFIS_BUSCA_TOPICOS)) {
+      window.CFIS_BUSCA_TOPICOS.forEach(function (tp) {
+        itens.push({
+          tipo: tp.tipo || 'Tópico Saiba Mais',
+          titulo: tp.titulo,
+          desc: tp.desc || '',
+          href: base + tp.href,
+          tags: tp.tags || ''
+        });
+      });
+    }
+
+    var est = window.CFIS_ESTRUTURA;
+    if (est && Array.isArray(est.unidades)) {
+      est.unidades.forEach(function (u) {
+        (u.modulos || []).forEach(function (m) {
+          if (m.visivel === false || !m.arquivo) return;
+          var codLow = String(m.codigo || '').toLowerCase();
+          itens.push({
+            tipo: 'Módulo',
+            titulo: m.codigo + ' — ' + m.titulo,
+            desc: m.resumo || ('Unidade ' + u.numero + ' • ' + u.titulo),
+            href: base + m.arquivo,
+            tags: [m.codigo, m.titulo, m.resumo, m.labResumo, m.tbl, u.titulo].filter(Boolean).join(' ')
+          });
+          if (SAIBA_MAIS_DISPONIVEIS[codLow]) {
+            itens.push({
+              tipo: 'Saiba Mais',
+              titulo: 'Saiba Mais • ' + m.codigo + ' — ' + SAIBA_MAIS_DISPONIVEIS[codLow].titulo,
+              desc: 'Resumo expandido, deduções passo a passo, SVGs e aplicações',
+              href: base + 'saiba-mais.html?mod=' + encodeURIComponent(codLow),
+              tags: 'saiba mais guia deducao resumo ' + m.codigo + ' ' + m.titulo
+            });
+          }
+          var rev = est.revisaoPorModulo && est.revisaoPorModulo[codLow];
+          if (rev && Array.isArray(rev.sintese)) {
+            rev.sintese.forEach(function (linha, i) {
+              var limpo = String(linha || '').replace(/<[^>]+>/g, '').replace(/\$/g, '');
+              itens.push({
+                tipo: 'Fórmula/Síntese',
+                titulo: m.codigo + ' • Síntese ' + (i + 1),
+                desc: limpo,
+                href: base + m.arquivo + '#conceito',
+                tags: m.codigo + ' ' + m.titulo + ' ' + limpo
+              });
+            });
+          }
+        });
+      });
+    }
+
+    buscaItensCache = itens;
+    return itens;
+  }
+
+  function normTexto(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function renderResultadosBusca(termo) {
+    var lista = byId('busca-global-lista');
+    if (!lista) return;
+    var todos = construirIndiceBusca();
+    var q = normTexto(termo).trim();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    var filtrados = tokens.length
+      ? todos.filter(function (it) {
+          var alvo = normTexto(it.tipo + ' ' + it.titulo + ' ' + it.desc + ' ' + it.tags);
+          return tokens.every(function (tk) { return alvo.indexOf(tk) >= 0; });
+        })
+      : todos.slice(0, 14);
+
+    if (!filtrados.length) {
+      lista.innerHTML = '<div class="busca-vazio">Nenhum resultado para <strong>' + String(termo).replace(/[&<>"]/g, '') + '</strong>.</div>';
+      buscaAtivoIdx = 0;
+      return;
+    }
+
+    var exibir = filtrados.slice(0, 16);
+    if (buscaAtivoIdx >= exibir.length) buscaAtivoIdx = 0;
+
+    lista.innerHTML = exibir.map(function (it, idx) {
+      return (
+        '<a class="busca-item' + (idx === buscaAtivoIdx ? ' ativo' : '') + '" href="' + it.href + '" data-busca-idx="' + idx + '">' +
+          '<div class="busca-item-topo">' +
+            '<span class="busca-item-titulo">' + it.titulo + '</span>' +
+            '<span class="badge badge-primary">' + it.tipo + '</span>' +
+          '</div>' +
+          '<div class="busca-item-desc">' + it.desc + '</div>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  function abrirBuscaGlobal() {
+    var f = byId('modal-busca-fundo');
+    if (!f) {
+      f = document.createElement('div');
+      f.id = 'modal-busca-fundo';
+      f.className = 'modal-fundo';
+      f.innerHTML =
+        '<div id="modal-busca-caixa" class="modal-caixa modal-busca-caixa" role="dialog" aria-modal="true" aria-label="Busca rápida da CFIS II">' +
+          '<div class="busca-input-wrap">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>' +
+            '<input id="busca-global-input" type="search" placeholder="Buscar módulos, equações, Saiba Mais, ferramentas..." autocomplete="off" />' +
+            '<button id="btn-fechar-busca" type="button" class="btn-fechar" aria-label="Fechar busca">✕</button>' +
+          '</div>' +
+          '<div id="busca-global-lista" class="busca-lista"></div>' +
+          '<div class="busca-rodape">' +
+            '<span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>' +
+            '<span><kbd>Enter</kbd> abrir</span>' +
+            '<span><kbd>Esc</kbd> fechar</span>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(f);
+      f.addEventListener('click', fecharBuscaGlobal);
+      byId('modal-busca-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+      byId('btn-fechar-busca').addEventListener('click', fecharBuscaGlobal);
+
+      var inp = byId('busca-global-input');
+      inp.addEventListener('input', function () {
+        buscaAtivoIdx = 0;
+        renderResultadosBusca(inp.value);
+      });
+      inp.addEventListener('keydown', function (ev) {
+        var itens = Array.from(document.querySelectorAll('#busca-global-lista .busca-item'));
+        if (!itens.length) return;
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          buscaAtivoIdx = (buscaAtivoIdx + 1) % itens.length;
+          itens.forEach(function (el, i) { el.classList.toggle('ativo', i === buscaAtivoIdx); });
+          itens[buscaAtivoIdx].scrollIntoView({ block: 'nearest' });
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          buscaAtivoIdx = (buscaAtivoIdx - 1 + itens.length) % itens.length;
+          itens.forEach(function (el, i) { el.classList.toggle('ativo', i === buscaAtivoIdx); });
+          itens[buscaAtivoIdx].scrollIntoView({ block: 'nearest' });
+        } else if (ev.key === 'Enter') {
+          ev.preventDefault();
+          var alvo = itens[buscaAtivoIdx];
+          if (alvo && alvo.href) window.location.href = alvo.href;
+        }
+      });
+    }
+
+    buscaAtivoIdx = 0;
+    f.classList.add('aberto');
+    var input = byId('busca-global-input');
+    renderResultadosBusca(input ? input.value : '');
+    if (!buscaTopicosCarregado && !Array.isArray(window.CFIS_BUSCA_TOPICOS)) {
+      buscaTopicosCarregado = true;
+      var sc = document.createElement('script');
+      sc.src = getBase() + 'dados/indice-busca.js?v=' + encodeURIComponent(getAssetVersion());
+      sc.onload = function () {
+        buscaItensCache = null;
+        renderResultadosBusca(input ? input.value : '');
+      };
+      document.body.appendChild(sc);
+    }
+    window.setTimeout(function () { if (input) input.focus(); }, 25);
+  }
+
+  function fecharBuscaGlobal() {
+    var f = byId('modal-busca-fundo');
+    if (f) f.classList.remove('aberto');
+  }
+
+  /* =======================================================================
+     EXPORTAÇÃO PNG 2× COM MARCA D'ÁGUA PARA TODOS OS SIMULADORES DO LAB
+     ======================================================================= */
+  function exportarCanvasSimuladorPNG(canvas, titulo) {
+    if (!canvas || !canvas.width || !canvas.height) return;
+    try {
+      var escala = 2;
+      var pad = 20 * escala;
+      var headerH = 34 * escala;
+      var outW = canvas.width * escala + pad * 2;
+      var outH = canvas.height * escala + pad * 2 + headerH;
+
+      var off = document.createElement('canvas');
+      off.width = outW;
+      off.height = outH;
+      var ctx = off.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, outW, outH);
+
+      // Cabeçalho limpo
+      var cfg = getConfig();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '700 ' + (14 * escala) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText((titulo || document.title || cfg.sigla), pad, pad / 2 + headerH / 2);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 ' + (11 * escala) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'right';
+      var dataTxt = new Date().toLocaleDateString('pt-BR');
+      ctx.fillText(cfg.sigla + ' • ' + dataTxt, outW - pad, pad / 2 + headerH / 2);
+
+      ctx.drawImage(canvas, pad, headerH + pad / 2, canvas.width * escala, canvas.height * escala);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = escala;
+      ctx.strokeRect(pad, headerH + pad / 2, canvas.width * escala, canvas.height * escala);
+
+      desenharMarcaDagua(ctx, outW, outH);
+
+      var cod = obterCodigoModuloDaPagina(getPaginaAtual()) || 'sim';
+      var slug = String(titulo || cod).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+      var link = document.createElement('a');
+      link.download = (getConfig().sigla || 'cfis').toLowerCase().replace(/\s+/g, '') + '-' + (slug || cod) + '.png';
+      link.href = off.toDataURL('image/png');
+      link.click();
+      mostrarAviso('Imagem PNG 2× exportada com marca d\'água!');
+    } catch (err) {
+      mostrarAviso('Não foi possível exportar este gráfico em PNG.');
+    }
+  }
+
+  function injetarBotoesExportPNG() {
+    var pagAtual = getPaginaAtual();
+    if (pagAtual.indexOf('modulos/') !== 0) return;
+    var painelLab = document.querySelector('.tab-panel[data-panel="lab"]');
+    if (!painelLab) return;
+
+    var canvases = Array.from(painelLab.querySelectorAll('canvas'));
+    canvases.forEach(function (cv, idx) {
+      if (cv.getAttribute('data-cfis-png-bound') === 'true') return;
+      var w = cv.width || cv.clientWidth || 0;
+      if (w > 0 && w < 160) return;
+      if (cv.parentElement && cv.parentElement.querySelector('[data-export-png]')) return;
+      cv.setAttribute('data-cfis-png-bound', 'true');
+
+      var card = cv.closest('.card, .sim-box, .lab-card') || cv.parentElement;
+      var titEl = card ? card.querySelector('h2, h3, .card-title') : null;
+      var cod = obterCodigoModuloDaPagina(pagAtual).toUpperCase();
+      var titulo = (titEl && titEl.textContent.trim()) || (cod + ' — Simulação ' + (idx + 1));
+
+      var bar = document.createElement('div');
+      bar.className = 'sim-png-bar';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-outline btn-sm btn-export-png';
+      btn.setAttribute('data-export-png', 'true');
+      btn.title = 'Baixar imagem PNG em alta resolução (2×) com marca d\'água';
+      btn.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>' +
+          '<polyline points="7 10 12 15 17 10"></polyline>' +
+          '<line x1="12" y1="15" x2="12" y2="3"></line>' +
+        '</svg><span>Salvar PNG 2×</span>';
+      btn.addEventListener('click', function () {
+        exportarCanvasSimuladorPNG(cv, titulo);
+      });
+      bar.appendChild(btn);
+
+      if (cv.nextSibling) cv.parentNode.insertBefore(bar, cv.nextSibling);
+      else cv.parentNode.appendChild(bar);
+    });
+  }
+
+  /* =======================================================================
+     PWA / MODO OFFLINE REAL (manifest.json + Service Worker)
+     ======================================================================= */
+  function registrarPWA() {
+    var base = getBase();
+    if (!document.querySelector('link[rel="manifest"]') && document.head) {
+      var lnk = document.createElement('link');
+      lnk.rel = 'manifest';
+      lnk.href = base + 'manifest.json';
+      document.head.appendChild(lnk);
+    }
+    if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
+    } catch (e) {}
   }
 
   /* =======================================================================
@@ -1120,6 +1765,8 @@
       var nextIdx = Math.max(0, target);
       if (nextIdx !== slideState.idx) {
         slideState.idx = nextIdx;
+        var codNav = obterCodigoModuloDaPagina(getPaginaAtual());
+        if (codNav) progressoApi.marcarSlide(codNav, slideState.idx);
         atualizarSlidesConceito();
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
@@ -1177,7 +1824,21 @@
 
     slideState.slides = slides;
     slideState.total = slides.length;
-    slideState.idx = 0;
+    var slideInicial = lerSlideInicialDaUrl(slides.length);
+    slideState.idx = slideInicial >= 0 ? slideInicial : 0;
+
+    var codPag = obterCodigoModuloDaPagina(getPaginaAtual());
+    if (codPag) progressoApi.marcarSlide(codPag, slideState.idx);
+    if (slideInicial >= 0) {
+      var slAlvo = slides[slideInicial];
+      if (slAlvo && !document.body.classList.contains('modo-projetor')) {
+        window.setTimeout(function () {
+          slAlvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          slAlvo.classList.add('slide-destaque-retorno');
+          window.setTimeout(function () { slAlvo.classList.remove('slide-destaque-retorno'); }, 1800);
+        }, 120);
+      }
+    }
 
     if (!byId('cfis-slide-bar')) {
       var dotsHtml = slides.map(function (_, i) {
@@ -1736,7 +2397,7 @@
     var posTexto = 'Módulo ' + (idx + 1) + ' de ' + sequencia.length + ' na trilha <strong>' + est.disciplina + '</strong>';
     var resumoTitulo = anterior
       ? ('Revisão rápida: ' + anterior.codigo + ' → ' + atual.codigo + ' • Resgate de pré-requisitos')
-      : ('Revisão rápida: Física I → ' + atual.codigo + ' • Resgate de pré-requisitos');
+      : ('Resgate rápido de entrada • ' + atual.codigo);
 
     var html =
       '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.78rem 1.05rem;font-weight:700;color:var(--primary);font-size:0.9rem;">' +
@@ -1826,7 +2487,7 @@
 
     var lista = byId('modal-modo-lista');
     var ativo = est.perfilAtivo;
-    var ordem = ['completo', 'fft-2026', 'teorica'];
+    var ordem = ['2027-integrada', 'teorica', 'experimental', 'completo'];
     Object.keys(est.perfis).forEach(function (k) {
       if (ordem.indexOf(k) === -1) ordem.push(k);
     });
@@ -1901,7 +2562,16 @@
     selecionarAba: selecionarAba,
     alternarModoProjetor: alternarModoProjetor,
     abrirModalInfo: abrirModalInfo,
-    fecharModalInfo: fecharModalInfo
+    fecharModalInfo: fecharModalInfo,
+    confirmar: confirmar,
+    abrirBuscaGlobal: abrirBuscaGlobal,
+    fecharBuscaGlobal: fecharBuscaGlobal,
+    progresso: progressoApi,
+    abrirPainelProgresso: abrirPainelProgresso,
+    canvasVisivel: canvasVisivel,
+    prepararCanvasHiDPI: prepararCanvasHiDPI,
+    alternarTema: alternarTema,
+    exportarCanvasPNG: exportarCanvasSimuladorPNG
   };
 
   var SAIBA_MAIS_DISPONIVEIS = {
@@ -1951,7 +2621,7 @@
     slides.forEach(function (slide, idx) {
       if (slide.querySelector('.btn-saiba-mais')) return;
       var topicoId = 't' + (idx + 1);
-      var href = base + 'saiba-mais.html?mod=' + encodeURIComponent(cod) + '#' + topicoId;
+      var href = base + 'saiba-mais.html?mod=' + encodeURIComponent(cod) + '&slide=' + (idx + 1) + '#' + topicoId;
 
       var btn = document.createElement('a');
       btn.className = 'btn-saiba-mais';
@@ -1983,9 +2653,29 @@
     iniciarSlidesConceito();
     iniciarSlidesPorSecao();
     injetarBotoesSaibaMais();
+    injetarBotoesExportPNG();
+    aplicarProgressoNosCards();
+    window.setTimeout(aplicarProgressoNosCards, 0);
+    registrarPWA();
     var pagAtual = getPaginaAtual();
+    if (pagAtual === 'index.html' && window.MutationObserver) {
+      var gradeEl = byId('grade-unidades');
+      if (gradeEl) {
+        var obsProg = new MutationObserver(function () {
+          aplicarProgressoNosCards();
+        });
+        obsProg.observe(gradeEl, { childList: true });
+      }
+    }
     if (window.CFIS_ESTRUTURA) injetarRevisaoDinamica(window.CFIS_ESTRUTURA, pagAtual);
     renderizarMath(document.body);
+    document.addEventListener('cfis:acesso-atualizado', aplicarProgressoNosCards);
+    document.addEventListener('cfis:progresso-atualizado', aplicarProgressoNosCards);
+    document.addEventListener('cfis:tabchange', function (ev) {
+      if (ev.detail && ev.detail.aba === 'lab') {
+        window.setTimeout(injetarBotoesExportPNG, 120);
+      }
+    });
 
     // Salva último módulo visitado para o botão "Voltar ao Módulo" no Lab de Dados
     if (pagAtual.indexOf('modulos/') === 0) {
@@ -2046,7 +2736,17 @@
     });
 
     document.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
+        if (getPaginaAtual() !== 'votar.html') {
+          ev.preventDefault();
+          abrirBuscaGlobal();
+          return;
+        }
+      }
       if (ev.key === 'Escape') {
+        fecharBuscaGlobal();
+        fecharModalConfirmar(false);
+        if (window.CFIS_PROGRESSO_UI && window.CFIS_PROGRESSO_UI.fechar) window.CFIS_PROGRESSO_UI.fechar();
         fecharGaveta();
         fecharModalCadeado();
         fecharModalInfo();

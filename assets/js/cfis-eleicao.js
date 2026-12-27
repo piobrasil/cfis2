@@ -431,22 +431,27 @@
   function excluirEleicao() {
     if (!eleicaoAtiva) return;
     var lb = labelsModo();
-    if (!window.confirm(lb.confirmMsg)) return;
-    var idParaExcluir = eleicaoAtiva.id;
-    var urlGas = getWebAppUrl();
-    eleicaoAtiva = null;
-    candidatos = ['', ''];
-    tituloInput = '';
-    if (modoAtual === 'questao') {
-      fechar();
-    } else {
-      renderCadastro();
-    }
-    if (urlGas && idParaExcluir) {
-      fetch(urlGas + '?acao=eleicao_excluir&id=' + encodeURIComponent(idParaExcluir), { method: 'GET' })
-        .catch(function () {});
-    }
-    avisar('Votação excluída.');
+    var confirmarFn = (window.CFIS && window.CFIS.confirmar)
+      ? window.CFIS.confirmar(lb.confirmMsg, { titulo: 'Excluir votação', confirmarTexto: 'Excluir', perigoso: true })
+      : Promise.resolve(window.confirm(lb.confirmMsg));
+    confirmarFn.then(function (ok) {
+      if (!ok || !eleicaoAtiva) return;
+      var idParaExcluir = eleicaoAtiva.id;
+      var urlGas = getWebAppUrl();
+      eleicaoAtiva = null;
+      candidatos = ['', ''];
+      tituloInput = '';
+      if (modoAtual === 'questao') {
+        fechar();
+      } else {
+        renderCadastro();
+      }
+      if (urlGas && idParaExcluir) {
+        fetch(urlGas + '?acao=eleicao_excluir&id=' + encodeURIComponent(idParaExcluir), { method: 'GET' })
+          .catch(function () {});
+      }
+      avisar('Votação excluída.');
+    });
   }
 
   function carregarResultados(enviarEmail) {

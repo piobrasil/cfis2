@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CFIS II — Central de Física II • Prof. Dr. Pedro Ivo Brasil — Portal digital interativo de Física II / FFT para Engenharia" />
+  <meta name="theme-color" content="#243E6E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <title>CFIS II — Central de Física II • Prof. Dr. Pedro Ivo Brasil</title>
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="assets/css/cfis.css" />
@@ -62,6 +66,9 @@
           <div class="hero-autor" style="margin-top:0.15rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
             <span><strong>Prof. Dr. Pedro Ivo Brasil</strong></span>
             <span class="badge badge-amber" id="badge-perfil-ativo" style="font-size:0.72rem;">Grade Completa • M0–M11</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-hero-progresso" onclick="window.CFIS && window.CFIS.abrirPainelProgresso()">Meu Progresso</button>
+            <a class="btn btn-outline btn-sm" href="formulas.html">Folha de Fórmulas</a>
+            <a class="btn btn-outline btn-sm" href="listas.html">Gerador de Listas</a>
           </div>
           <p class="text-sec" style="font-size:0.86rem;margin-top:0.35rem;max-width:68ch;">
             Cobertura integral dos livros <em>Física Aplicada à Engenharia II (BAE165 — Maceti)</em> e <em>Física Geral II (Saggioro)</em>. Para alternar para a <strong>Grade 2026 (FFT)</strong>, abra <strong>☰ Índice → Modo</strong>.

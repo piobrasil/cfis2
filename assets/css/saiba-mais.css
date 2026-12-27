@@ -606,6 +606,8 @@
   .sm-toc,
   .sm-hero-acoes,
   .sm-voltar-slide,
+  .sm-btn-revisado,
+  .btn-copiar-latex,
   footer,
   #aviso-flutuante {
     display: none !important;
@@ -647,4 +649,118 @@
   .sm-topico {
     page-break-before: auto;
   }
+}
+
+/* Botões Copiar LaTeX & Marcar Revisado */
+.sm-topico-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.sm-btn-revisado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-sec);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sm-btn-revisado:hover {
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-btn-revisado.ativo {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-toc-link.revisado .sm-toc-num {
+  background: var(--green-soft);
+  color: var(--green-hover);
+}
+
+.sm-toc-progresso {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--green-hover);
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  text-align: center;
+}
+
+.sm-eq-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sm-eq-wrap .sm-passo-eq {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-copiar-latex {
+  flex-shrink: 0;
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-sec);
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.btn-copiar-latex:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn-copiar-latex.copiado {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-exemplo-box {
+  background: var(--amber-soft, #FFFBEB);
+  border: 1px solid var(--amber-border, #FCD34D);
+  border-left: 4px solid var(--amber, #D97706);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sm-exemplo-enunciado {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.sm-exemplo-solucao {
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.55;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--amber-border, #FCD34D);
 }
