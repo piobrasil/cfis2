@@ -436,9 +436,15 @@
     }
 
     cv.style.cursor = 'ns-resize';
-    cv.addEventListener('pointerdown', function (e) { dragging = true; cv.setPointerCapture(e.pointerId); applyY(e.clientY); });
+    cv.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.isPrimary === false) return;
+      dragging = true;
+      cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+      applyY(e.clientY);
+    });
     cv.addEventListener('pointermove', function (e) { if (dragging) applyY(e.clientY); });
     cv.addEventListener('pointerup', function () { dragging = false; });
+    cv.addEventListener('pointercancel', function () { dragging = false; });
 
     function novoDesafio() {
       revelar = false; chuteIn.value = ''; feedbackEl.textContent = '';

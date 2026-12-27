@@ -554,13 +554,14 @@
       desenhar();
     }
     cv.addEventListener('pointerdown', function (ev) {
-      if (modo === 'desafio') return;
+      if (modo === 'desafio' || ev.pointerType === 'touch' || ev.isPrimary === false) return;
       var rect = cv.getBoundingClientRect();
       var x = ev.clientX - rect.left;
       if (x >= tankGeo.x && x <= tankGeo.x + tankGeo.w) { dragging = true; parar(); updateFromPointer(ev); }
     });
     window.addEventListener('pointermove', function (ev) { if (dragging) updateFromPointer(ev); });
     window.addEventListener('pointerup', function () { dragging = false; });
+    window.addEventListener('pointercancel', function () { dragging = false; });
 
     function tick(ts) {
       if (!playing) return;
