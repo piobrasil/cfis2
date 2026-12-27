@@ -502,10 +502,22 @@
       var px = sunX + p.xUA * scale;
       var py = sunY - p.yUA * scale;
 
-      // Raio vetor r
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(px, py); ctx.stroke();
+      // Raio vetor r (do Sol ao planeta, ponta na borda do planeta)
+      var rDx = px - sunX, rDy = py - sunY, rLen = Math.hypot(rDx, rDy);
+      if (rLen > 18) {
+        var rUx = rDx / rLen, rUy = rDy / rLen;
+        if (window.CFIS && window.CFIS.desenharSeta) {
+          window.CFIS.desenharSeta(ctx, sunX, sunY, sunX + rUx * (rLen - 9), sunY + rUy * (rLen - 9), {
+            cor: 'rgba(255,255,255,0.72)', largura: 1.8, cabeca: 8, halo: false,
+            rotulo: 'r', offX: -rDx * 0.5 + rUy * 12, offY: -rDy * 0.5 - rUx * 12,
+            corRotulo: 'rgba(255,255,255,0.85)', font: '700 11px ui-monospace, monospace'
+          });
+        } else {
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(px, py); ctx.stroke();
+        }
+      }
 
       // Vetor velocidade tangencial proporcional a v
       var vScale = Math.min(76, Math.max(20, (p.v_kms / Math.max(p.vp_kms, 1)) * 66));
