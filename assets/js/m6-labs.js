@@ -347,9 +347,9 @@
         '<strong>Gráfico linear:</strong> a inclinação da reta $p\\times h$ vale $\\rho g$ e o intercepto em $h=0$ vale $p_0$.'
       ],
       passos: [
-        'Alterne o fluido (<em>Água</em>, <em>Óleo</em>, <em>Glicerina</em>, <em>Mercúrio</em>) e observe a inclinação da reta.',
-        '<strong>Arraste a sonda</strong> diretamente no tanque ou use o controle de profundidade $h$.',
-        'Ative o modo <strong>Desafio</strong> para calcular $p_{\\text{abs}}$ em kPa.'
+        { titulo: 'Selecione o fluido do tanque', subitens: ['Alterne entre <em>Água</em>, <em>Óleo</em>, <em>Glicerina</em> e <em>Mercúrio</em> observando a inclinação de $p(h)$.'] },
+        { titulo: 'Meça a pressão com a sonda', subitens: ['<strong>Arraste a sonda</strong> diretamente no tanque ou mova o slider de profundidade $h$.'] },
+        { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Obtenha a pressão absoluta $p_{\\text{abs}}$ em $\\text{kPa}$ e valide.'] }
       ],
       interacoes: [
         { nome: 'Arraste vertical', desc: 'Mova a sonda dentro do tanque com o mouse ou toque.' },
@@ -365,9 +365,8 @@
         '<strong>Conservação:</strong> $A_1 d_1 = A_2 d_2 \\implies W_1 = F_1 d_1 = F_2 d_2 = W_2$.'
       ],
       passos: [
-        'Teste os presets (<em>Elevador Carro</em>, <em>Freio Hidráulico</em>, <em>Macaco 25×</em>).',
-        'Pressione <strong>▶ Aplicar F₁</strong> para ver os êmbolos moverem-se mantendo o volume.',
-        'Confira nos KPIs que $W_1$ e $W_2$ são rigorosamente iguais!'
+        { titulo: 'Carregue um sistema de Pascal', subitens: ['Teste <em>Elevador Carro</em>, <em>Freio Hidráulico</em> e <em>Macaco 25×</em>.'] },
+        { titulo: 'Acione a prensa e compare trabalhos', subitens: ['Pressione <strong>▶ Aplicar F₁</strong> para ver os êmbolos se moverem conservando o volume deslocado.', 'Confirme nos KPIs que $W_1$ e $W_2$ são rigorosamente iguais.'] }
       ],
       interacoes: [
         { nome: 'Êmbolos animados', desc: 'Mostram proporcionalmente o curso maior $d_1$ e menor $d_2$.' },
@@ -383,8 +382,8 @@
         '<strong>Menor $\\rho$, maior coluna:</strong> o líquido menos denso fica sempre mais alto acima da interface.'
       ],
       passos: [
-        'Escolha pares prontos (<em>Óleo / Água</em>, <em>Água / Glicerina</em>, <em>Água / Mercúrio</em>).',
-        'Ajuste $\\rho_1$, $\\rho_2$ e $h_1$ e veja $h_2$ recalcular e equilibrar com animação.'
+        { titulo: 'Escolha o par de fluidos imiscíveis', subitens: ['Use os presets <em>Óleo / Água</em>, <em>Água / Glicerina</em> e <em>Água / Mercúrio</em>.'] },
+        { titulo: 'Ajuste densidades e coluna $h_1$', subitens: ['Varie $\\rho_1$, $\\rho_2$ e $h_1$ acompanhando o recalculo animado de $h_2$ por $\\rho_1 h_1 = \\rho_2 h_2$.'] }
       ],
       interacoes: [
         { nome: 'Linha isobárica', desc: 'Tracejado verde mostra os dois pontos com mesma pressão.' },

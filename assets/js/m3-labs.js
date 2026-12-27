@@ -204,9 +204,9 @@
         '<strong>Dissipativo:</strong> $E_c + E_{pg} + E_{\\text{térm}} = E_{\\text{total}}$ (energia sempre conservada, mas $E_m$ cai!).'
       ],
       passos: [
-        'Alterne entre <em>Sem atrito</em> e <em>Com atrito</em>.',
-        'Observe a barra vermelha de energia térmica crescendo à medida que a bolinha perde altura máxima.',
-        'No modo <strong>Desafio</strong>, calcule $v_{\\max} = \\sqrt{2gh_0}$ no ponto mais baixo sem atrito.'
+        { titulo: 'Compare pista ideal e com atrito', subitens: ['Alterne entre <em>Sem atrito</em> e <em>Com atrito</em> na barra superior.'] },
+        { titulo: 'Monitore a conservação e a perda térmica', subitens: ['Observe a barra vermelha de energia térmica crescer conforme a esfera perde altura máxima.'] },
+        { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Sem atrito, determine $v_{\\max} = \\sqrt{2gh_0}$ no ponto mais baixo e valide.'] }
       ],
       interacoes: [
         { nome: 'Barras empilhadas ao vivo', desc: 'Mostram instantaneamente $E_c$, $E_{pg}$, $E_{\\text{térm}}$ e $E_{\\text{total}}$.' }
@@ -221,8 +221,8 @@
         '<strong>Fórmula direta:</strong> $h_{\\max} = \\dfrac{kx^2}{2mg(1 + \\mu_c\\cot\\theta)}$.'
       ],
       passos: [
-        'Clique nos presets (<em>Ideal</em>, <em>Com Atrito</em>, <em>Mola Forte</em>, <em>Rampa 45°</em>) e dispare o bloco.',
-        'Compare o rendimento $\\eta = E_{pg}/E_{p,el}$ com e sem atrito.'
+        { titulo: 'Carregue uma configuração de lançamento', subitens: ['Clique em <em>Ideal</em>, <em>Com Atrito</em>, <em>Mola Forte</em> ou <em>Rampa 45°</em> e dispare o bloco.'] },
+        { titulo: 'Avalie o rendimento energético', subitens: ['Compare a razão $\\eta = E_{pg}/E_{p,el}$ entre os casos conservativo e dissipativo.'] }
       ],
       interacoes: [
         { nome: 'Animação em 2 fases', desc: 'Descompressão da mola seguida pela subida freada na rampa.' }
@@ -237,8 +237,8 @@
         '<strong>Velocidade máxima (base):</strong> $v_{\\max} = \\sqrt{2gh_0}$ (sem ar).'
       ],
       passos: [
-        'Pressione <strong>▶ Oscilar</strong> e observe as barras de $E_c$ e $E_{pg}$ trocarem energia perfeitamente.',
-        'Ative <em>Com ar (amortecido)</em> para ver a amplitude decair enquanto $E_{\\text{térm}}$ sobe.'
+        { titulo: 'Inicie a oscilação do pêndulo', subitens: ['Pressione <strong>▶ Oscilar</strong> acompanhando a troca contínua entre $E_c$ e $E_{pg}$.'] },
+        { titulo: 'Ative o amortecimento', subitens: ['Marque <em>Com ar (amortecido)</em> para ver a amplitude decair enquanto $E_{\\text{térm}}$ sobe.'] }
       ],
       interacoes: [
         { nome: 'Integração numérica (RK2)', desc: 'Física precisa mesmo para grandes ângulos como $80^\\circ$!' }

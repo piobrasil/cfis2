@@ -280,9 +280,9 @@
         '<strong>Energia cinética instantânea:</strong> $K(r) = E - U(r)$ — é a altura vertical entre a reta $E$ e a curva $U(r)$!'
       ],
       passos: [
-        'Alterne os presets (<em>Órbita Ligada</em>, <em>Circular 2R</em>, <em>Parabólico E = 0</em>, <em>Hiperbólico</em>).',
-        'Observe a sonda animada: em $E < 0$ ela bate no ponto de retorno $r_{\\max}$ e volta; em $E \\ge 0$ ela foge para o infinito.',
-        'Ative o modo <strong>Desafio</strong> para calcular o ponto de retorno $r_{\\max}/R$ ou o regime energético.'
+        { titulo: 'Alterne os regimes de energia mecânica', subitens: ['Teste <em>Órbita Ligada</em> ($E&lt;0$), <em>Circular 2R</em>, <em>Parabólico E = 0</em> e <em>Hiperbólico</em> ($E&gt;0$).'] },
+        { titulo: 'Acompanhe a sonda no poço de potencial', subitens: ['Em $E &lt; 0$ ela bate em $r_{\\max}$ e retorna; em $E \\ge 0$ ela escapa para o infinito.'] },
+        { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Determine o ponto de retorno $r_{\\max}/R$ ou classifique o regime energético.'] }
       ],
       interacoes: [
         { nome: 'Gap de energia cinética', desc: 'Região sombreada entre $E$ e $U(r)$ mostra onde $K(r) &gt; 0$.' },
@@ -298,9 +298,9 @@
         '<strong>Velocidade de escape:</strong> $v_{\\text{esc}} = \\sqrt{2GM/R} = \\sqrt{2}\\,v_1$ (escape parabólico).'
       ],
       passos: [
-        'Escolha um astro (<em>Lua</em>, <em>Marte</em>, <em>Terra</em> ou <em>Júpiter</em>).',
-        'Use os botões de disparo (<em>Suborbital</em>, <em>Circular</em>, <em>Elipse</em>, <em>Escape</em>, <em>Hiperbólico</em>) ou ajuste $v_0$.',
-        'No modo <strong>Desafio</strong>, calcule $v_{\\text{esc}}$ do astro sorteado usando $\\sqrt{2g_0 R}$.'
+        { titulo: 'Escolha o astro de lançamento', subitens: ['Alterne entre <em>Lua</em>, <em>Marte</em>, <em>Terra</em> e <em>Júpiter</em>.'] },
+        { titulo: 'Dispare com diferentes velocidades iniciais', subitens: ['Use os botões <em>Suborbital</em>, <em>Circular</em>, <em>Elipse</em>, <em>Escape</em> e <em>Hiperbólico</em> ou ajuste $v_0$.'] },
+        { titulo: 'Calcule $v_{\\text{esc}}$ no modo <strong>Desafio</strong>', subitens: ['Aplique $v_{\\text{esc}} = \\sqrt{2g_0 R}$ para o astro sorteado e verifique.'] }
       ],
       interacoes: [
         { nome: 'Física RK4 real', desc: 'A trajetória não é um desenho fixo — é integrada passo a passo pela Lei de Newton!' },

@@ -294,9 +294,9 @@
         '<strong>Bernoulli (horizontal):</strong> $p_1 + \\frac{1}{2}\\rho v_1^2 = p_2 + \\frac{1}{2}\\rho v_2^2$ — maior velocidade significa <strong>menor pressão estática</strong>!'
       ],
       passos: [
-        'Varie o diâmetro da garganta ($d_2$) e a vazão ($Q$) para ver as partículas acelerarem.',
-        'Observe as colunas piezométricas caindo drasticamente na seção estreita.',
-        'No modo <strong>Desafio</strong>, calcule a pressão $p_2$ na garganta em kPa.'
+        { titulo: 'Altere a geometria e a vazão do Venturi', subitens: ['Varie o diâmetro da garganta ($d_2$) e a vazão ($Q$) para ver as partículas acelerarem na seção estreita.'] },
+        { titulo: 'Leia a queda de pressão', subitens: ['Observe as colunas piezométricas baixarem drasticamente na garganta (efeito Bernoulli).'] },
+        { titulo: 'Calcule $p_2$ no modo <strong>Desafio</strong>', subitens: ['Combine continuidade e Bernoulli para achar a pressão $p_2$ em $\\text{kPa}$ e valide.'] }
       ],
       interacoes: [
         { nome: 'Partículas em tempo real', desc: 'A rapidez de cada traço reflete exatamente $v(x) = Q / A(x)$.' },
@@ -312,9 +312,9 @@
         '<strong>Alcance horizontal:</strong> $x = 2\\sqrt{h(H - h)}$, máximo em $h = H/2$ com $x_{\\max} = H$.'
       ],
       passos: [
-        'Mova o slider de profundidade $h$ e acompanhe o jato parabólico animado.',
-        'Teste os presets <em>Raso</em>, <em>Máximo (H/2)</em> e <em>Fundo</em> para comprovar a simetria!',
-        'No modo <strong>Desafio</strong>, calcule $v$ ou o alcance $x$.'
+        { titulo: 'Varie a profundidade do orifício', subitens: ['Mova o slider $h$ acompanhando a trajetória parabólica do jato em tempo real.'] },
+        { titulo: 'Comprove a simetria do alcance', subitens: ['Teste os presets <em>Raso</em>, <em>Máximo (H/2)</em> e <em>Fundo</em> e compare os alcances.'] },
+        { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Calcule $v = \\sqrt{2gh}$ ou o alcance $x$ e confira sua resposta.'] }
       ],
       interacoes: [
         { nome: 'Curva fantasma de referência', desc: 'Mostra tracejada a trajetória ótima ($h = H/2$) para comparação.' },
@@ -330,8 +330,8 @@
         '<strong>Potência útil elétrica:</strong> $P_{\\text{el}} = \\eta \\cdot P_{\\text{hid}}$ (MW).'
       ],
       passos: [
-        'Teste presets como <em>PCH Rural</em>, <em>Médio Porte</em> e <em>Unidade Itaipu</em>.',
-        'Alterne vazão $Q$, queda $H$ e rendimento $\\eta$ e veja a turbina acelerar!'
+        { titulo: 'Compare escalas de usinas hidrelétricas', subitens: ['Teste <em>PCH Rural</em>, <em>Médio Porte</em> e <em>Unidade Itaipu</em> na barra superior.'] },
+        { titulo: 'Varie vazão, queda e rendimento', subitens: ['Ajuste $Q$, $H$ e $\\eta$ acompanhando a rotação da turbina, a potência $P$ e as residências abastecidas.'] }
       ],
       interacoes: [
         { nome: 'Turbina animada', desc: 'A velocidade angular da roda acompanha a potência gerada.' },

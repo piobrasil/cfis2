@@ -290,9 +290,9 @@
         '<strong>Distância $d$:</strong> soma os <em>módulos</em> das áreas positiva e negativa.'
       ],
       passos: [
-        'Escolha um cenário pronto ou ajuste $v_0$, $a$ e $\\Delta t$.',
-        'Clique em <strong>▶ Simular</strong> para ver o carrinho percorrer a pista enquanto a área é pintada.',
-        'No modo <strong>Desafio</strong>, o resultado fica oculto: calcule $\\Delta s$ pela área antes de verificar.'
+        { titulo: 'Configure o cenário cinemático', subitens: ['Escolha um cenário pronto ou ajuste $v_0$, $a$ e $\\Delta t$ pelos controles deslizantes.'] },
+        { titulo: 'Simule e leia a área com sinal', subitens: ['Clique em <strong>▶ Simular</strong> para ver o carrinho percorrer a pista enquanto a área sob $v(t)$ é pintada.', 'Observe áreas acima do eixo como $+\\Delta s$ e abaixo como $-\\Delta s$.'] },
+        { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Com o resultado oculto, calcule $\\Delta s$ pela área geométrica antes de verificar sua resposta.'] }
       ],
       interacoes: [
         { nome: 'Cenários', desc: 'Acelerando, Frenagem com inversão e MRU.' },
@@ -309,9 +309,9 @@
         '<strong>Condição de escorregamento:</strong> só desce se $P_x > \\mu N$, ou seja, $\\tan\\theta > \\mu$.'
       ],
       passos: [
-        'Alterne entre <em>Equilíbrio</em>, <em>Iminência</em>, <em>Descida</em> e <em>Sem Atrito</em>.',
-        'Clique em <strong>▶ Soltar Bloco</strong> para testar fisicamente se ele desliza ou permanece parado.',
-        'Use o modo <strong>Desafio</strong> para calcular $\\theta_{\\lim} = \\arctan\\mu$.'
+        { titulo: 'Compare os regimes da rampa', subitens: ['Alterne entre <em>Equilíbrio</em>, <em>Iminência</em>, <em>Descida</em> e <em>Sem Atrito</em> na barra superior.'] },
+        { titulo: 'Teste fisicamente o movimento', subitens: ['Clique em <strong>▶ Soltar Bloco</strong> para conferir se o bloco permanece parado ou inicia o deslizamento.'] },
+        { titulo: 'Calcule o ângulo crítico no <strong>Desafio</strong>', subitens: ['Use $\\theta_{\\lim} = \\arctan\\mu$ para prever a iminência e valide no painel.'] }
       ],
       interacoes: [
         { nome: 'Vetores proporcionais', desc: '$\\vec{P}, \\vec{N}, \\vec{P}_x, \\vec{P}_y$ e $\\vec{f}_{at}$ atualizam ao vivo.' },
@@ -328,8 +328,8 @@
         '<strong>Sinal de $\\cos\\theta$:</strong> positivo até $90^\\circ$, nulo em $90^\\circ$ e negativo acima de $90^\\circ$ (base direta do sinal do trabalho em M1!).'
       ],
       passos: [
-        'Teste os ângulos notáveis ($0^\\circ, 30^\\circ, 37^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$) e observe o triângulo retângulo.',
-        'Use o <strong>Conversor Rápido</strong> ao lado para conferir transformações de velocidade, área, volume, densidade e energia.'
+        { titulo: 'Explore projeções trigonométricas', subitens: ['Teste os ângulos notáveis ($0^\\circ, 30^\\circ, 37^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$) acompanhando o triângulo retângulo.'] },
+        { titulo: 'Confira unidades no <strong>Conversor Rápido</strong>', subitens: ['Use o painel lateral para checar transformações de velocidade, área, volume, densidade e energia.'] }
       ],
       interacoes: [
         { nome: 'Ângulos rápidos', desc: 'Salta direto para $0^\\circ, 30^\\circ, 37^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$.' },

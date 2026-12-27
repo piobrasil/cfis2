@@ -257,9 +257,9 @@
         '<strong>Variações:</strong> $\\Delta T_K = \\Delta T_C$ e $\\Delta T_F = 1{,}8\\,\\Delta T_C$ (sem somar 32 ou 273!).'
       ],
       passos: [
-        'Arraste diretamente sobre qualquer termômetro no gráfico (ou use o slider abaixo).',
-        'Clique nos presets de pontos fixos (<em>Zero abs.</em>, <em>Fusão</em>, <em>Corporal</em>, <em>Ebulição</em>, <em>−40°</em>).',
-        'Ative o modo <strong>Desafio</strong> para praticar conversões e variações $\\Delta T$.'
+        { titulo: 'Ajuste a temperatura nas três escalas', subitens: ['Arraste diretamente sobre qualquer termômetro no gráfico ou use o slider inferior.'] },
+        { titulo: 'Visite pontos fixos notáveis', subitens: ['Clique nos presets <em>Zero abs.</em>, <em>Fusão</em>, <em>Corporal</em>, <em>Ebulição</em> e <em>−40°</em>.'] },
+        { titulo: 'Treine no modo <strong>Desafio</strong>', subitens: ['Pratique conversões diretas e variações $\\Delta T$ entre Celsius, Fahrenheit e Kelvin.'] }
       ],
       interacoes: [
         { nome: 'Arraste vertical', desc: 'Clique e arraste no canvas para subir ou descer as colunas simultaneamente.' },
@@ -275,9 +275,9 @@
         '<strong>Resistência térmica:</strong> $R_{\\text{t}} = \\dfrac{L}{k A}$ (maior $L$ ou menor $k$ = melhor isolante).'
       ],
       passos: [
-        'Alterne entre <em>Cobre</em>, <em>Alumínio</em>, <em>Vidro</em>, <em>Tijolo</em> e <em>Isopor</em>.',
-        'Varie espessura $L$, área $A$ e temperaturas $T_1, T_2$ e veja a velocidade do fluxo animado!',
-        'No modo <strong>Desafio</strong>, calcule $\\Phi$ em watts.'
+        { titulo: 'Compare condutores e isolantes', subitens: ['Alterne entre <em>Cobre</em>, <em>Alumínio</em>, <em>Vidro</em>, <em>Tijolo</em> e <em>Isopor</em>.'] },
+        { titulo: 'Ajuste a geometria e o gradiente', subitens: ['Varie espessura $L$, área $A$ e temperaturas $T_1, T_2$ observando a velocidade do fluxo térmico animado.'] },
+        { titulo: 'Calcule o fluxo no <strong>Desafio</strong>', subitens: ['Aplique a Lei de Fourier para obter $\\Phi$ em watts e valide.'] }
       ],
       interacoes: [
         { nome: 'Gradiente térmico real', desc: 'Cor linear do quente (vermelho) ao frio (azul) ao longo da espessura $L$.' },

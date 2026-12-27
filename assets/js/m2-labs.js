@@ -263,9 +263,9 @@
         '<strong>TEC:</strong> $W_R = F_R\\cdot d = E_{c,f} - E_{c,0}$.'
       ],
       passos: [
-        'Teste <em>Acelerar</em> ($F_R > 0$) e <em>Frenagem</em> ($F_R < 0$).',
-        'Observe a barra amarela ($W_R$) somando ou subtraindo energia de $E_{c,0}$.',
-        'No modo <strong>Desafio</strong>, calcule $v_f = \\sqrt{v_0^2 + 2F_Rd/m}$.'
+        { titulo: 'Compare aceleração e frenagem', subitens: ['Teste os presets <em>Acelerar</em> ($F_R &gt; 0$) e <em>Frenagem</em> ($F_R &lt; 0$).'] },
+        { titulo: 'Acompanhe o Teorema Trabalho–Energia', subitens: ['Observe a barra amarela ($W_R$) somando ou subtraindo energia de $E_{c,0}$ em tempo real.'] },
+        { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Calcule $v_f = \\sqrt{v_0^2 + 2F_Rd/m}$ e confirme sua resposta.'] }
       ],
       interacoes: [
         { nome: 'Frenagem realista', desc: 'Se $E_{c,0} + W_R \\le 0$, o carrinho para exatamente onde $E_c = 0$!' },
@@ -281,8 +281,8 @@
         '<strong>Força conservativa:</strong> em trajeto fechado ($\\Delta h = 0$), $W_P = 0$.'
       ],
       passos: [
-        'Pressione <strong>▶ Soltar Esferas</strong> e compare as 3 barras de trabalho $W_P$.',
-        'Alterne entre <em>Descida (+)</em> e <em>Subida (−)</em> e observe a troca de sinal.'
+        { titulo: 'Compare diferentes trajetórias', subitens: ['Pressione <strong>▶ Soltar Esferas</strong> e compare as 3 barras de trabalho do peso $W_P$ para provar independência do caminho.'] },
+        { titulo: 'Verifique a troca de sinal', subitens: ['Alterne entre <em>Descida (+)</em> e <em>Subida (−)</em> e observe a inversão de sinal em $W_P$.'] }
       ],
       interacoes: [
         { nome: 'Gravidade ajustável', desc: 'Teste desde a Lua ($1{,}6\\,\\text{m/s}^2$) até a Terra ($10\\,\\text{m/s}^2$).' }
@@ -297,8 +297,8 @@
         '<strong>Energia elástica:</strong> $E_{p,el} = \\frac{1}{2}kx^2 = \\text{Área}(F\\times x)$.'
       ],
       passos: [
-        'Arraste o controle de deformação $x$ para valores positivos (estirar) ou negativos (comprimir).',
-        'Clique em <strong>▶ Soltar Mola</strong> para ver a oscilação harmônica em torno de $x=0$!'
+        { titulo: 'Explore tração e compressão da mola', subitens: ['Arraste o controle de deformação $x$ para valores positivos (estirar) ou negativos (comprimir).'] },
+        { titulo: 'Observe o gráfico $F\\times x$ e a oscilação', subitens: ['Clique em <strong>▶ Soltar Mola</strong> para acompanhar a oscilação harmônica em torno de $x = 0$.'] }
       ],
       interacoes: [
         { nome: 'Área sombreada ao vivo', desc: 'O triângulo cresce com $x^2$, mostrando por que pequenas deformações grandes exigem muita energia.' }

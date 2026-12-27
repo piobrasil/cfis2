@@ -307,9 +307,9 @@
         '<strong>3ª Lei:</strong> $T^2/a^3 = 1\\,\\text{ano}^2/\\text{UA}^3$ (para o Sistema Solar).'
       ],
       passos: [
-        'Escolha um planeta nos presets (<em>Terra</em>, <em>Marte</em>, <em>Mercúrio</em>, <em>Elipse Excêntrica</em>) ou arraste $e$.',
-        'Observe os dois setores fixos: verde no <strong>periélio</strong> (largo e curto) e âmbar no <strong>afélio</strong> (estreito e longo).',
-        'No modo <strong>Desafio</strong>, calcule $v_p$ ou $T$ usando as Leis de Kepler.'
+        { titulo: 'Configure a órbita elíptica', subitens: ['Escolha <em>Terra</em>, <em>Marte</em>, <em>Mercúrio</em> ou <em>Elipse Excêntrica</em> — ou arraste o controle de excentricidade $e$.'] },
+        { titulo: 'Comprove a Lei das Áreas', subitens: ['Compare o setor verde no <strong>periélio</strong> (largo e curto) com o setor âmbar no <strong>afélio</strong> (estreito e longo).'] },
+        { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Use as Leis de Kepler para calcular $v_p$ ou o período $T$ e valide.'] }
       ],
       interacoes: [
         { nome: 'Equação vis-viva ao vivo', desc: 'Calcula $v = \\sqrt{\\mu(2/r - 1/a)}$ a cada instante.' },
@@ -326,9 +326,9 @@
         '<strong>Velocidade orbital:</strong> $v = \\sqrt{\\dfrac{GM_T}{R_T + h}}$ • <strong>Período:</strong> $T = 2\\pi\\sqrt{\\dfrac{r^3}{GM_T}}$.'
       ],
       passos: [
-        'Clique nos presets <em>ISS / LEO</em>, <em>GPS</em> ou <em>GEO</em> para comparar instantaneamente $g$, $v$ e $T$.',
-        'Arraste o controle de altitude $h$ e observe o vetor $\\vec{F}_g$ (centrípeto) sempre perpendicular a $\\vec{v}$.',
-        'Ative o modo <strong>Desafio</strong> para estimar $g(h)$ ou $v_{\\text{orb}}$ em altitudes sorteadas.'
+        { titulo: 'Compare regimes orbitais reais', subitens: ['Clique em <em>ISS / LEO</em>, <em>GPS</em> ou <em>GEO</em> para comparar instantaneamente $g$, $v$ e $T$.'] },
+        { titulo: 'Varie a altitude $h$', subitens: ['Observe o vetor $\\vec{F}_g$ (centrípeto) permanecer sempre perpendicular à velocidade orbital $\\vec{v}$.'] },
+        { titulo: 'Estime no modo <strong>Desafio</strong>', subitens: ['Calcule $g(h)$ ou $v_{\\text{orb}}$ em altitudes sorteadas e confira.'] }
       ],
       interacoes: [
         { nome: 'Latência RTT ao vivo', desc: 'Exibe o tempo mínimo de ida e volta de um sinal de rádio ($2h/c$).' },

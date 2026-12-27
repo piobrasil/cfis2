@@ -195,9 +195,9 @@
         '<strong>Regra da dobra:</strong> no aquecimento, o metal de maior $\\alpha$ fica no lado externo (convexo).'
       ],
       passos: [
-        'Compare os presets <em>Aço + Cobre</em>, <em>Invar + Al</em> e <em>Resfriar −60 °C</em>.',
-        'Escolha dois materiais iguais (<em>Iguais</em>) e confirme que a lâmina permanece perfeitamente reta.',
-        'No modo <strong>Desafio</strong>, calcule $\\Delta L_1$ em milímetros.'
+        { titulo: 'Compare pares bimetálicos', subitens: ['Teste os presets <em>Aço + Cobre</em>, <em>Invar + Al</em> e <em>Resfriar −60 °C</em> para ver a curvatura térmica.'] },
+        { titulo: 'Confirme o caso de referência', subitens: ['Escolha materiais <em>Iguais</em> e verifique que a lâmina permanece perfeitamente reta.'] },
+        { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Obtenha $\\Delta L_1$ em milímetros e valide sua resposta.'] }
       ],
       interacoes: [
         { nome: 'Visualização em duas faixas', desc: 'Acima: dilatação linear da barra 1; abaixo: encurvamento real da lâmina bimetálica.' },
@@ -213,9 +213,9 @@
         '<strong>Anomalia da água:</strong> entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$, $\\Delta V_{\\text{real}} &lt; 0$ ao aquecer!'
       ],
       passos: [
-        'Clique no preset <em>Água 0→4 °C</em> e observe o nível <strong>baixar</strong> dentro do frasco!',
-        'Compare <em>Gasolina (verão)</em> e <em>Álcool</em> com <em>Mercúrio</em> para ver quem transborda mais.',
-        'No modo <strong>Desafio</strong>, calcule $\\Delta V_{\\text{ap}}$ em mL.'
+        { titulo: 'Explore o comportamento anômalo da água', subitens: ['Clique no preset <em>Água 0→4 °C</em> e observe o nível <strong>baixar</strong> dentro do frasco.'] },
+        { titulo: 'Compare transbordamentos', subitens: ['Contraste <em>Gasolina (verão)</em> e <em>Álcool</em> com <em>Mercúrio</em> para ver qual dilata mais.'] },
+        { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Determine a dilatação aparente $\\Delta V_{\\text{ap}}$ em $\\text{mL}$ e valide.'] }
       ],
       interacoes: [
         { nome: 'Frasco com vertedouro', desc: 'Quando $\\Delta V_{\\text{ap}} &gt; 0$, o volume excedente escorre visualmente para a proveta lateral!' },

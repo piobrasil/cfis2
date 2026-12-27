@@ -368,9 +368,9 @@
         '<strong>Sinais:</strong> $\\theta < 90^\\circ$ motor ($+$); $\\theta = 90^\\circ$ nulo ($0$); $\\theta > 90^\\circ$ resistente ($-$).'
       ],
       passos: [
-        'Alterne entre os casos prontos (<em>Motor 0°</em>, <em>Oblíqua 37°</em>, <em>Nulo 90°</em>, <em>Freio 180°</em>).',
-        'Pressione <strong>▶ Puxar Bloco</strong> para ver o trabalho sendo acumulado metro a metro.',
-        'Ative o modo <strong>Desafio</strong> para praticar o cálculo de $W$ em joules.'
+        { titulo: 'Escolha o regime angular da força', subitens: ['Alterne entre <em>Motor 0°</em>, <em>Oblíqua 37°</em>, <em>Nulo 90°</em> e <em>Freio 180°</em> para ver a troca de sinal do trabalho.'] },
+        { titulo: 'Anime o deslocamento', subitens: ['Pressione <strong>▶ Puxar Bloco</strong> acompanhando a barra de energia $W(x)$ acumulada metro a metro.'] },
+        { titulo: 'Valide no modo <strong>Desafio</strong>', subitens: ['Aplique $W = Fd\\cos\\theta$ em joules (e confira o equivalente em calorias) antes de verificar.'] }
       ],
       interacoes: [
         { nome: 'Animação em tempo real', desc: 'Bloco desliza enquanto a barra de energia $W(x)$ cresce.' },
@@ -387,9 +387,9 @@
         '<strong>Integral acumulada:</strong> $W(x) = \\int_0^x F(u)\\,du$ — onde $F = 0$, $W(x)$ atinge máximo ou mínimo!'
       ],
       passos: [
-        'Escolha entre <em>Trapézio</em>, <em>Mola (Hooke)</em> ou <em>Com Negativo</em>.',
-        'Clique em <strong>▶ Varrer x</strong> para acompanhar a relação entre $F(x)$ e $W(x)$.',
-        'No modo <strong>Desafio</strong>, calcule o trabalho líquido exato pela geometria das áreas.'
+        { titulo: 'Selecione o perfil de força $F(x)$', subitens: ['Alterne entre <em>Trapézio</em>, <em>Mola (Hooke)</em> e <em>Com Negativo</em>.'] },
+        { titulo: 'Integre graficamente ao vivo', subitens: ['Clique em <strong>▶ Varrer x</strong> para relacionar $F(x)$ no gráfico superior com $W(x)$ acumulado abaixo.'] },
+        { titulo: 'Resolva o modo <strong>Desafio</strong>', subitens: ['Calcule o trabalho líquido somando as áreas com sinal e valide sua resposta.'] }
       ],
       interacoes: [
         { nome: 'Gráfico duplo sincronizado', desc: 'Relaciona diretamente $F(x)$ com sua integral $W(x)$.' },
@@ -405,8 +405,8 @@
         '<strong>Rendimento:</strong> $\\eta = \\frac{P_{\\text{útil}}}{P_{\\text{total}}}$, pois $P_{\\text{total}} = P_{\\text{útil}} + P_{\\text{dissipada}}$.'
       ],
       passos: [
-        'Teste os presets clássicos dos livros (<em>Elevador ITA</em>, <em>Bomba 10 hp</em>, <em>Margaria</em>).',
-        'Clique em <strong>▶ Acionar Motor</strong> para acompanhar o içamento com cronômetro ao vivo.'
+        { titulo: 'Carregue um estudo de caso clássico', subitens: ['Teste os presets <em>Elevador ITA</em>, <em>Bomba 10 hp</em> e <em>Margaria</em> na barra superior.'] },
+        { titulo: 'Execute o içamento com cronômetro', subitens: ['Clique em <strong>▶ Acionar Motor</strong> para acompanhar potência, tempo e balanço de energia ao vivo.'] }
       ],
       interacoes: [
         { nome: 'Conversor instantâneo', desc: 'Mostra simultaneamente W, kW, cv, hp e kWh.' },

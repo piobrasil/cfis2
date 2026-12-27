@@ -292,9 +292,9 @@
         '<strong>Peso aparente:</strong> $P_{\\text{ap}} = P - E$ (zero quando o bloco flutua livremente).'
       ],
       passos: [
-        'Combine <strong>Material</strong> (Madeira, Gelo, Plástico, Alumínio, Ferro) e <strong>Fluido</strong> (Óleo, Água, Salgada, Mercúrio).',
-        'Clique em <strong>▶ Soltar Bloco</strong> para ver a dinâmica de flutuação ou afundamento em tempo real.',
-        'No modo <strong>Desafio</strong>, calcule $E$ em newtons.'
+        { titulo: 'Combine material e fluido', subitens: ['Escolha o <strong>Material</strong> (Madeira, Gelo, Plástico, Alumínio, Ferro) e o <strong>Fluido</strong> (Óleo, Água, Salgada, Mercúrio).'] },
+        { titulo: 'Simule empuxo vs. peso', subitens: ['Clique em <strong>▶ Soltar Bloco</strong> para acompanhar flutuação, equilíbrio ou afundamento com setas proporcionais $P$ e $E$.'] },
+        { titulo: 'Calcule o empuxo no <strong>Desafio</strong>', subitens: ['Determine $E$ em newtons para os parâmetros sorteados e valide.'] }
       ],
       interacoes: [
         { nome: 'Física amortecida', desc: 'O bloco oscila suavemente até encontrar o equilíbrio real.' },
@@ -310,8 +310,8 @@
         '<strong>Submarinos:</strong> enchem ou esvaziam tanques de lastro para variar $\\rho_{\\text{ef}}$ acima ou abaixo de $\\rho_f$.'
       ],
       passos: [
-        'Escolha entre <em>Iceberg</em>, <em>Navio</em> ou <em>Submarino</em>.',
-        'Ajuste $\\rho_{\\text{ef}}$ e $\\rho_f$ para simular mudança de rio para mar ou enchimento do lastro.'
+        { titulo: 'Selecione a embarcação ou corpo flutuante', subitens: ['Alterne entre <em>Iceberg</em>, <em>Navio</em> e <em>Submarino</em>.'] },
+        { titulo: 'Controle a linha d’água', subitens: ['Ajuste $\\rho_{\\text{ef}}$ e $\\rho_f$ para simular a transição rio → mar ou o enchimento dos tanques de lastro.'] }
       ],
       interacoes: [
         { nome: 'Linha d’água animada', desc: 'Acompanha em tempo real o percentual submerso e emerso.' }
@@ -326,8 +326,8 @@
         '<strong>História:</strong> Arquimedes usou o deslocamento de água para testar se a coroa do rei Hierão era de ouro puro!'
       ],
       passos: [
-        'Clique em <strong>⬇ Mergulhar / Erguer</strong> para comparar $P$ (ar) e $P_{\\text{ap}}$ (água).',
-        'Selecione <strong>Coroa Misteriosa?</strong> e dê seu veredito: é ouro puro ou liga adulterada?'
+        { titulo: 'Compare peso real e aparente', subitens: ['Clique em <strong>⬇ Mergulhar / Erguer</strong> para alternar entre $P$ (no ar) e $P_{\\text{ap}}$ (imerso).'] },
+        { titulo: 'Investigue a <strong>Coroa Misteriosa?</strong>', subitens: ['Selecione o objeto desconhecido e dê seu veredito com base na densidade calculada: ouro puro ou liga adulterada?'] }
       ],
       interacoes: [
         { nome: 'Cálculo automático de ρ', desc: 'Mostra a densidade obtida diretamente a partir das leituras do dinamômetro.' }

@@ -210,9 +210,8 @@
         '<strong>Patamares:</strong> $Q = mL$ ($L_f = 80\\,\\text{cal/g}$ a $0\\,\\text{°C}$, $L_v = 540\\,\\text{cal/g}$ a $100\\,\\text{°C}$).'
       ],
       passos: [
-        'Teste o preset <em>5 Trechos</em> e observe como o patamar de ebulição ($540m$) domina o orçamento térmico.',
-        'Inverta $T_i &gt; T_f$ (preset <em>Resfriamento</em>) para visualizar todos os termos negativos.',
-        'No modo <strong>Desafio</strong>, calcule $|Q_{\\text{total}}|$ em kcal somando cada trecho ativo.'
+        { titulo: 'Percorra aquecimento e resfriamento', subitens: ['Teste o preset <em>5 Trechos</em> e note como o patamar de ebulição ($540m$) domina o orçamento térmico.', 'Inverta $T_i &gt; T_f$ com o preset <em>Resfriamento</em> para visualizar todos os termos negativos.'] },
+        { titulo: 'Some trechos no modo <strong>Desafio</strong>', subitens: ['Calcule $|Q_{\\text{total}}|$ em $\\text{kcal}$ somando rampas (calor sensível) e patamares (latente) e valide.'] }
       ],
       interacoes: [
         { nome: 'Animação progressiva', desc: 'A curva é desenhada da esquerda para a direita com rótulos $Q_1 \\dots Q_5$.' },
@@ -228,9 +227,9 @@
         '<strong>Teste obrigatório com gelo:</strong> compare $Q_{\\text{disp}}$ (de A até $0\\,\\text{°C}$) com $Q_{\\text{fus}} = m_B L_f$.'
       ],
       passos: [
-        'Experimente <em>Chá + Gelo</em> (fusão total) e compare com <em>Fusão Parcial</em> ($T_{\\text{eq}}$ trava em $0\\,\\text{°C}$!).',
-        'Troque o Corpo A entre Água, Alumínio, Ferro e Cobre e veja o impacto de $c_A$ em $T_{\\text{eq}}$.',
-        'Pressione <strong>▶ Misturar</strong> para ver as duas temperaturas convergirem no gráfico $T(t)$.'
+        { titulo: 'Compare fusão total e parcial', subitens: ['Teste <em>Chá + Gelo</em> (fusão total) e compare com <em>Fusão Parcial</em> ($T_{\\text{eq}}$ trava em $0\\,\\text{°C}$).'] },
+        { titulo: 'Investigue o papel do calor específico', subitens: ['Troque o Corpo A entre Água, Alumínio, Ferro e Cobre observando o deslocamento de $T_{\\text{eq}}$.'] },
+        { titulo: 'Anime o equilíbrio térmico', subitens: ['Pressione <strong>▶ Misturar</strong> para ver as duas temperaturas convergirem no gráfico $T(t)$.'] }
       ],
       interacoes: [
         { nome: 'Curva T(t) dupla', desc: 'Mostra simultaneamente o resfriamento de A e o aquecimento/fusão de B.' },
