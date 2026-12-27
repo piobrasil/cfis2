@@ -3331,3 +3331,148 @@ body.cfis-fig-lock {
     grid-template-columns: 1fr 1.15fr;
   }
 }
+
+/* =========================================================================
+   GURU CONTEXTUAL — Paleta Azul Engenharia (CFIS II) + Chips por Módulo/Seção
+   ========================================================================= */
+.guru-header {
+  background: linear-gradient(135deg, #243E6E 0%, #1A2F54 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+:root[data-theme="dark"] .guru-header {
+  background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);
+}
+.guru-ctx-banner {
+  padding: 0.56rem 0.9rem;
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--primary-border);
+  color: var(--primary);
+  display: block;
+}
+.guru-ctx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.guru-ctx-top {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.guru-ctx-top strong {
+  color: #1A2F54;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guru-ctx-pill {
+  flex-shrink: 0;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.guru-ctx-sec {
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.guru-ctx-sec em {
+  font-style: normal;
+  font-weight: 700;
+  color: #1A2F54;
+}
+.guru-saudacao-sub {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--primary);
+}
+.guru-ctx-notice {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+.guru-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.55rem 0.85rem 0.6rem;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+}
+.guru-chips-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-sec);
+}
+.guru-chips-scope {
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 72%;
+}
+.guru-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.guru-chip {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+.guru-chip:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.guru-chip:active {
+  transform: translateY(0);
+}
+:root[data-theme="dark"] .guru-ctx-top strong,
+:root[data-theme="dark"] .guru-ctx-sec,
+:root[data-theme="dark"] .guru-ctx-sec em {
+  color: #BFDBFE;
+}
+:root[data-theme="dark"] .guru-ctx-pill {
+  background: var(--primary-solid);
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .guru-chips-scope,
+:root[data-theme="dark"] .guru-saudacao-sub {
+  color: #93C5FD;
+}
+:root[data-theme="dark"] .guru-chip {
+  background: rgba(147, 197, 253, 0.14);
+  border-color: rgba(147, 197, 253, 0.38);
+  color: #BFDBFE;
+}
+:root[data-theme="dark"] .guru-chip:hover {
+  background: var(--primary-solid);
+  border-color: var(--primary-solid);
+  color: #FFFFFF;
+}

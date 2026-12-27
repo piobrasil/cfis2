@@ -427,6 +427,9 @@
         var tpObj = modData.topicos[parseInt(mNum[1], 10) - 1];
         if (tpObj && window.CFIS_MODULO_CONTEXTO) {
           window.CFIS_MODULO_CONTEXTO.topicoAtual = tpObj.titulo;
+          if (window.CFIS_GURU && typeof window.CFIS_GURU.atualizarContexto === 'function') {
+            window.CFIS_GURU.atualizarContexto(false);
+          }
         }
       }
     }
