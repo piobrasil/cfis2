@@ -31,7 +31,7 @@
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão do armazenamento local (isolado de CFIS I via prefixo cfis2_)
-    assetVersion: '2026-12-27c',
+    assetVersion: '2026-12-27d',
     storageVersion: 'v1'
   };
 })();
