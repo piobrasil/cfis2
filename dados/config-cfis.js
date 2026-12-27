@@ -26,12 +26,12 @@
     // (Compartilha o proxy atual; se desejar templates separados para FFT, atualize aqui.)
     formsWebAppUrl: 'https://script.google.com/macros/s/AKfycbzsV6N6LXid2S6T-UootXIjDKk77AtKv8IsPMZiAYC9H0oRjK0kiPl1gce5sWDbr6Nqtg/exec',
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
-    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas socráticas locais e cópia de prompt.
+    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas locais e cópia de prompt.
     guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão do armazenamento local (isolado de CFIS I via prefixo cfis2_)
-    assetVersion: '2026-12-27b',
+    assetVersion: '2026-12-27c',
     storageVersion: 'v1'
   };
 })();
