@@ -21,13 +21,14 @@
     semestrePadrao: '2027/2',
     // Controla a exibição do Ato 5 (Mentoria de Turma) na Aula Inaugural
     exibirMentoria: true,
-    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-forms-gas.gs
-    // Se vazia (''), o fluxo "+ Nova Turma" entra automaticamente em Modo Demonstração Local.
-    // (Compartilha o proxy atual; se desejar templates separados para FFT, atualize aqui.)
-    formsWebAppUrl: 'https://script.google.com/macros/s/AKfycbzsV6N6LXid2S6T-UootXIjDKk77AtKv8IsPMZiAYC9H0oRjK0kiPl1gce5sWDbr6Nqtg/exec',
-    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
-    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas locais e cópia de prompt.
+    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-forms-gas.gs (isolado para CFIS2)
+    formsWebAppUrl: 'https://script.google.com/macros/s/AKfycbyXt4Qh8wOSpQT6WHsG_5HnguZl9X-6gLcZnrjUE64TP2YU52RLUtX_SQTERR-0rAv5pQ/exec',
+    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini, compartilhado)
     guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',
+    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-classroom-gas.gs (isolado para CFIS2)
+    classroomWebAppUrl: 'https://script.google.com/macros/s/AKfycbz88L9d01aYk9gzDPZjSTRDcD4z1nvZ-a7wk7uYaGr_Na5kW35fr-KI-IqRHGej5Ndglg/exec',
+    // OAuth 2.0 Client ID público (compartilhado com CFIS/CDIN — não mistura dados nem turmas).
+    classroomGoogleClientId: '969767408018-2h7fsnu0ts71tl9oo4835ns9q8260vj8.apps.googleusercontent.com',
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão do armazenamento local (isolado de CFIS I via prefixo cfis2_)

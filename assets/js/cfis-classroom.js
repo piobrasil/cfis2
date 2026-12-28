@@ -23,16 +23,18 @@
     topicosPadrao: [
       { codigo: 'AVISOS', nome: 'Avisos & Cronograma' },
       { codigo: 'AVAL', nome: 'Avaliações (P1, P2 & AF)' },
-      { codigo: 'M0', nome: 'M0 • Metrologia, SI & Incertezas' },
-      { codigo: 'M1', nome: 'M1 • Análise Dimensional' },
-      { codigo: 'M2', nome: 'M2 • Cinemática & MRU' },
-      { codigo: 'M3', nome: 'M3 • MUV & Análise Gráfica' },
-      { codigo: 'M4', nome: 'M4 • Derivadas & Otimização' },
-      { codigo: 'M5', nome: 'M5 • Queda Livre & Lançamento Horizontal' },
-      { codigo: 'M6', nome: 'M6 • Vetores & Lançamento Oblíquo' },
-      { codigo: 'M7', nome: 'M7 • Leis de Newton & Hooke' },
-      { codigo: 'M8', nome: 'M8 • Atrito & Plano Inclinado' },
-      { codigo: 'M9', nome: 'M9 • Movimento Circular, Polias & Engrenagens' }
+      { codigo: 'M0', nome: 'M0 • Revisão de Física I & Formulário-Ponte' },
+      { codigo: 'M1', nome: 'M1 • Trabalho de uma Força & Potência' },
+      { codigo: 'M2', nome: 'M2 • Energia Cinética, Peso & Elástica' },
+      { codigo: 'M3', nome: 'M3 • Sistemas Conservativos & Dissipativos' },
+      { codigo: 'M4', nome: 'M4 • Leis de Kepler & Gravitação Universal' },
+      { codigo: 'M5', nome: 'M5 • Energia Potencial Gravitacional & Escape' },
+      { codigo: 'M6', nome: 'M6 • Fluidos, Stevin, Torricelli & Pascal' },
+      { codigo: 'M7', nome: 'M7 • Empuxo & Flutuação (Arquimedes)' },
+      { codigo: 'M8', nome: 'M8 • Hidrodinâmica & Usinas de Energia' },
+      { codigo: 'M9', nome: 'M9 • Termometria & Propagação de Calor' },
+      { codigo: 'M10', nome: 'M10 • Calorimetria & Trocas de Calor' },
+      { codigo: 'M11', nome: 'M11 • Dilatação Térmica de Sólidos e Líquidos' }
     ],
     carregado: false,
     carregando: false

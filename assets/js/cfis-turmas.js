@@ -730,7 +730,7 @@
     }
     erro.style.display = 'none';
 
-    var titulo = 'CFIS • ' + tipo + ' • ' + turma + ' • ' + ano + ' • ' + campus;
+    var titulo = 'CFIS II • ' + tipo + ' • ' + turma + ' • ' + ano + ' • ' + campus;
     var urlApp = getWebAppUrl();
 
     if (!urlApp) {
@@ -762,7 +762,7 @@
     fetch(urlApp, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ turma: turma, ano: ano, campus: campus, tipo: tipo })
+      body: JSON.stringify({ sigla: (window.CFIS_CONFIG && window.CFIS_CONFIG.sigla) || 'CFIS II', turma: turma, ano: ano, campus: campus, tipo: tipo })
     })
       .then(function (r) { return r.json(); })
       .then(function (resp) {

@@ -13,5 +13,9 @@ Ao replicar para `CFIS`:
 - Não replique conteúdos didáticos específicos de Física II (`dados/saiba-mais/m*.js`, `modulos/m*.html`, bancos de questões) — apenas a **estrutura/funcionalidade** compartilhada.
 - Rode `python3 tools/check-cfis.py --parity ../CFIS` após sincronizar.
 
-## Pendências em Aberto (incluir ao sugerir implementações ou melhorias)
-- **Integrações `formsWebAppUrl` e `classroomWebAppUrl` (CFIS 2 e CDIN):** pendente decidir se serão mantidas compartilhadas com a `CFIS` ou isoladas em proxies próprios (`cfis-forms-gas.gs` / `cfis-classroom-gas.gs`). Estado atual na `CFIS2`: `formsWebAppUrl` compartilha o proxy da `CFIS`; `classroomWebAppUrl` e `classroomGoogleClientId` ainda não estão configurados em `dados/config-cfis.js`. Sempre lembrar o usuário quando perguntar por próximas implementações ou melhorias.
+## Integrações Google Apps Script (Decisão Final — Opção A: Isolamento por Disciplina)
+- **Compartilhados (stateless / públicos):** `guruWebAppUrl` (proxy Gemini) e `classroomGoogleClientId` (OAuth 2.0 público preenchido em `dados/config-cfis.js`).
+- **Isolados para CFIS2 (em `scripts/`):**
+  - `scripts/cfis-forms-gas.gs` → pasta `CFIS2 - Forms 2027`, templates de FFT (`criarTemplatesBaseCFIS2`) e votações `EL_CFIS2_*`.
+  - `scripts/cfis-classroom-gas.gs` → planilha-mestre `CFIS2 • Classroom 2027` (`setupCFIS2Classroom`) e tópicos `M0`–`M11` de FFT.
+- **Estado atual:** ambos os Web Apps estão implantados, autorizados, configurados e testados ao vivo em `dados/config-cfis.js` (`formsWebAppUrl`, `classroomWebAppUrl`, `guruWebAppUrl` e `classroomGoogleClientId`).
