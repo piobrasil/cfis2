@@ -532,15 +532,15 @@
       {
         "id": "m5-aq-2",
         "tag": "Aquecimento • Estado Orbital",
-        "enunciado": "Uma sonda espacial possui energia mecânica total $E = K + U &gt; 0$. Sua trajetória é:",
+        "enunciado": "Uma sonda espacial possui energia mecânica total $E = K + U > 0$. Sua trajetória é:",
         "opcoes": [
           "Circular (ligada)",
           "Elíptica (ligada)",
           "Parabólica ($v_\\infty = 0$)",
-          "Hiperbólica (escape com $v_\\infty &gt; 0$)"
+          "Hiperbólica (escape com $v_\\infty > 0$)"
         ],
         "correta": 3,
-        "explicacao": "Sempre que $E &gt; 0$, o corpo escapa definitivamente do campo gravitacional com velocidade residual $v_\\infty = \\sqrt{2E/m}$."
+        "explicacao": "Sempre que $E > 0$, o corpo escapa definitivamente do campo gravitacional com velocidade residual $v_\\infty = \\sqrt{2E/m}$."
       },
       {
         "id": "m5-aq-3",
@@ -995,9 +995,9 @@
         "tag": "Aquecimento • Calorímetro Ideal",
         "enunciado": "Em um sistema termicamente isolado contendo corpos em diferentes temperaturas, a condição de equilíbrio térmico expressa-se por:",
         "opcoes": [
-          "$\\sum Q_i &gt; 0$",
+          "$\\sum Q_i > 0$",
           "$\\sum Q_i = 0$",
-          "$\\sum Q_i &lt; 0$",
+          "$\\sum Q_i < 0$",
           "$Q_1 = Q_2$ (sempre positivos)"
         ],
         "correta": 1,
@@ -1030,7 +1030,7 @@
         "titulo": "Quando o Gelo Não Derrete Completamente",
         "enunciado": "Colocam-se $100\\,\\text{g}$ de gelo a $0\\,\\text{°C}$ em $200\\,\\text{g}$ de água a $20\\,\\text{°C}$ ($L_f = 80\\,\\text{cal/g}$).",
         "pergunta": "Mostre como evitar o erro de obter uma temperatura negativa falsa.",
-        "dica": "Compare $Q_{\\text{disp}} = 200\\cdot 20 = 4.000\\,\\text{cal}$ com $Q_{\\text{fus}} = 100\\cdot 80 = 8.000\\,\\text{cal}$. Como $Q_{\\text{disp}} &lt; Q_{\\text{fus}}$, $T_{\\text{eq}} = 0\\,\\text{°C}$ e fundem apenas $50\\,\\text{g}$."
+        "dica": "Compare $Q_{\\text{disp}} = 200\\cdot 20 = 4.000\\,\\text{cal}$ com $Q_{\\text{fus}} = 100\\cdot 80 = 8.000\\,\\text{cal}$. Como $Q_{\\text{disp}} < Q_{\\text{fus}}$, $T_{\\text{eq}} = 0\\,\\text{°C}$ e fundem apenas $50\\,\\text{g}$."
       }
     ]
   },

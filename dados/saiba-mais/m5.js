@@ -172,7 +172,7 @@
             '<text x="580" y="40" text-anchor="end" font-size="11" font-weight="800" fill="#B91C1C">E &gt; 0 • Escape Hiperbólico (livre)</text>' +
             '<!-- E = 0 (parabólico) -->' +
             '<line x1="122" y1="88" x2="588" y2="88" stroke="#D97706" stroke-width="2.6"/>' +
-            '<text x="580" y="80" text-anchor="end" font-size="11" font-weight="800" fill="#B45309">E = 0 • Limite Parabólico (v = v_esc)</text>' +
+            '<text x="580" y="80" text-anchor="end" font-size="11" font-weight="800" fill="#B45309">E = 0 • Limite Parabólico (v = v<tspan dy="2.4" font-size="74%">esc</tspan><tspan dy="-2.4">)</tspan></text>' +
             '<!-- E < 0 (ligado / elíptico) -->' +
             '<line x1="142" y1="146" x2="430" y2="146" stroke="#15803D" stroke-width="2.6"/>' +
             '<circle cx="148" cy="146" r="4.5" fill="#15803D"/><circle cx="312" cy="110" r="0" fill="none"/>' +
@@ -242,7 +242,7 @@
             '<text x="410" y="102" font-size="10.5" font-weight="700" fill="#86EFAC">— v₀ = 7,9 km/s: órbita circular</text>' +
             '<text x="410" y="128" font-size="10.5" font-weight="700" fill="#FDE68A">— 7,9 &lt; v₀ &lt; 11,2: elipse ligada</text>' +
             '<text x="410" y="154" font-size="10.5" font-weight="800" fill="#FCA5A5">— v₀ ≥ 11,2 km/s: ESCAPE!</text>' +
-            '<text x="515" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#93C5FD">v_esc = √2 · v₁ = √(2g₀R)</text>' +
+            '<text x="515" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#93C5FD">v<tspan dy="2.4" font-size="74%">esc</tspan><tspan dy="-2.4"> = √2 · v₁ = √(2g₀R)</tspan></text>' +
           '</svg>',
         legendaSvg: 'Aumentando a velocidade horizontal de disparo, a trajetória evolui de balística para circular, elíptica e finalmente aberta (parábola/hipérbole).',
         deducao: {

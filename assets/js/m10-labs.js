@@ -175,7 +175,7 @@
       { ex: 'Um bloco metálico absorve $1.500\\,\\text{cal}$ e sobe $30\\,\\text{°C}$: $C = 1.500/30 = 50\\,\\text{cal/}^\\circ\\text{C}$.', ch: 'Se esse bloco tem massa $250\\,\\text{g}$, qual é o calor específico $c$?', re: '$c = C/m = 50/250 = \\mathbf{0{,}20\\,\\text{cal/(g}\\cdot^\\circ\\text{C)}}$.' },
       { ex: 'No SI, $c_{\\text{água}} = 4.184\\,\\text{J/(kg}\\cdot\\text{K)}$ ($\\approx 4{,}2\\,\\text{kJ/(kg}\\cdot\\text{K)}$).', ch: 'Para aquecer $2\\,\\text{kg}$ de água em $5\\,\\text{°C}$, quantos kJ são necessários?', re: '$Q = 2 \\times 4{,}184 \\times 5 = \\mathbf{41{,}84\\,\\text{kJ}}$.' },
       { ex: 'Com o mesmo $Q$, $c_{\\text{ferro}} = 0{,}11$ aquece $\\sim 9\\times$ mais rápido que a água ($c = 1{,}00$).', ch: 'Por que cidades litorâneas têm menor amplitude térmica que desertos?', re: 'A água do mar tem <strong>alto calor específico</strong>: absorve/cede muito calor variando pouco sua temperatura.' },
-      { ex: 'No resfriamento, $\\Delta T &lt; 0 \\implies Q &lt; 0$: $100\\,\\text{g}$ de água de $60$ a $20\\,\\text{°C}$ cedem $Q = -4.000\\,\\text{cal}$.', ch: 'Qual o calor trocado se $100\\,\\text{g}$ de água esfriam de $80$ a $35\\,\\text{°C}$?', re: '$Q = 100\\cdot 1\\cdot(35 - 80) = \\mathbf{-4.500\\,\\text{cal}}$.' }
+      { ex: 'No resfriamento, $\\Delta T < 0 \\implies Q < 0$: $100\\,\\text{g}$ de água de $60$ a $20\\,\\text{°C}$ cedem $Q = -4.000\\,\\text{cal}$.', ch: 'Qual o calor trocado se $100\\,\\text{g}$ de água esfriam de $80$ a $35\\,\\text{°C}$?', re: '$Q = 100\\cdot 1\\cdot(35 - 80) = \\mathbf{-4.500\\,\\text{cal}}$.' }
     ],
     'm10-t2': [
       { ex: 'Fundir $50\\,\\text{g}$ de gelo a $0\\,\\text{°C}$: $Q = 50 \\times 80 = 4.000\\,\\text{cal}$.', ch: 'Quantas kcal fundem completamente $250\\,\\text{g}$ de gelo a $0\\,\\text{°C}$?', re: '$Q = 250 \\times 80 = 20.000\\,\\text{cal} = \\mathbf{20\\,\\text{kcal}}$.' },
@@ -193,7 +193,7 @@
     ],
     'm10-t4': [
       { ex: 'Misturar $200\\,\\text{g}$ de água a $80\\,\\text{°C}$ com $600\\,\\text{g}$ a $20\\,\\text{°C}$: $T_{\\text{eq}} = \\frac{200\\cdot 80 + 600\\cdot 20}{800} = 35\\,\\text{°C}$.', ch: 'Se misturarmos massas <em>iguais</em> de água a $10\\,\\text{°C}$ e $70\\,\\text{°C}$, qual é $T_{\\text{eq}}$?', re: 'A média aritmética simples: $\\mathbf{40\\,\\text{°C}}$.' },
-      { ex: 'Chá ($300\\,\\text{g}$, $80\\,\\text{°C}$) + gelo ($100\\,\\text{g}$, $0\\,\\text{°C}$): $Q_{\\text{disp}} = 24\\,\\text{kcal} &gt; Q_{\\text{fus}} = 8\\,\\text{kcal} \\implies T_{\\text{eq}} = 40\\,\\text{°C}$.', ch: 'E se colocarmos $400\\,\\text{g}$ de gelo a $0\\,\\text{°C}$ no mesmo chá?', re: '$Q_{\\text{fus}} = 32\\,\\text{kcal} &gt; 24\\,\\text{kcal}$: <strong>fusão parcial</strong>, $T_{\\text{eq}} = \\mathbf{0\\,\\text{°C}}$ (sobram $100\\,\\text{g}$ de gelo!).' },
+      { ex: 'Chá ($300\\,\\text{g}$, $80\\,\\text{°C}$) + gelo ($100\\,\\text{g}$, $0\\,\\text{°C}$): $Q_{\\text{disp}} = 24\\,\\text{kcal} > Q_{\\text{fus}} = 8\\,\\text{kcal} \\implies T_{\\text{eq}} = 40\\,\\text{°C}$.', ch: 'E se colocarmos $400\\,\\text{g}$ de gelo a $0\\,\\text{°C}$ no mesmo chá?', re: '$Q_{\\text{fus}} = 32\\,\\text{kcal} > 24\\,\\text{kcal}$: <strong>fusão parcial</strong>, $T_{\\text{eq}} = \\mathbf{0\\,\\text{°C}}$ (sobram $100\\,\\text{g}$ de gelo!).' },
       { ex: 'Corpo A ($100\\,\\text{g}$ alumínio, $c=0{,}22$, $100\\,\\text{°C}$) + $100\\,\\text{g}$ água ($20\\,\\text{°C}$): $T_{\\text{eq}} = 34{,}4\\,\\text{°C}$.', ch: 'Por que $T_{\\text{eq}}$ fica muito mais perto da água ($20\\,\\text{°C}$) do que do alumínio ($100\\,\\text{°C}$)?', re: 'A água tem $C = mc$ mais de $4{,}5\\times$ maior que o alumínio de mesma massa!' },
       { ex: 'Em calorímetro real com $C_{\\text{cal}} = 50\\,\\text{cal/}^\\circ\\text{C}$, o próprio copo participa da soma $\\sum Q_i = 0$.', ch: 'Se ignorarmos $C_{\\text{cal}}$ ao medir água quente, a previsão teórica de $T_{\\text{eq}}$ fica acima ou abaixo da real?', re: 'Fica <strong>acima</strong> da real, pois parte do calor também aquece o copo.' },
       { ex: 'Para $T_{\\text{eq}}$ ficar válido sem mudança de fase, deve satisfazer $T_{\\min} \\le T_{\\text{eq}} \\le T_{\\max}$.', ch: 'Um aluno obteve $T_{\\text{eq}} = 95\\,\\text{°C}$ misturando água a $80\\,\\text{°C}$ e água a $20\\,\\text{°C}$. Onde está o erro?', re: 'Impossível! Provavelmente errou o <strong>sinal</strong> de $(T_{\\text{eq}} - T_i)$ ao montar $\\sum Q_i = 0$.' }
@@ -210,7 +210,7 @@
         '<strong>Patamares:</strong> $Q = mL$ ($L_f = 80\\,\\text{cal/g}$ a $0\\,\\text{°C}$, $L_v = 540\\,\\text{cal/g}$ a $100\\,\\text{°C}$).'
       ],
       passos: [
-        { titulo: 'Percorra aquecimento e resfriamento', subitens: ['Teste o preset <em>5 Trechos</em> e note como o patamar de ebulição ($540m$) domina o orçamento térmico.', 'Inverta $T_i &gt; T_f$ com o preset <em>Resfriamento</em> para visualizar todos os termos negativos.'] },
+        { titulo: 'Percorra aquecimento e resfriamento', subitens: ['Teste o preset <em>5 Trechos</em> e note como o patamar de ebulição ($540m$) domina o orçamento térmico.', 'Inverta $T_i > T_f$ com o preset <em>Resfriamento</em> para visualizar todos os termos negativos.'] },
         { titulo: 'Some trechos no modo <strong>Desafio</strong>', subitens: ['Calcule $|Q_{\\text{total}}|$ em $\\text{kcal}$ somando rampas (calor sensível) e patamares (latente) e valide.'] }
       ],
       interacoes: [
@@ -235,7 +235,7 @@
         { nome: 'Curva T(t) dupla', desc: 'Mostra simultaneamente o resfriamento de A e o aquecimento/fusão de B.' },
         { nome: 'Termômetro & massa sólida', desc: 'Indica quanto gelo fundiu e quanto restou intacto.' }
       ],
-      dica: 'Se $Q_{\\text{disp}} &lt; m_B L_f$, nunca use a fórmula direta de $T_{\\text{eq}}$ — ela daria temperatura negativa falsa!'
+      dica: 'Se $Q_{\\text{disp}} < m_B L_f$, nunca use a fórmula direta de $T_{\\text{eq}}$ — ela daria temperatura negativa falsa!'
     }
   };
 

@@ -54,12 +54,12 @@
             '<!-- Planeta no periélio e vetor velocidade -->' +
             '<circle cx="550" cy="114" r="6" fill="#243E6E"/>' +
             '<line x1="550" y1="114" x2="550" y2="62" stroke="#15803D" stroke-width="2.6"/><polygon points="550,55 544,65 556,65" fill="#15803D"/>' +
-            '<text x="582" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v_máx</text>' +
+            '<text x="582" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v<tspan dy="2.4" font-size="74%">máx</tspan></text>' +
             '<text x="586" y="118" font-size="10" font-weight="800" fill="#243E6E">Periélio</text>' +
             '<!-- Planeta no afélio e vetor velocidade menor -->' +
             '<circle cx="110" cy="114" r="6" fill="#243E6E"/>' +
             '<line x1="110" y1="114" x2="110" y2="146" stroke="#B91C1C" stroke-width="2.6"/><polygon points="110,152 104,142 116,142" fill="#B91C1C"/>' +
-            '<text x="72" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">v_mín</text>' +
+            '<text x="72" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">v<tspan dy="2.4" font-size="74%">mín</tspan></text>' +
             '<text x="78" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#243E6E">Afélio</text>' +
             '<!-- Rodapé resumo -->' +
             '<text x="330" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">1ª Lei: Elipse  •  2ª Lei: A₁/Δt = A₂/Δt  •  3ª Lei: T² / a³ = K = 4π² / (GM)</text>' +

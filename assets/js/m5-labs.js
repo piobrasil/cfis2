@@ -124,9 +124,9 @@
         st.orb = (st.orb + 1) % 3;
         stepG('m5-orb', st.orb, false);
         var info = [
-          { l: 'Estado <strong>ligado</strong> ($E &lt; 0$): órbita circular ou elíptica fechada', i: 'E < 0 (1/3)' },
+          { l: 'Estado <strong>ligado</strong> ($E < 0$): órbita circular ou elíptica fechada', i: 'E < 0 (1/3)' },
           { l: 'Limite <strong>parabólico</strong> ($E = 0$): escapa com $v_\\infty = 0$', i: 'E = 0 (2/3)' },
-          { l: 'Estado <strong>livre</strong> ($E &gt; 0$): escape hiperbólico com $v_\\infty &gt; 0$', i: 'E > 0 (3/3)' }
+          { l: 'Estado <strong>livre</strong> ($E > 0$): escape hiperbólico com $v_\\infty > 0$', i: 'E > 0 (3/3)' }
         ];
         byId('ltx-m5-orb').innerHTML = info[st.orb].l;
         byId('ind-m5-orb').textContent = info[st.orb].i;
@@ -136,7 +136,7 @@
         st.esc = (st.esc + 1) % 3;
         stepG('m5-esc', st.esc, true);
         var info = [
-          { l: '$v_0 &lt; 7{,}9\\,\\text{km/s}$: trajetória balística (cai de volta à Terra)', i: 'Suborbital (1/3)' },
+          { l: '$v_0 < 7{,}9\\,\\text{km/s}$: trajetória balística (cai de volta à Terra)', i: 'Suborbital (1/3)' },
           { l: '$v_0 = 7{,}9\\,\\text{km/s}$: entra em órbita circular rasante ($v_1$)', i: 'Órbita v₁ (2/3)' },
           { l: '$v_0 \\ge 11{,}2\\,\\text{km/s}$: <strong>escape!</strong> ($v_{\\text{esc}} = \\sqrt{2}\\,v_1$)', i: 'Escape (3/3)' }
         ];
@@ -184,7 +184,7 @@
       {
         ex: 'A referência $U(\\infty) = 0$ garante que o zero é igual para todos os planetas do universo.',
         ch: 'Qual é o sinal de $U(r)$ em qualquer distância finita?',
-        re: 'Sempre <strong>negativo</strong> ($U &lt; 0$).'
+        re: 'Sempre <strong>negativo</strong> ($U < 0$).'
       }
     ],
     'm5-t2': [
@@ -226,9 +226,9 @@
         re: 'Por $\\mathbf{\\sqrt{2}} \\approx 1{,}414$ (isso dobra $K$!).'
       },
       {
-        ex: 'Sinal de $E$: $E &lt; 0$ ligada (elipse/círculo); $E = 0$ parabólica; $E &gt; 0$ hiperbólica.',
+        ex: 'Sinal de $E$: $E < 0$ ligada (elipse/círculo); $E = 0$ parabólica; $E > 0$ hiperbólica.',
         ch: 'Uma sonda tem $K = +8\\,\\text{GJ}$ e $U = -6\\,\\text{GJ}$. Ela está ligada ou escapando?',
-        re: '$E = +8 - 6 = +2\\,\\text{GJ} &gt; 0 \\implies$ <strong>escapando (hiperbólica)</strong>!'
+        re: '$E = +8 - 6 = +2\\,\\text{GJ} > 0 \\implies$ <strong>escapando (hiperbólica)</strong>!'
       },
       {
         ex: 'Paradoxo do arrasto: ao perder energia ($E$ mais negativo), o satélite cai para $r$ menor e $v = \\sqrt{GM/r}$ <strong>aumenta</strong>!',
@@ -280,12 +280,12 @@
         '<strong>Energia cinética instantânea:</strong> $K(r) = E - U(r)$ — é a altura vertical entre a reta $E$ e a curva $U(r)$!'
       ],
       passos: [
-        { titulo: 'Alterne os regimes de energia mecânica', subitens: ['Teste <em>Órbita Ligada</em> ($E&lt;0$), <em>Circular 2R</em>, <em>Parabólico E = 0</em> e <em>Hiperbólico</em> ($E&gt;0$).'] },
-        { titulo: 'Acompanhe a sonda no poço de potencial', subitens: ['Em $E &lt; 0$ ela bate em $r_{\\max}$ e retorna; em $E \\ge 0$ ela escapa para o infinito.'] },
+        { titulo: 'Alterne os regimes de energia mecânica', subitens: ['Teste <em>Órbita Ligada</em> ($E<0$), <em>Circular 2R</em>, <em>Parabólico E = 0</em> e <em>Hiperbólico</em> ($E>0$).'] },
+        { titulo: 'Acompanhe a sonda no poço de potencial', subitens: ['Em $E < 0$ ela bate em $r_{\\max}$ e retorna; em $E \\ge 0$ ela escapa para o infinito.'] },
         { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Determine o ponto de retorno $r_{\\max}/R$ ou classifique o regime energético.'] }
       ],
       interacoes: [
-        { nome: 'Gap de energia cinética', desc: 'Região sombreada entre $E$ e $U(r)$ mostra onde $K(r) &gt; 0$.' },
+        { nome: 'Gap de energia cinética', desc: 'Região sombreada entre $E$ e $U(r)$ mostra onde $K(r) > 0$.' },
         { nome: 'Pontos de retorno', desc: 'Para $E < 0$, marca exatamente onde $K = 0$ e $r = r_{\\max}$.' }
       ],
       dica: 'Em $E = -0{,}50\\,|U_0|$, a sonda mal sai de $R$ até $2R$; com apenas $+0{,}50\\,|U_0|$ a mais ela chega ao infinito!'
@@ -304,7 +304,7 @@
       ],
       interacoes: [
         { nome: 'Física RK4 real', desc: 'A trajetória não é um desenho fixo — é integrada passo a passo pela Lei de Newton!' },
-        { nome: 'Velocidade residual', desc: 'Quando $v_0 &gt; v_{\\text{esc}}$, calcula $v_\\infty = \\sqrt{v_0^2 - v_{\\text{esc}}^2}$.' }
+        { nome: 'Velocidade residual', desc: 'Quando $v_0 > v_{\\text{esc}}$, calcula $v_\\infty = \\sqrt{v_0^2 - v_{\\text{esc}}^2}$.' }
       ],
       dica: 'Repare como a torre de lançamento tem uma pequena altura ($3{,}5\\%$ de $R$), permitindo órbitas limpas acima da superfície!'
     }

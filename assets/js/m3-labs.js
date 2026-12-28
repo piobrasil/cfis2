@@ -167,7 +167,7 @@
     'm3-t1': [
       { ex: 'Corpo de $2\\,\\text{kg}$ a $h=5\\,\\text{m}$ e $v=4\\,\\text{m/s}$ ($g=10$): $E_m = 100 + 16 = 116\\,\\text{J}$.', ch: 'Se ele está no nível $h=0$ a $10\\,\\text{m/s}$, qual é $E_m$?', re: '$E_{pg}=0$, logo $E_m = \\frac{1}{2}\\cdot 2\\cdot 100 = \\mathbf{100\\,\\text{J}}$.' },
       { ex: 'Mola de $k=200\\,\\text{N/m}$ comprimida em $0{,}20\\,\\text{m}$: $E_{pel} = 4\\,\\text{J}$.', ch: 'Um bloco de $2\\,\\text{kg}$ a $3\\,\\text{m/s}$ preso a ela soma quanto de $E_m$?', re: '$E_c = 9\\,\\text{J} \\implies E_m = 9 + 4 = \\mathbf{13\\,\\text{J}}$.' },
-      { ex: 'Escolhendo o piso como $h=0$, um porão a $2\\,\\text{m}$ abaixo tem $E_{pg} = -mg(2)$.', ch: 'A energia cinética $E_c$ pode ser negativa?', re: '<strong>Nunca!</strong> Pois $m &gt; 0$ e $v^2 \\ge 0$ sempre.' },
+      { ex: 'Escolhendo o piso como $h=0$, um porão a $2\\,\\text{m}$ abaixo tem $E_{pg} = -mg(2)$.', ch: 'A energia cinética $E_c$ pode ser negativa?', re: '<strong>Nunca!</strong> Pois $m > 0$ e $v^2 \\ge 0$ sempre.' },
       { ex: 'Se $E_m = 80\\,\\text{J}$ e $E_{pg} = 30\\,\\text{J}$ (sem mola), então $E_c = 50\\,\\text{J}$.', ch: 'E se o corpo subir até $E_{pg} = 80\\,\\text{J}$?', re: '$E_c = 0$: o corpo atinge a <strong>altura máxima</strong> e para momentaneamente.' },
       { ex: 'Todas as parcelas de $E_m$ têm unidade $\\text{kg}\\cdot\\text{m}^2/\\text{s}^2 = \\text{J}$.', ch: 'Podemos somar $E_{pg}$ em kJ com $E_c$ em J diretamente?', re: '<strong>Não!</strong> Converta tudo para $\\text{J}$ (ou tudo para $\\text{kJ}$) antes.' }
     ],
@@ -176,13 +176,13 @@
       { ex: 'Na montanha-russa ideal, uma esfera de $1\\,\\text{kg}$ e outra de $10\\,\\text{kg}$ chegam em baixo com a mesma velocidade.', ch: 'Por que a massa não altera $v$ no sistema conservativo?', re: 'Porque tanto $E_{pg} = mgh$ quanto $E_c = \\frac{1}{2}mv^2$ são proporcionais a $m$, que cancela!' },
       { ex: 'Um bloco cai de $h=0{,}8\\,\\text{m}$ sobre uma mola ($k=400\\,\\text{N/m}$, $m=2\\,\\text{kg}$, $g=10$): $E_m = 16\\,\\text{J}$.', ch: 'Desprezando a variação extra de altura na compressão, quanto comprime aproximadamente?', re: '$\\frac{1}{2}\\cdot 400\\cdot x^2 = 16 \\implies x^2 = 0{,}08 \\implies x \\approx \\mathbf{0{,}28\\,\\text{m}}$.' },
       { ex: 'No ponto mais baixo de um pêndulo ($\\theta=0^\\circ$), $E_c$ é máxima e $E_{pg}$ é mínima.', ch: 'O que acontece quando o pêndulo passa pela extremidade ($\\theta = \\pm\\theta_0$)?', re: '$v = 0 \\implies E_c = 0$ e $E_{pg}$ é máxima (inversão de sentido).' },
-      { ex: 'Uma pedra lançada para cima com $v_0 = 10\\,\\text{m/s}$ atinge $h_{\\max} = 5\\,\\text{m}$ (sem ar).', ch: 'Se for lançada em ângulo de $45^\\circ$ com a mesma rapidez $10\\,\\text{m/s}$, chega a $5\\,\\text{m}$?', re: '<strong>Não!</strong> No ponto mais alto ainda sobra $v_x \\ne 0$ ($E_c &gt; 0$), logo $h_{\\max} &lt; 5\\,\\text{m}$.' }
+      { ex: 'Uma pedra lançada para cima com $v_0 = 10\\,\\text{m/s}$ atinge $h_{\\max} = 5\\,\\text{m}$ (sem ar).', ch: 'Se for lançada em ângulo de $45^\\circ$ com a mesma rapidez $10\\,\\text{m/s}$, chega a $5\\,\\text{m}$?', re: '<strong>Não!</strong> No ponto mais alto ainda sobra $v_x \\ne 0$ ($E_c > 0$), logo $h_{\\max} < 5\\,\\text{m}$.' }
     ],
     'm3-t3': [
       { ex: 'Esfera de $2\\,\\text{kg}$ desce de $h=5\\,\\text{m}$ ($100\\,\\text{J}$) e chega à base com $E_c = 64\\,\\text{J}$.', ch: 'Quanta energia mecânica foi dissipada pelo atrito?', re: '$E_{\\text{térm}} = 100 - 64 = \\mathbf{36\\,\\text{J}}$ ($W_{\\text{at}} = -36\\,\\text{J}$).' },
       { ex: 'Carrinho a $10\\,\\text{m/s}$ desliza com $\\mu_c = 0{,}25$ no plano ($g=10$): $d = v^2/(2\\mu_c g) = 20\\,\\text{m}$.', ch: 'Se dobrarmos $\\mu_c$ para $0{,}50$, qual será a nova distância de parada?', re: 'Cai pela metade: $d = \\mathbf{10\\,\\text{m}}$.' },
       { ex: 'O paraquedista em velocidade terminal cai com $E_c$ constante enquanto $E_{pg}$ diminui.', ch: 'Para onde está indo a energia potencial gravitacional perdida?', re: 'Converte-se integralmente em <strong>energia térmica</strong> no ar e no paraquedas ($W_{\\text{arrasto}}$).' },
-      { ex: 'Com atrito, a altura de retorno numa rampa em U é sempre menor que a inicial ($h_f &lt; h_0$).', ch: 'A diferença $mg(h_0 - h_f)$ equivale a qual grandeza?', re: 'Exatamente à energia dissipada $|W_{\\text{at}}|$ ao longo do trajeto!' },
+      { ex: 'Com atrito, a altura de retorno numa rampa em U é sempre menor que a inicial ($h_f < h_0$).', ch: 'A diferença $mg(h_0 - h_f)$ equivale a qual grandeza?', re: 'Exatamente à energia dissipada $|W_{\\text{at}}|$ ao longo do trajeto!' },
       { ex: 'Frenagem regenerativa em carros elétricos recupera parte de $E_c$ recarregando a bateria.', ch: 'Por que ela é mais sustentável que o freio a disco comum?', re: 'Porque o freio a disco transforma $E_c$ em calor perdido, enquanto a regeneração reaproveita a energia!' }
     ],
     'm3-t4': [

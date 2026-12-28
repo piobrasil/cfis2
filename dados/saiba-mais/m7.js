@@ -37,16 +37,16 @@
             '<rect x="110" y="34" width="290" height="156" rx="8" fill="#DBEAFE" stroke="#243E6E" stroke-width="2.6"/>' +
             '<line x1="110" y1="34" x2="400" y2="34" stroke="#2563EB" stroke-width="2.8"/>' +
             '<rect x="196" y="78" width="118" height="72" rx="7" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.5"/>' +
-            '<text x="255" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">V_sub = A · Δh</text>' +
+            '<text x="255" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">V<tspan dy="2.4" font-size="74%">sub</tspan><tspan dy="-2.4"> = A · Δh</tspan></text>' +
             '<line x1="150" y1="114" x2="188" y2="114" stroke="#64748B" stroke-width="2.6"/><polygon points="195,114 185,108 185,120" fill="#64748B"/>' +
             '<line x1="360" y1="114" x2="322" y2="114" stroke="#64748B" stroke-width="2.6"/><polygon points="315,114 325,108 325,120" fill="#64748B"/>' +
-            '<line x1="255" y1="44" x2="255" y2="70" stroke="#D97706" stroke-width="3"/><polygon points="255,77 248,66 262,66" fill="#D97706"/><text x="320" y="56" font-size="11" font-weight="800" fill="#B45309">F_topo = p₁ · A</text>' +
-            '<line x1="255" y1="186" x2="255" y2="158" stroke="#15803D" stroke-width="4.4"/><polygon points="255,151 246,163 264,163" fill="#15803D"/><text x="330" y="176" font-size="11" font-weight="800" fill="#15803D">F_base = p₂ · A</text>' +
+            '<line x1="255" y1="44" x2="255" y2="70" stroke="#D97706" stroke-width="3"/><polygon points="255,77 248,66 262,66" fill="#D97706"/><text x="320" y="56" font-size="11" font-weight="800" fill="#B45309">F<tspan dy="2.4" font-size="74%">topo</tspan><tspan dy="-2.4"> = p₁ · A</tspan></text>' +
+            '<line x1="255" y1="186" x2="255" y2="158" stroke="#15803D" stroke-width="4.4"/><polygon points="255,151 246,163 264,163" fill="#15803D"/><text x="330" y="176" font-size="11" font-weight="800" fill="#15803D">F<tspan dy="2.4" font-size="74%">base</tspan><tspan dy="-2.4"> = p₂ · A</tspan></text>' +
             '<rect x="424" y="42" width="212" height="140" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>' +
             '<text x="530" y="70" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803D">Princípio de Arquimedes</text>' +
-            '<text x="530" y="102" text-anchor="middle" font-size="12" fill="#1E293B">E = F_base − F_topo</text>' +
-            '<text x="530" y="128" text-anchor="middle" font-size="12" fill="#1E293B">= (ρ_f · g · Δh) · A</text>' +
-            '<text x="530" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803D">E = ρ_f · V_sub · g</text>' +
+            '<text x="530" y="102" text-anchor="middle" font-size="12" fill="#1E293B">E = F<tspan dy="2.4" font-size="74%">base</tspan><tspan dy="-2.4"> − F</tspan><tspan dy="2.4" font-size="74%">topo</tspan></text>' +
+            '<text x="530" y="128" text-anchor="middle" font-size="12" fill="#1E293B">= (ρ<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> · g · Δh) · A</tspan></text>' +
+            '<text x="530" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803D">E = ρ<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> · V</tspan><tspan dy="2.4" font-size="74%">sub</tspan><tspan dy="-2.4"> · g</tspan></text>' +
           '</svg>',
         legendaSvg: 'Forças laterais em mesma profundidade se cancelam; o excesso de pressão na base gera o empuxo resultante para cima.',
         deducao: {
@@ -84,7 +84,7 @@
             '<line x1="140" y1="90" x2="140" y2="118" stroke="#475569" stroke-width="2.2"/><rect x="108" y="118" width="64" height="44" rx="6" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>' +
             '<text x="140" y="144" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">Al</text>' +
             '<rect x="274" y="26" width="212" height="162" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>' +
-            '<text x="380" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">2. Na Água (P_ap)</text>' +
+            '<text x="380" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">2. Na Água (P<tspan dy="2.4" font-size="74%">ap</tspan><tspan dy="-2.4">)</tspan></text>' +
             '<rect x="352" y="58" width="56" height="32" rx="6" fill="#FFFFFF" stroke="#243E6E" stroke-width="2"/><text x="380" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">34 N</text>' +
             '<rect x="304" y="102" width="152" height="76" rx="5" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.6"/>' +
             '<line x1="380" y1="90" x2="380" y2="120" stroke="#475569" stroke-width="2.2"/><rect x="348" y="120" width="64" height="44" rx="6" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>' +
@@ -119,7 +119,7 @@
         tituloCurto: 'Flutuação & Afundamento',
         titulo: 'Flutuação, Equilíbrio Indiferente & Afundamento (ρ_c vs ρ_f)',
         resumoExpandido:
-          'Quando um corpo é totalmente submerso e liberado em repouso: se $\\rho_c &lt; \\rho_f$, ele <strong>sobe e flutua</strong> ($E_{\\max} &gt; P$ inicialmente, depois $E = P$); se $\\rho_c = \\rho_f$, fica em <strong>equilíbrio indiferente</strong>; se $\\rho_c &gt; \\rho_f$, ele <strong>afunda</strong> até apoiar-se no fundo ($N = P - E_{\\max}$).',
+          'Quando um corpo é totalmente submerso e liberado em repouso: se $\\rho_c < \\rho_f$, ele <strong>sobe e flutua</strong> ($E_{\\max} > P$ inicialmente, depois $E = P$); se $\\rho_c = \\rho_f$, fica em <strong>equilíbrio indiferente</strong>; se $\\rho_c > \\rho_f$, ele <strong>afunda</strong> até apoiar-se no fundo ($N = P - E_{\\max}$).',
         introducao:
           '<p>Um erro conceitual muito frequente é afirmar que um barco flutua “porque o empuxo é maior que o peso”. Isso só vale <em>enquanto</em> ele é forçado para baixo e está subindo! Em repouso na superfície, o empuxo equilibra exatamente o peso: $E = P$.</p>' +
           '<p>O mesmo princípio explica por que o ferro — muito mais denso que a água ($7\\,850\\,\\text{kg/m}^3$) — afunda em um lago, mas <strong>flutua no mercúrio</strong> ($13\\,600\\,\\text{kg/m}^3$).</p>',
@@ -150,11 +150,11 @@
           condicao: 'Desprezando o arrasto viscoso no instante inicial ($v = 0$).',
           passos: [
             { titulo: 'Segunda Lei de Newton', eq: 'F_R = E_{\\max} - P = (\\rho_f - \\rho_c) V g = (\\rho_c V)\\,a', explicacao: 'Orientando o eixo vertical para cima (positivo).' },
-            { titulo: 'Cancelar o volume V', eq: 'a = \\left(\\frac{\\rho_f}{\\rho_c} - 1\\right) g', explicacao: 'Se $\\rho_f &gt; \\rho_c$, $a &gt; 0$ (sobe); se $\\rho_f &lt; \\rho_c$, $a &lt; 0$ (afunda).' }
+            { titulo: 'Cancelar o volume V', eq: 'a = \\left(\\frac{\\rho_f}{\\rho_c} - 1\\right) g', explicacao: 'Se $\\rho_f > \\rho_c$, $a > 0$ (sobe); se $\\rho_f < \\rho_c$, $a < 0$ (afunda).' }
           ]
         },
         errosComuns: [
-          'Dizer que em um corpo flutuando em repouso $E &gt; P$ (em repouso a resultante é sempre nula: $E = P$!).'
+          'Dizer que em um corpo flutuando em repouso $E > P$ (em repouso a resultante é sempre nula: $E = P$!).'
         ]
       },
       {

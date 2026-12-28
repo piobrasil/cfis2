@@ -1,7 +1,7 @@
 /* =========================================================================
    CFIS II — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis2-offline-v2026-12-27h';
+const CACHE_NAME = 'cfis2-offline-v2026-12-28e';
 
 const PRECACHE_URLS = [
   "./",
@@ -96,7 +96,19 @@ const PRECACHE_URLS = [
   "./dados/saiba-mais/m6.js",
   "./dados/saiba-mais/m7.js",
   "./dados/saiba-mais/m8.js",
-  "./dados/saiba-mais/m9.js"
+  "./dados/saiba-mais/m9.js",
+  "./dados/lab-saibamais/m0.js",
+  "./dados/lab-saibamais/m1.js",
+  "./dados/lab-saibamais/m10.js",
+  "./dados/lab-saibamais/m11.js",
+  "./dados/lab-saibamais/m2.js",
+  "./dados/lab-saibamais/m3.js",
+  "./dados/lab-saibamais/m4.js",
+  "./dados/lab-saibamais/m5.js",
+  "./dados/lab-saibamais/m6.js",
+  "./dados/lab-saibamais/m7.js",
+  "./dados/lab-saibamais/m8.js",
+  "./dados/lab-saibamais/m9.js"
 ];
 
 self.addEventListener('install', (event) => {

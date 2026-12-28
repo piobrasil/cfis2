@@ -99,8 +99,8 @@
             '<text x="489" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">3ª Lei: Corpos Distintos!</text>' +
             '<rect x="386" y="76" width="66" height="44" rx="6" fill="#EEF2F9" stroke="#243E6E" stroke-width="2"/><text x="419" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">A</text>' +
             '<rect x="526" y="76" width="66" height="44" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/><text x="559" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">B</text>' +
-            '<line x1="452" y1="90" x2="518" y2="90" stroke="#B91C1C" stroke-width="2.8"/><polygon points="524,90 514,84 514,96" fill="#B91C1C"/><text x="488" y="81" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">F_AB</text>' +
-            '<line x1="526" y1="108" x2="460" y2="108" stroke="#243E6E" stroke-width="2.8"/><polygon points="454,108 464,102 464,114" fill="#243E6E"/><text x="488" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">F_BA</text>' +
+            '<line x1="452" y1="90" x2="518" y2="90" stroke="#B91C1C" stroke-width="2.8"/><polygon points="524,90 514,84 514,96" fill="#B91C1C"/><text x="488" y="81" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">F<tspan dy="2.4" font-size="74%">AB</tspan></text>' +
+            '<line x1="526" y1="108" x2="460" y2="108" stroke="#243E6E" stroke-width="2.8"/><polygon points="454,108 464,102 464,114" fill="#243E6E"/><text x="488" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">F<tspan dy="2.4" font-size="74%">BA</tspan></text>' +
             '<text x="489" y="158" text-anchor="middle" font-size="10.8" fill="#475569">P e N atuam no mesmo corpo →</text>' +
             '<text x="489" y="176" text-anchor="middle" font-size="10.8" font-weight="800" fill="#B45309">NÃO são par ação–reação!</text>' +
           '</svg>',
@@ -157,7 +157,7 @@
             '<text x="556" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Resumo na Rampa</text>' +
             '<text x="556" y="92" text-anchor="middle" font-size="11" fill="#334155">Px = mg · sen θ</text>' +
             '<text x="556" y="114" text-anchor="middle" font-size="11" fill="#334155">N = Py = mg · cos θ</text>' +
-            '<text x="556" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">μe = tan θ_lim</text>' +
+            '<text x="556" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">μe = tan θ<tspan dy="2.4" font-size="74%">lim</tspan></text>' +
           '</svg>',
         legendaSvg: 'O ângulo θ entre P e Py é rigorosamente igual à inclinação da rampa (lados mutuamente perpendiculares).',
         deducao: {

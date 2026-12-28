@@ -42,10 +42,10 @@
             '<text x="433" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">Mesmo material (aço: ρ = 7 850 kg/m³)</text>' +
             '<circle cx="348" cy="82" r="24" fill="#64748B" stroke="#1E293B" stroke-width="2"/><text x="348" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">maciço</text>' +
             '<circle cx="518" cy="82" r="24" fill="#64748B" stroke="#1E293B" stroke-width="2"/><circle cx="518" cy="82" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="3,2"/><text x="518" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">oco</text>' +
-            '<text x="433" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">d_maciço &gt; d_oco</text>' +
+            '<text x="433" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">d<tspan dy="2.4" font-size="74%">maciço</tspan><tspan dy="-2.4"> &gt; d</tspan><tspan dy="2.4" font-size="74%">oco</tspan></text>' +
             '<rect x="246" y="126" width="374" height="62" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>' +
             '<text x="433" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">1 g/cm³  =  1 kg/L  =  1 000 kg/m³</text>' +
-            '<text x="433" y="172" text-anchor="middle" font-size="11" fill="#475569">ρ = m / V  (massa específica)   •   d_rel = ρ / ρ_água  (adimensional)</text>' +
+            '<text x="433" y="172" text-anchor="middle" font-size="11" fill="#475569">ρ = m / V  (massa específica)   •   d<tspan dy="2.4" font-size="74%">rel</tspan><tspan dy="-2.4"> = ρ / ρ</tspan><tspan dy="2.4" font-size="74%">água</tspan><tspan dy="-2.4">  (adimensional)</tspan></text>' +
           '</svg>',
         legendaSvg: 'Fluidos imiscíveis em repouso ordenam-se naturalmente por massa específica; corpos ocos têm densidade média menor que a do material que os forma.',
         deducao: {

@@ -127,7 +127,7 @@
         tituloCurto: 'Curva de Aquecimento (5 Trechos)',
         titulo: 'Curva de Aquecimento da Água: 3 Rampas e 2 Patamares',
         resumoExpandido:
-          'Aquecer água desde o estado sólido ($T &lt; 0\\,\\text{°C}$) até vapor superaquecido ($T &gt; 100\\,\\text{°C}$) envolve exatamente <strong>5 trechos distintos</strong>: três rampas de calor sensível e dois patamares horizontais de calor latente.',
+          'Aquecer água desde o estado sólido ($T < 0\\,\\text{°C}$) até vapor superaquecido ($T > 100\\,\\text{°C}$) envolve exatamente <strong>5 trechos distintos</strong>: três rampas de calor sensível e dois patamares horizontais de calor latente.',
         svg:
           '<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva de aquecimento da água em escala proporcional para 1 g">' +
             '<rect x="6" y="6" width="648" height="208" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
@@ -149,7 +149,7 @@
         legendaSvg: 'A inclinação das rampas revela 1/(mc): quanto menor o calor específico c, mais íngreme é a subida de temperatura.',
         deducao: {
           titulo: 'Soma de trechos em um orçamento térmico completo',
-          condicao: 'Aquecimento isobárico ($1\\,\\text{atm}$) de $T_i &lt; 0\\,\\text{°C}$ até $T_f &gt; 100\\,\\text{°C}$.',
+          condicao: 'Aquecimento isobárico ($1\\,\\text{atm}$) de $T_i < 0\\,\\text{°C}$ até $T_f > 100\\,\\text{°C}$.',
           passos: [
             { titulo: 'Trechos de calor sensível', eq: 'Q_1 = m c_g (0 - T_i),\\quad Q_3 = m c_a (100 - 0),\\quad Q_5 = m c_v (T_f - 100)', explicacao: 'Cada estado possui seu próprio calor específico.' },
             { titulo: 'Trechos de calor latente', eq: 'Q_2 = m L_f,\\qquad Q_4 = m L_v', explicacao: 'Ocorrências exatas a $0\\,\\text{°C}$ e $100\\,\\text{°C}$ para a água a $1\\,\\text{atm}$.' },
@@ -174,21 +174,21 @@
           '<svg viewBox="0 0 660 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Árvore de decisão para equilíbrio térmico com gelo a 0 °C">' +
             '<rect x="6" y="6" width="648" height="200" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
             '<rect x="190" y="22" width="280" height="44" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.2"/>' +
-            '<text x="330" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Compare Q_disp vs Q_fus</text>' +
-            '<text x="330" y="57" text-anchor="middle" font-size="10" fill="#475569">Q_disp = mA·cA·TA  |  Q_fus = mB·Lf</text>' +
+            '<text x="330" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Compare Q<tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4"> vs Q</tspan><tspan dy="2.4" font-size="74%">fus</tspan></text>' +
+            '<text x="330" y="57" text-anchor="middle" font-size="10" fill="#475569">Q<tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4"> = mA·cA·TA  |  Q</tspan><tspan dy="2.4" font-size="74%">fus</tspan><tspan dy="-2.4"> = mB·Lf</tspan></text>' +
             '<line x1="250" y1="66" x2="128" y2="108" stroke="#D97706" stroke-width="2.2"/>' +
             '<line x1="330" y1="66" x2="330" y2="108" stroke="#243E6E" stroke-width="2.2"/>' +
             '<line x1="410" y1="66" x2="532" y2="108" stroke="#15803D" stroke-width="2.2"/>' +
             '<rect x="26" y="108" width="204" height="78" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
-            '<text x="128" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Q_disp &lt; Q_fus</text>' +
+            '<text x="128" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Q<tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4"> &lt; Q</tspan><tspan dy="2.4" font-size="74%">fus</tspan></text>' +
             '<text x="128" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Fusão PARCIAL</text>' +
-            '<text x="128" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Teq = 0 °C • m_f = Q_disp/Lf</text>' +
+            '<text x="128" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Teq = 0 °C • m<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> = Q</tspan><tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4">/Lf</tspan></text>' +
             '<rect x="242" y="108" width="176" height="78" rx="10" fill="#EEF2F9" stroke="#243E6E" stroke-width="2"/>' +
-            '<text x="330" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Q_disp = Q_fus</text>' +
+            '<text x="330" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Q<tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4"> = Q</tspan><tspan dy="2.4" font-size="74%">fus</tspan></text>' +
             '<text x="330" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Fusão EXATA</text>' +
             '<text x="330" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#243E6E">Teq = 0 °C • 100% líquido</text>' +
             '<rect x="430" y="108" width="204" height="78" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>' +
-            '<text x="532" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Q_disp &gt; Q_fus</text>' +
+            '<text x="532" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Q<tspan dy="2.4" font-size="74%">disp</tspan><tspan dy="-2.4"> &gt; Q</tspan><tspan dy="2.4" font-size="74%">fus</tspan></text>' +
             '<text x="532" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Fusão TOTAL</text>' +
             '<text x="532" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Teq &gt; 0 °C via Σ Qᵢ = 0</text>' +
           '</svg>',

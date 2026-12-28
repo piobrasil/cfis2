@@ -1649,9 +1649,10 @@
     ultimaRespostaChip = {};
     var btnsHtml = chips.map(function (c) {
       if (c.resposta) ultimaRespostaChip[String(c.pergunta).trim()] = c.resposta;
+      var lbl = escaparHtml(c.rotulo).replace(/([A-Za-zÀ-ÿΔθμσωρλτ])_([A-Za-zÀ-ÿ0-9⊥∥,]+)/g, '$1<sub>$2</sub>');
       return '<button type="button" class="guru-chip" data-guru-q="' +
         escaparHtml(c.pergunta).replace(/"/g, '&quot;') + '">' +
-        escaparHtml(c.rotulo) + '</button>';
+        lbl + '</button>';
     }).join('');
 
     return '<div class="guru-chips-hdr">' +
@@ -1902,7 +1903,8 @@
     alternar: alternar,
     perguntarSobre: perguntarSobre,
     limpar: limparConversa,
-    atualizarContexto: atualizarContexto
+    atualizarContexto: atualizarContexto,
+    banco: BANCO_MODULOS
   };
 
   document.addEventListener('DOMContentLoaded', function () {

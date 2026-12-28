@@ -94,8 +94,8 @@
         stepG('m11-lin', st.lin, false);
         var info = [
           { l: '1. Temperatura ambiente ($\\Delta T = 0$): $L_{\\text{aço}} = L_{\\text{cobre}}$', i: 'Reta (1/3)' },
-          { l: '2. Aquecida ($\\Delta T &gt; 0$): cobre ($\\alpha$ maior) fica por fora!', i: 'Aquecida (2/3)' },
-          { l: '3. Resfriada ($\\Delta T &lt; 0$): cobre contrai mais e curva p/ baixo!', i: 'Resfriada (3/3)' }
+          { l: '2. Aquecida ($\\Delta T > 0$): cobre ($\\alpha$ maior) fica por fora!', i: 'Aquecida (2/3)' },
+          { l: '3. Resfriada ($\\Delta T < 0$): cobre contrai mais e curva p/ baixo!', i: 'Resfriada (3/3)' }
         ];
         byId('ltx-m11-lin').innerHTML = info[st.lin].l;
         byId('ind-m11-lin').textContent = info[st.lin].i;
@@ -109,7 +109,7 @@
         byId('m11-s-lbl').textContent = st.sup === 1 ? 'Aquecida: furo EXPANDE junto com a chapa!' : 'Estado inicial: A_furo = A₀';
         var info = [
           { l: '1. Chapa à temperatura inicial ($\\Delta T = 0$): referência tracejada', i: 'Inicial (1/2)' },
-          { l: '2. Aquecida: $\\Delta A_{\\text{furo}} = A_0\\,\\beta\\,\\Delta T &gt; 0$ ($\\beta = 2\\alpha$)', i: 'Expandida (2/2)' }
+          { l: '2. Aquecida: $\\Delta A_{\\text{furo}} = A_0\\,\\beta\\,\\Delta T > 0$ ($\\beta = 2\\alpha$)', i: 'Expandida (2/2)' }
         ];
         byId('ltx-m11-sup').innerHTML = info[st.sup].l;
         byId('ind-m11-sup').textContent = info[st.sup].i;
@@ -131,9 +131,9 @@
         st.anom = (st.anom + 1) % 3;
         stepG('m11-anom', st.anom, false);
         var info = [
-          { l: 'Entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$: $\\Delta T &gt; 0 \\implies \\Delta V &lt; 0$ (contração anômala!)', i: '0 °C (1/3)' },
+          { l: 'Entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$: $\\Delta T > 0 \\implies \\Delta V < 0$ (contração anômala!)', i: '0 °C (1/3)' },
           { l: 'Em $4\\,\\text{°C}$: volume mínimo e <strong>densidade máxima</strong> ($\\approx 1{,}000\\,\\text{g/cm}^3$)', i: '4 °C (2/3)' },
-          { l: 'Acima de $4\\,\\text{°C}$: comporta-se normalmente ($\\Delta T &gt; 0 \\implies \\Delta V &gt; 0$)', i: '> 4 °C (3/3)' }
+          { l: 'Acima de $4\\,\\text{°C}$: comporta-se normalmente ($\\Delta T > 0 \\implies \\Delta V > 0$)', i: '> 4 °C (3/3)' }
         ];
         byId('ltx-m11-anom').innerHTML = info[st.anom].l;
         byId('ind-m11-anom').textContent = info[st.anom].i;
@@ -158,7 +158,7 @@
     'm11-t1': [
       { ex: 'Trilho de aço de $20\\,\\text{m}$ ($\\alpha = 12\\times 10^{-6}$) com $\\Delta T = 50\\,\\text{°C}$: $\\Delta L = 12\\,\\text{mm}$.', ch: 'Se o trilho tivesse $40\\,\\text{m}$ na mesma variação, qual seria $\\Delta L$?', re: 'O <strong>dobro</strong>: $\\mathbf{24\\,\\text{mm}}$ ($\\Delta L \\propto L_0$).' },
       { ex: 'Barra de cobre de $2{,}0\\,\\text{m}$ ($\\alpha = 17\\times 10^{-6}$) com $\\Delta T = 100\\,\\text{°C}$: $\\Delta L = 3{,}4\\,\\text{mm}$.', ch: 'Com $\\Delta T = -100\\,\\text{°C}$, o que acontece com o comprimento?', re: '<strong>Contrai</strong> em $3{,}4\\,\\text{mm}$ ($L = 1{,}9966\\,\\text{m}$).' },
-      { ex: 'Em uma lâmina aço + cobre, o cobre tem maior $\\alpha$ ($17 &gt; 12$).', ch: 'Quando a lâmina é <em>aquecida</em>, ela curva para o lado de qual metal?', re: 'Para o lado do <strong>aço</strong> (menor $\\alpha$); o cobre fica no arco externo.' },
+      { ex: 'Em uma lâmina aço + cobre, o cobre tem maior $\\alpha$ ($17 > 12$).', ch: 'Quando a lâmina é <em>aquecida</em>, ela curva para o lado de qual metal?', re: 'Para o lado do <strong>aço</strong> (menor $\\alpha$); o cobre fica no arco externo.' },
       { ex: 'A liga Invar (níquel-ferro) tem $\\alpha \\approx 1{,}2\\times 10^{-6}\\,\\text{°C}^{-1}$, $10\\times$ menor que o aço.', ch: 'Onde engenheiros usam Invar na prática?', re: 'Em trenas de precisão, relógios mecânicos e espelhos telescópicos!' },
       { ex: 'Uma ponte de $100\\,\\text{m}$ ($\\alpha = 12\\times 10^{-6}$) enfrenta $\\Delta T = 60\\,\\text{°C}$: $\\Delta L = 7{,}2\\,\\text{cm}$.', ch: 'O que ocorreria se não houvesse junta de dilatação?', re: 'Tensões compressivas enormes poderiam causar <strong>trincas ou flambagem</strong>.' }
     ],
@@ -203,14 +203,14 @@
         { nome: 'Visualização em duas faixas', desc: 'Acima: dilatação linear da barra 1; abaixo: encurvamento real da lâmina bimetálica.' },
         { nome: 'Escala exagerada', desc: 'A curvatura visual é amplificada para facilitar a leitura física sem perder os números exatos em mm.' }
       ],
-      dica: 'Ao resfriar ($\\Delta T &lt; 0$), o metal que <em>mais</em> encolhe é o de maior $\\alpha$ — invertendo o sentido da dobra!'
+      dica: 'Ao resfriar ($\\Delta T < 0$), o metal que <em>mais</em> encolhe é o de maior $\\alpha$ — invertendo o sentido da dobra!'
     },
     liquidos: {
       titulo: 'Recipiente com Líquido & Anomalia da Água',
       subtitulo: 'ΔV_real = ΔV_ap + ΔV_recipiente com modelo real da água (0–80 °C)',
       conceitos: [
         '<strong>Relação fundamental:</strong> $\\Delta V_{\\text{ap}} = \\Delta V_{\\text{real}} - \\Delta V_{\\text{recip}}$.',
-        '<strong>Anomalia da água:</strong> entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$, $\\Delta V_{\\text{real}} &lt; 0$ ao aquecer!'
+        '<strong>Anomalia da água:</strong> entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$, $\\Delta V_{\\text{real}} < 0$ ao aquecer!'
       ],
       passos: [
         { titulo: 'Explore o comportamento anômalo da água', subitens: ['Clique no preset <em>Água 0→4 °C</em> e observe o nível <strong>baixar</strong> dentro do frasco.'] },
@@ -218,7 +218,7 @@
         { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Determine a dilatação aparente $\\Delta V_{\\text{ap}}$ em $\\text{mL}$ e valide.'] }
       ],
       interacoes: [
-        { nome: 'Frasco com vertedouro', desc: 'Quando $\\Delta V_{\\text{ap}} &gt; 0$, o volume excedente escorre visualmente para a proveta lateral!' },
+        { nome: 'Frasco com vertedouro', desc: 'Quando $\\Delta V_{\\text{ap}} > 0$, o volume excedente escorre visualmente para a proveta lateral!' },
         { nome: 'Mini-gráfico V(T)', desc: 'Quando a água é selecionada, exibe o vale de mínimo volume em $4\\,\\text{°C}$.' }
       ],
       dica: 'No inverno, abastecer o tanque de gasolina no início da manhã aproveita o líquido mais denso e reduz o risco de transbordamento ao sol!'

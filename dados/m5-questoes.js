@@ -27,7 +27,7 @@
         origem: 'Professor • Saggioro Cap. 5 (Energia Total em Órbita Circular)',
         enunciado: 'Um satélite de $1.000\\,\\text{kg}$ orbita a Terra em trajetória circular de raio $r = 7{,}0\\times 10^6\\,\\text{m}$. Adote $GM_T = 4{,}0\\times 10^{14}\\,\\text{m}^3/\\text{s}^2$. Calcule: (a) a energia cinética $K$; (b) a energia potencial $U$; (c) a energia mecânica total $E$.',
         gab: '$K = +2{,}86\\times 10^{10}\\,\\text{J}$ • $U = -5{,}71\\times 10^{10}\\,\\text{J}$ • $E = -2{,}86\\times 10^{10}\\,\\text{J}$',
-        res: 'Em órbita circular: $K = +\\dfrac{GMm}{2r} = \\dfrac{4{,}0\\times 10^{14}\\times 10^3}{2\\times 7{,}0\\times 10^6} \\approx +2{,}86\\times 10^{10}\\,\\text{J}$.<br>$U = -\\dfrac{GMm}{r} = -2K \\approx -5{,}71\\times 10^{10}\\,\\text{J}$.<br>$E = K + U = -K = -\\dfrac{GMm}{2r} \\approx -2{,}86\\times 10^{10}\\,\\text{J}$ ($E &lt; 0$: órbita ligada!).'
+        res: 'Em órbita circular: $K = +\\dfrac{GMm}{2r} = \\dfrac{4{,}0\\times 10^{14}\\times 10^3}{2\\times 7{,}0\\times 10^6} \\approx +2{,}86\\times 10^{10}\\,\\text{J}$.<br>$U = -\\dfrac{GMm}{r} = -2K \\approx -5{,}71\\times 10^{10}\\,\\text{J}$.<br>$E = K + U = -K = -\\dfrac{GMm}{2r} \\approx -2{,}86\\times 10^{10}\\,\\text{J}$ ($E < 0$: órbita ligada!).'
       },
       {
         id: 'm5p4',
@@ -58,7 +58,7 @@
         origem: 'Aluno • Saggioro Cap. 5 (Energia no Poço)',
         enunciado: 'Uma sonda possui energia mecânica total $E = -2{,}0\\,\\text{GJ}$ em torno de Marte e sua energia potencial em determinado ponto vale $U = -5{,}5\\,\\text{GJ}$. Qual é a sua energia cinética $K$ nesse ponto e qual é o tipo de órbita?',
         gab: 'R.: $K = +3{,}5\\,\\text{GJ}$ • Órbita ligada (fechada)',
-        res: '$E = K + U \\implies K = E - U = -2{,}0 - (-5{,}5) = +3{,}5\\,\\text{GJ}$. Como $E &lt; 0$, o sistema é <strong>ligado</strong> (órbita elíptica ou circular).'
+        res: '$E = K + U \\implies K = E - U = -2{,}0 - (-5{,}5) = +3{,}5\\,\\text{GJ}$. Como $E < 0$, o sistema é <strong>ligado</strong> (órbita elíptica ou circular).'
       },
       {
         id: 'm5a3',
@@ -114,12 +114,12 @@
       { id: 'm5b1', nivel: 'basico', q: 'Por que a energia potencial gravitacional geral $U(r) = -GMm/r$ é escrita com sinal negativo?', gab: 'Porque o zero é fixado no infinito e a gravidade é atrativa', res: 'Ao trazer uma massa do infinito até $r$, a gravidade realiza trabalho positivo, reduzindo $U$ abaixo de zero.' },
       { id: 'm5b2', nivel: 'basico', q: 'Quanto vale a energia potencial gravitacional $U(r)$ quando duas massas estão infinitamente afastadas ($r \\to \\infty$)?', gab: 'Zero ($0\\,\\text{J}$)', res: 'Por convenção universal na gravitação, $\\lim_{r\\to\\infty}(-GMm/r) = 0$.' },
       { id: 'm5b3', nivel: 'basico', q: 'Quando uma nave se afasta da Terra ($r$ aumenta), sua energia potencial gravitacional $U(r) = -GMm/r$ aumenta ou diminui?', gab: 'Aumenta (torna-se menos negativa)', res: 'Por exemplo, passar de $-10\\,\\text{GJ}$ para $-5\\,\\text{GJ}$ representa um aumento de $+5\\,\\text{GJ}$!' },
-      { id: 'm5b4', nivel: 'basico', q: 'Um satélite tem energia mecânica total $E &lt; 0$. Sua órbita é ligada (fechada) ou aberta (escape)?', gab: 'Ligada (elíptica ou circular)', res: 'Energia negativa indica que o corpo não possui energia suficiente para alcançar o infinito ($U_\\infty = 0$).' },
+      { id: 'm5b4', nivel: 'basico', q: 'Um satélite tem energia mecânica total $E < 0$. Sua órbita é ligada (fechada) ou aberta (escape)?', gab: 'Ligada (elíptica ou circular)', res: 'Energia negativa indica que o corpo não possui energia suficiente para alcançar o infinito ($U_\\infty = 0$).' },
       { id: 'm5b5', nivel: 'basico', q: 'Qual é o valor mínimo de energia mecânica total $E$ para que uma sonda escape definitivamente de um planeta?', gab: '$E = 0$', res: 'Com $E = 0$, a sonda chega ao infinito com velocidade nula (trajetória parabólica limite).' },
       { id: 'm5b6', nivel: 'basico', q: 'A velocidade de escape de um planeta depende da massa $m$ do foguete lançado?', gab: 'Não', res: 'A massa $m$ cancela na equação $\\frac{1}{2}mv_{\\text{esc}}^2 = GMm/R$.' },
       { id: 'm5b7', nivel: 'basico', q: 'Qual é a relação entre a velocidade de escape $v_{\\text{esc}}$ e a velocidade orbital circular $v_{\\text{orb}}$ na mesma altitude?', gab: '$v_{\\text{esc}} = \\sqrt{2}\\,v_{\\text{orb}}$', res: 'Dividindo $\\sqrt{2GM/r}$ por $\\sqrt{GM/r}$, obtém-se exatamente $\\sqrt{2} \\approx 1{,}414$.' },
       { id: 'm5b8', nivel: 'basico', q: 'Qual é a velocidade de escape aproximada a partir da superfície da Terra?', gab: '$\\approx 11{,}2\\,\\text{km/s}$', res: '$v_{\\text{esc}} = \\sqrt{2g_0 R_T} \\approx 11{,}19\\,\\text{km/s} \\approx 40.300\\,\\text{km/h}$.' },
-      { id: 'm5b9', nivel: 'basico', q: 'Que tipo de trajetória descreve uma sonda espacial lançada com energia total $E &gt; 0$?', gab: 'Hiperbólica (aberta, com escape)', res: 'A sonda escapa e ainda conserva velocidade residual $v_\\infty = \\sqrt{2E/m} &gt; 0$ no infinito.' },
+      { id: 'm5b9', nivel: 'basico', q: 'Que tipo de trajetória descreve uma sonda espacial lançada com energia total $E > 0$?', gab: 'Hiperbólica (aberta, com escape)', res: 'A sonda escapa e ainda conserva velocidade residual $v_\\infty = \\sqrt{2E/m} > 0$ no infinito.' },
       { id: 'm5b10', nivel: 'basico', q: 'Aproximando $U(r) = -GMm/r$ para pequenas variações de altura $h \\ll R$ acima da superfície, qual expressão recuperamos?', gab: '$\\Delta U \\approx mgh$', res: 'É a ponte exata entre a gravitação universal e a energia potencial estudada em Física I.' },
       { id: 'm5b11', nivel: 'basico', q: 'O campo gravitacional é uma força conservativa ou dissipativa?', gab: 'Conservativa', res: 'O trabalho da gravidade independe da trajetória, permitindo definir $U(r)$ e conservar $E = K + U$.' },
 
@@ -129,7 +129,7 @@
       { id: 'm5b14', nivel: 'intermediario', q: 'Um satélite sofre um leve arrasto na alta atmosfera e perde energia mecânica total ($E$ fica mais negativo). O raio orbital $r$ e a velocidade $v$ aumentam ou diminuem?', gab: '$r$ diminui e $v$ aumenta', res: 'Como $E = -GMm/(2r)$, um $E$ mais negativo implica menor $r$. E como $v = \\sqrt{GM/r}$, menor $r$ implica maior velocidade (<em>paradoxo do arrasto orbital</em>!).' },
       { id: 'm5b15', nivel: 'intermediario', q: 'Calcule a velocidade de escape em Marte sabendo que $g_M = 3{,}72\\,\\text{m/s}^2$ e $R_M = 3.390\\,\\text{km}$.', gab: '$\\approx 5{,}02\\,\\text{km/s}$', res: '$v_{\\text{esc}} = \\sqrt{2\\times 3{,}72\\times 3{,}39\\times 10^6} \\approx 5.022\\,\\text{m/s} \\approx 5{,}02\\,\\text{km/s}$.' },
       { id: 'm5b16', nivel: 'intermediario', q: 'Qual é a energia mínima (de ligação) necessária para libertar para o infinito um satélite de massa $m$ em órbita circular de raio $r$?', gab: '$W = +\\dfrac{GMm}{2r}$', res: 'Como $E_i = -\\dfrac{GMm}{2r}$ e $E_f = 0$, temos $W = E_f - E_i = +\\dfrac{GMm}{2r} = K$.' },
-      { id: 'm5b17', nivel: 'intermediario', q: 'Em uma órbita elíptica de semieixo maior $a$, a velocidade no periélio é maior ou menor que no afélio? E a energia mecânica total $E$ muda?', gab: '$v_p &gt; v_a$ • $E$ permanece constante', res: 'No periélio $U$ é mais negativo (mais fundo no poço), logo $K$ é máximo; porém $E = K + U = -GMm/(2a)$ é constante em toda a órbita.' },
+      { id: 'm5b17', nivel: 'intermediario', q: 'Em uma órbita elíptica de semieixo maior $a$, a velocidade no periélio é maior ou menor que no afélio? E a energia mecânica total $E$ muda?', gab: '$v_p > v_a$ • $E$ permanece constante', res: 'No periélio $U$ é mais negativo (mais fundo no poço), logo $K$ é máximo; porém $E = K + U = -GMm/(2a)$ é constante em toda a órbita.' },
 
       // 4 DESAFIADORES
       { id: 'm5b18', nivel: 'desafiador', q: 'Um corpo é abandonado do repouso em $r = 3R_T$ (sem atmosfera). Qual será sua velocidade ao atingir a superfície da Terra em função de $v_{\\text{esc}}$?', gab: '$v = \\sqrt{\\dfrac{2}{3}}\\,v_{\\text{esc}} \\approx 9{,}13\\,\\text{km/s}$', res: '$-\\frac{GMm}{3R_T} = \\frac{1}{2}mv^2 - \\frac{GMm}{R_T} \\implies \\frac{1}{2}mv^2 = \\frac{2}{3}\\frac{GMm}{R_T} \\implies v = \\sqrt{\\frac{2}{3}\\cdot\\frac{2GM}{R_T}} = \\sqrt{\\frac{2}{3}}\\,v_{\\text{esc}}$.' },

@@ -42,14 +42,14 @@
             '<text x="442" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#243E6E">m</text>' +
             '<circle cx="420" cy="109" r="6" fill="#334155"/><circle cx="464" cy="109" r="6" fill="#334155"/>' +
             '<line x1="168" y1="86" x2="394" y2="86" stroke="#D97706" stroke-width="3.2"/><polygon points="402,86 390,80 390,92" fill="#D97706"/>' +
-            '<text x="285" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">F_R constante → W_R = F_R · d</text>' +
+            '<text x="285" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">F<tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> constante → W</tspan><tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> = F</tspan><tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> · d</tspan></text>' +
             '<line x1="442" y1="48" x2="544" y2="48" stroke="#15803D" stroke-width="3"/><polygon points="552,48 540,42 540,54" fill="#15803D"/>' +
             '<text x="496" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">v > v₀</text>' +
             '<rect x="88" y="142" width="484" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-            '<text x="104" y="162" font-size="11" font-weight="800" fill="#334155">E_c0</text><rect x="148" y="152" width="90" height="12" rx="4" fill="#64748B"/>' +
-            '<text x="104" y="182" font-size="11" font-weight="800" fill="#15803D">E_cf</text><rect x="148" y="172" width="90" height="12" rx="4" fill="#64748B"/>' +
-            '<rect x="238" y="172" width="210" height="12" rx="4" fill="#D97706"/><text x="343" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">+ W_R = ΔE_c</text>' +
-            '<text x="556" y="176" text-anchor="end" font-size="11.5" font-weight="800" fill="#15803D">E_cf = E_c0 + W_R</text>' +
+            '<text x="104" y="162" font-size="11" font-weight="800" fill="#334155">E<tspan dy="2.4" font-size="74%">c0</tspan></text><rect x="148" y="152" width="90" height="12" rx="4" fill="#64748B"/>' +
+            '<text x="104" y="182" font-size="11" font-weight="800" fill="#15803D">E<tspan dy="2.4" font-size="74%">cf</tspan></text><rect x="148" y="172" width="90" height="12" rx="4" fill="#64748B"/>' +
+            '<rect x="238" y="172" width="210" height="12" rx="4" fill="#D97706"/><text x="343" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">+ W<tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> = ΔE</tspan><tspan dy="2.4" font-size="74%">c</tspan></text>' +
+            '<text x="556" y="176" text-anchor="end" font-size="11.5" font-weight="800" fill="#15803D">E<tspan dy="2.4" font-size="74%">cf</tspan><tspan dy="-2.4"> = E</tspan><tspan dy="2.4" font-size="74%">c0</tspan><tspan dy="-2.4"> + W</tspan><tspan dy="2.4" font-size="74%">R</tspan></text>' +
           '</svg>',
         legendaSvg: 'O trabalho líquido realizado sobre o corpo acrescenta (ou remove) diretamente energia cinética.',
         deducao: {
@@ -92,8 +92,8 @@
             '<rect x="6" y="6" width="648" height="203" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
             '<line x1="48" y1="48" x2="612" y2="48" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6,4"/>' +
             '<line x1="48" y1="164" x2="612" y2="164" stroke="#334155" stroke-width="2.4"/>' +
-            '<text x="52" y="38" font-size="11.5" font-weight="800" fill="#243E6E">Nível A (y_A = h)</text>' +
-            '<text x="52" y="182" font-size="11.5" font-weight="800" fill="#334155">Nível B — Referência (y_B = 0)</text>' +
+            '<text x="52" y="38" font-size="11.5" font-weight="800" fill="#243E6E">Nível A (y<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = h)</tspan></text>' +
+            '<text x="52" y="182" font-size="11.5" font-weight="800" fill="#334155">Nível B — Referência (y<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> = 0)</tspan></text>' +
             '<line x1="140" y1="48" x2="140" y2="164" stroke="#243E6E" stroke-width="4"/><circle cx="140" cy="48" r="7" fill="#243E6E"/><circle cx="140" cy="164" r="6" fill="#FFFFFF" stroke="#243E6E" stroke-width="2.4"/>' +
             '<text x="140" y="112" dx="-14" text-anchor="end" font-size="11.5" font-weight="800" fill="#243E6E">Vertical</text>' +
             '<line x1="250" y1="48" x2="365" y2="164" stroke="#D97706" stroke-width="4"/><circle cx="250" cy="48" r="7" fill="#D97706"/><circle cx="365" cy="164" r="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.4"/>' +
@@ -102,7 +102,7 @@
             '<text x="486" y="88" font-size="11.5" font-weight="800" fill="#15803D">Curva</text>' +
             '<line x1="578" y1="48" x2="578" y2="164" stroke="#15803D" stroke-width="2.6"/><polygon points="578,164 572,152 584,152" fill="#15803D"/><polygon points="578,48 572,60 584,60" fill="#15803D"/>' +
             '<text x="596" y="110" font-size="13" font-weight="900" fill="#15803D">h</text>' +
-            '<text x="330" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">W_P(Vertical) = W_P(Rampa) = W_P(Curva) = +m·g·h</text>' +
+            '<text x="330" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">W<tspan dy="2.4" font-size="74%">P</tspan><tspan dy="-2.4">(Vertical) = W</tspan><tspan dy="2.4" font-size="74%">P</tspan><tspan dy="-2.4">(Rampa) = W</tspan><tspan dy="2.4" font-size="74%">P</tspan><tspan dy="-2.4">(Curva) = +m·g·h</tspan></text>' +
           '</svg>',
         legendaSvg: 'Apenas o deslocamento vertical h entra no cálculo do trabalho da força peso.',
         deducao: {
@@ -146,11 +146,11 @@
             '<path d="M56,120 L78,120 L92,98 L112,142 L132,98 L152,142 L172,98 L192,142 L212,98 L226,120 L248,120" fill="none" stroke="#243E6E" stroke-width="3" stroke-linejoin="round"/>' +
             '<rect x="248" y="88" width="56" height="64" rx="7" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.5"/><text x="276" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">m</text>' +
             '<line x1="276" y1="68" x2="196" y2="68" stroke="#B91C1C" stroke-width="3.2"/><polygon points="188,68 200,62 200,74" fill="#B91C1C"/>' +
-            '<text x="236" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">F_el = −kx</text>' +
+            '<text x="236" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">F<tspan dy="2.4" font-size="74%">el</tspan><tspan dy="-2.4"> = −kx</tspan></text>' +
             '<line x1="396" y1="162" x2="612" y2="162" stroke="#334155" stroke-width="2"/><line x1="396" y1="38" x2="396" y2="174" stroke="#334155" stroke-width="2"/>' +
             '<polygon points="396,162 586,52 586,162" fill="rgba(21,128,61,0.22)" stroke="#15803D" stroke-width="1.8"/>' +
             '<line x1="396" y1="162" x2="586" y2="52" stroke="#243E6E" stroke-width="3"/>' +
-            '<text x="518" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="#15803D">E_p,el = ½kx²</text>' +
+            '<text x="518" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="#15803D">E<tspan dy="2.4" font-size="74%">p</tspan><tspan dy="-2.4">,el = ½kx²</tspan></text>' +
             '<text x="586" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">x</text><text x="386" y="44" text-anchor="end" font-size="11" font-weight="800" fill="#334155">F</text>' +
           '</svg>',
         legendaSvg: 'A força elástica cresce linearmente com x, gerando energia armazenada proporcional a x².',

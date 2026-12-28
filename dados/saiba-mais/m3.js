@@ -34,15 +34,15 @@
         svg:
           '<svg viewBox="0 0 660 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decomposição visual de E_m em E_pg, E_c e E_pel em três pontos">' +
             '<rect x="6" y="6" width="648" height="203" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
-            '<text x="330" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">Balanço de Energia Mecânica: E_m = 100 J (sem perdas)</text>' +
-            '<rect x="76" y="54" width="110" height="106" rx="8" fill="#243E6E"/><text x="131" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">E_pg</text><text x="131" y="124" text-anchor="middle" font-size="11" fill="#DBEAFE">100 J</text>' +
+            '<text x="330" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">Balanço de Energia Mecânica: E<tspan dy="2.4" font-size="74%">m</tspan><tspan dy="-2.4"> = 100 J (sem perdas)</tspan></text>' +
+            '<rect x="76" y="54" width="110" height="106" rx="8" fill="#243E6E"/><text x="131" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">pg</tspan></text><text x="131" y="124" text-anchor="middle" font-size="11" fill="#DBEAFE">100 J</text>' +
             '<text x="131" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">A: topo (v = 0)</text>' +
-            '<rect x="275" y="54" width="110" height="53" rx="6" fill="#243E6E"/><text x="330" y="85" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">E_pg = 50 J</text>' +
-            '<rect x="275" y="107" width="110" height="53" rx="6" fill="#15803D"/><text x="330" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">E_c = 50 J</text>' +
+            '<rect x="275" y="54" width="110" height="53" rx="6" fill="#243E6E"/><text x="330" y="85" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">pg</tspan><tspan dy="-2.4"> = 50 J</tspan></text>' +
+            '<rect x="275" y="107" width="110" height="53" rx="6" fill="#15803D"/><text x="330" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">c</tspan><tspan dy="-2.4"> = 50 J</tspan></text>' +
             '<text x="330" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">B: meia altura</text>' +
-            '<rect x="474" y="54" width="110" height="106" rx="8" fill="#D97706"/><text x="529" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">E_pel</text><text x="529" y="124" text-anchor="middle" font-size="11" fill="#FEF3C7">100 J</text>' +
+            '<rect x="474" y="54" width="110" height="106" rx="8" fill="#D97706"/><text x="529" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">pel</tspan></text><text x="529" y="124" text-anchor="middle" font-size="11" fill="#FEF3C7">100 J</text>' +
             '<text x="529" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">C: parada na mola</text>' +
-            '<text x="330" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">E_c + E_pg + E_pel = 100 J em todos os instantes</text>' +
+            '<text x="330" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">E<tspan dy="2.4" font-size="74%">c</tspan><tspan dy="-2.4"> + E</tspan><tspan dy="2.4" font-size="74%">pg</tspan><tspan dy="-2.4"> + E</tspan><tspan dy="2.4" font-size="74%">pel</tspan><tspan dy="-2.4"> = 100 J em todos os instantes</tspan></text>' +
           '</svg>',
         legendaSvg: 'Enquanto não há forças dissipativas, as três parcelas apenas redistribuem um total constante.',
         deducao: {
@@ -83,10 +83,10 @@
             '<line x1="60" y1="162" x2="600" y2="162" stroke="#CBD5E1" stroke-width="1.8"/>' +
             '<path d="M90,54 C170,54 205,162 330,162 C455,162 490,54 570,54" fill="none" stroke="#243E6E" stroke-width="4.5" stroke-linecap="round"/>' +
             '<circle cx="90" cy="54" r="10" fill="#243E6E"/><text x="90" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">A (v = 0)</text>' +
-            '<circle cx="330" cy="152" r="10" fill="#15803D"/><text x="330" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">B (v_máx = √2gh₀)</text>' +
+            '<circle cx="330" cy="152" r="10" fill="#15803D"/><text x="330" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">B (v<tspan dy="2.4" font-size="74%">máx</tspan><tspan dy="-2.4"> = √2gh₀)</tspan></text>' +
             '<circle cx="570" cy="54" r="10" fill="#D97706"/><text x="570" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">C (h = h₀)</text>' +
             '<line x1="590" y1="54" x2="590" y2="162" stroke="#15803D" stroke-width="2.2"/><text x="610" y="112" font-size="12" font-weight="800" fill="#15803D">h₀</text>' +
-            '<text x="330" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Sem atrito: m·g·h₀ = ½·m·v_B² = m·g·h_C</text>' +
+            '<text x="330" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Sem atrito: m·g·h₀ = ½·m·v<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">² = m·g·h</tspan><tspan dy="2.4" font-size="74%">C</tspan></text>' +
           '</svg>',
         legendaSvg: 'Na ausência de perdas, a altura máxima atingida do lado oposto iguala exatamente a altura de partida.',
         deducao: {
@@ -115,7 +115,7 @@
         tituloCurto: 'Sistemas Dissipativos',
         titulo: 'Forças Dissipativas (Atrito & Arrasto) e Degradação Térmica',
         resumoExpandido:
-          'Quando forças não conservativas como <strong>atrito</strong> e <strong>arrasto do ar</strong> atuam, a energia mecânica <em>diminui</em>: $\\Delta E_m = W_{\\text{at}} &lt; 0$. A energia total do universo não se perde — ela se converte em <strong>energia térmica</strong> ($E_{m,i} = E_{m,f} + E_{\\text{térm}}$).',
+          'Quando forças não conservativas como <strong>atrito</strong> e <strong>arrasto do ar</strong> atuam, a energia mecânica <em>diminui</em>: $\\Delta E_m = W_{\\text{at}} < 0$. A energia total do universo não se perde — ela se converte em <strong>energia térmica</strong> ($E_{m,i} = E_{m,f} + E_{\\text{térm}}$).',
         svg:
           '<svg viewBox="0 0 660 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação entre altura inicial h0 e altura final reduzida hf por causa do atrito">' +
             '<rect x="6" y="6" width="648" height="203" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
@@ -123,11 +123,11 @@
             '<line x1="420" y1="92" x2="600" y2="92" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4"/>' +
             '<path d="M84,48 C156,48 188,148 270,148 L390,148 C460,148 486,92 548,74" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>' +
             '<line x1="258" y1="148" x2="402" y2="148" stroke="#B91C1C" stroke-width="7" stroke-dasharray="6,5"/>' +
-            '<text x="330" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Zona de Atrito (μ_c &gt; 0 → +E_térm)</text>' +
+            '<text x="330" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Zona de Atrito (μ<tspan dy="2.4" font-size="74%">c</tspan><tspan dy="-2.4"> &gt; 0 → +E</tspan><tspan dy="2.4" font-size="74%">térm</tspan><tspan dy="-2.4">)</tspan></text>' +
             '<circle cx="84" cy="48" r="9.5" fill="#243E6E"/><text x="84" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">h₀</text>' +
-            '<circle cx="496" cy="92" r="9.5" fill="#D97706"/><text x="536" y="88" font-size="11" font-weight="800" fill="#B45309">h_f &lt; h₀</text>' +
-            '<rect x="78" y="178" width="336" height="16" rx="4" fill="#243E6E"/><text x="246" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E_m,f</text>' +
-            '<rect x="414" y="178" width="168" height="16" rx="4" fill="#B91C1C"/><text x="498" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E_térm = |W_at|</text>' +
+            '<circle cx="496" cy="92" r="9.5" fill="#D97706"/><text x="536" y="88" font-size="11" font-weight="800" fill="#B45309">h<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> &lt; h₀</tspan></text>' +
+            '<rect x="78" y="178" width="336" height="16" rx="4" fill="#243E6E"/><text x="246" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">m</tspan><tspan dy="-2.4">,f</tspan></text>' +
+            '<rect x="414" y="178" width="168" height="16" rx="4" fill="#B91C1C"/><text x="498" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">E<tspan dy="2.4" font-size="74%">térm</tspan><tspan dy="-2.4"> = |W</tspan><tspan dy="2.4" font-size="74%">at</tspan><tspan dy="-2.4">|</tspan></text>' +
           '</svg>',
         legendaSvg: 'A perda de altura Δh = h₀ − h_f mede diretamente a energia mecânica convertida em calor.',
         deducao: {
@@ -139,7 +139,7 @@
           ]
         },
         ponteMatematica: [
-          '<strong>Equação geral com atrito:</strong> $E_{m,f} = E_{m,i} + W_{\\text{at}}$; como $W_{\\text{at}} = -f_{\\text{at}}d &lt; 0$, podemos reescrever $E_{m,i} = E_{m,f} + E_{\\text{térm}}$ com $E_{\\text{térm}} &gt; 0$.',
+          '<strong>Equação geral com atrito:</strong> $E_{m,f} = E_{m,i} + W_{\\text{at}}$; como $W_{\\text{at}} = -f_{\\text{at}}d < 0$, podemos reescrever $E_{m,i} = E_{m,f} + E_{\\text{térm}}$ com $E_{\\text{térm}} > 0$.',
           '<strong>No plano inclinado:</strong> cuidado redobrado — $N = mg\\cos\\theta$, portanto $f_{\\text{at}} = \\mu_c mg\\cos\\theta$ e a energia dissipada em comprimento $s$ é $\\mu_c mg s \\cos\\theta$.'
         ],
         historia:

@@ -183,7 +183,7 @@
             '<line x1="96" y1="76" x2="114" y2="76" stroke="#15803D" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="96" y1="132" x2="114" y2="132" stroke="#15803D" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="100" y1="76" x2="100" y2="132" stroke="#15803D" stroke-width="2.4"/><text x="84" y="108" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803D">h</text>' +
             '<rect x="394" y="42" width="12" height="88" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>' +
             '<rect x="397" y="66" width="6" height="60" rx="3" fill="#B91C1C"/><circle cx="400" cy="130" r="8" fill="#B91C1C"/><text x="418" y="96" font-size="11" font-weight="800" fill="#B91C1C">+ΔT</text>' +
-            '<text x="330" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">W = 2mgh  →  Q = m_água · c · ΔT   •   1 cal = 4,184 J</text>' +
+            '<text x="330" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">W = 2mgh  →  Q = m<tspan dy="2.4" font-size="74%">água</tspan><tspan dy="-2.4"> · c · ΔT   •   1 cal = 4,184 J</tspan></text>' +
           '</svg>',
         legendaSvg: 'A precisão do experimento permitia detectar variações mínimas de temperatura causadas pelo atrito das pás na água.',
         deducao: {
@@ -216,7 +216,7 @@
             '<rect x="6" y="6" width="648" height="193" rx="12" fill="#FFFFFF" stroke="#C2CFE6" stroke-width="1.6"/>' +
             '<rect x="190" y="54" width="160" height="90" rx="12" fill="#EEF2F9" stroke="#243E6E" stroke-width="2.6"/>' +
             '<text x="270" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#243E6E">MOTOR / BOMBA</text>' +
-            '<text x="270" y="116" text-anchor="middle" font-size="11" fill="#475569">η = P_útil / P_total</text>' +
+            '<text x="270" y="116" text-anchor="middle" font-size="11" fill="#475569">η = P<tspan dy="2.4" font-size="74%">útil</tspan><tspan dy="-2.4"> / P</tspan><tspan dy="2.4" font-size="74%">total</tspan></text>' +
             '<line x1="42" y1="98" x2="180" y2="98" stroke="#243E6E" stroke-width="6"/><polygon points="188,98 174,89 174,107" fill="#243E6E"/><text x="112" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">P total (100%)</text>' +
             '<line x1="352" y1="84" x2="462" y2="84" stroke="#15803D" stroke-width="5.5"/><polygon points="470,84 456,75 456,93" fill="#15803D"/><text x="410" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">P útil</text>' +
             '<line x1="270" y1="144" x2="270" y2="178" stroke="#B91C1C" stroke-width="4.5"/><polygon points="270,186 263,174 277,174" fill="#B91C1C"/><text x="348" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">Perdas (calor/atrito)</text>' +

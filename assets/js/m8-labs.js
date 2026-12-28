@@ -102,7 +102,7 @@
         stepG('m8-cont', st.cont, true);
         var info = [
           { l: '1. Entrada larga: área $A_1$ e velocidade $v_1$ ($Q = A_1 v_1$)', i: 'Seção 1 (1/3)' },
-          { l: '2. Estreitamento: $A_2 &lt; A_1 \\implies v_2 &gt; v_1$ para conservar $Q$', i: 'Aceleração (2/3)' },
+          { l: '2. Estreitamento: $A_2 < A_1 \\implies v_2 > v_1$ para conservar $Q$', i: 'Aceleração (2/3)' },
           { l: '3. Conservação: $Q_1 = Q_2 \\iff A_1 v_1 = A_2 v_2$ (SI: $\\text{m}^3/\\text{s}$)', i: 'Continuidade (3/3)' }
         ];
         byId('ltx-m8-cont').innerHTML = info[st.cont].l;
@@ -127,7 +127,7 @@
         }
         var info = [
           { l: '1. Fluido parado ($v=0$): colunas niveladas (Teorema de Stevin)', i: 'Estático (1/3)' },
-          { l: '2. Escoamento médio: $v_2 &gt; v_1 \\implies$ coluna cai na garganta ($p_2 &lt; p_1$)', i: 'Venturi (2/3)' },
+          { l: '2. Escoamento médio: $v_2 > v_1 \\implies$ coluna cai na garganta ($p_2 < p_1$)', i: 'Venturi (2/3)' },
           { l: '3. Alta vazão: $\\Delta p = \\frac{1}{2}\\rho(v_2^2 - v_1^2)$ muito maior!', i: 'Queda Δp (3/3)' }
         ];
         byId('ltx-m8-bern').innerHTML = info[st.bern].l;
@@ -213,7 +213,7 @@
         re: 'Retorna a $\\mathbf{150\\,\\text{kPa}}$ (sem atrito viscoso, a energia mecânica se conserva integralmente).'
       },
       {
-        ex: 'Na asa do avião, o ar acelera sobre o dorso curvo: $p_{\\text{acima}} &lt; p_{\\text{abaixo}}$, gerando sustentação.',
+        ex: 'Na asa do avião, o ar acelera sobre o dorso curvo: $p_{\\text{acima}} < p_{\\text{abaixo}}$, gerando sustentação.',
         ch: 'Por que vendavais podem arrancar telhados mesmo sem vento entrando embaixo?',
         re: 'O ar rápido acima do telhado reduz a pressão externa enquanto o ar parado dentro mantém $p_{\\text{atm}}$, empurrando o telhado para cima!'
       },

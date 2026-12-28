@@ -187,12 +187,12 @@
           titulo: 'Relação entre coeficientes real, aparente e do recipiente',
           condicao: 'Recipiente completamente cheio inicialmente com volume $V_0$.',
           passos: [
-            { titulo: 'Balanço de volume após aquecimento', eq: '\\Delta V_{\\text{ap}} = \\Delta V_{\\text{real}} - \\Delta V_{\\text{recip}}', explicacao: 'Se $\\Delta V_{\\text{ap}} &gt; 0$, esse é exatamente o volume transbordado.' },
+            { titulo: 'Balanço de volume após aquecimento', eq: '\\Delta V_{\\text{ap}} = \\Delta V_{\\text{real}} - \\Delta V_{\\text{recip}}', explicacao: 'Se $\\Delta V_{\\text{ap}} > 0$, esse é exatamente o volume transbordado.' },
             { titulo: 'Substituir ΔV = V₀·γ·ΔT', eq: 'V_0\\gamma_{\\text{ap}}\\Delta T = V_0\\gamma_{\\text{real}}\\Delta T - V_0\\gamma_{\\text{recip}}\\Delta T \\implies \\gamma_{\\text{real}} = \\gamma_{\\text{ap}} + \\gamma_{\\text{recip}}', explicacao: 'Em geral, líquidos têm $\\gamma$ de $10\\times$ a $50\\times$ maior que sólidos metálicos ou vidro.' }
           ]
         },
         aplicacoes: [
-          { titulo: 'Termômetros & Combustíveis', texto: 'Termômetros de álcool/mercúrio dependem diretamente de $\\gamma_{\\text{ap}} &gt; 0$. Já tanques de combustível e transformadores exigem espaço de expansão para evitar vazamentos.' },
+          { titulo: 'Termômetros & Combustíveis', texto: 'Termômetros de álcool/mercúrio dependem diretamente de $\\gamma_{\\text{ap}} > 0$. Já tanques de combustível e transformadores exigem espaço de expansão para evitar vazamentos.' },
           { titulo: 'Preservação da Vida Aquática', texto: 'Sem a anomalia da água entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$, o gelo afundaria e oceanos inteiros poderiam congelar do fundo até a superfície.' }
         ],
         historia:

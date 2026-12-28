@@ -113,7 +113,7 @@
         stepG('m7-origem', st.origem, true);
         var info = [
           { l: '1. Forças laterais se equilibram: $\\sum F_x = 0$', i: 'Laterais (1/3)' },
-          { l: '2. Na base a pressão é maior: $F_{\\text{base}} &gt; F_{\\text{topo}}$', i: 'Diferença (2/3)' },
+          { l: '2. Na base a pressão é maior: $F_{\\text{base}} > F_{\\text{topo}}$', i: 'Diferença (2/3)' },
           { l: '3. Empuxo resultante: $E = \\rho_f\\,V_{\\text{sub}}\\,g$ (para cima!)', i: 'Empuxo (3/3)' }
         ];
         byId('ltx-m7-origem').innerHTML = info[st.origem].l;
@@ -136,9 +136,9 @@
         st.regimes = (st.regimes + 1) % 3;
         stepG('m7-regimes', st.regimes, false);
         var info = [
-          { l: 'Flutua: $\\rho_c &lt; \\rho_f$ — sobe até que $E = P$ na superfície', i: 'Flutua (1/3)' },
+          { l: 'Flutua: $\\rho_c < \\rho_f$ — sobe até que $E = P$ na superfície', i: 'Flutua (1/3)' },
           { l: 'Indiferente: $\\rho_c = \\rho_f$ — permanece parado em qualquer $h$', i: 'Indiferente (2/3)' },
-          { l: 'Afunda: $\\rho_c &gt; \\rho_f$ — desce até apoiar-se no fundo ($N = P_{\\text{ap}}$)', i: 'Afunda (3/3)' }
+          { l: 'Afunda: $\\rho_c > \\rho_f$ — desce até apoiar-se no fundo ($N = P_{\\text{ap}}$)', i: 'Afunda (3/3)' }
         ];
         byId('ltx-m7-regimes').innerHTML = info[st.regimes].l;
         byId('ind-m7-regimes').textContent = info[st.regimes].i;

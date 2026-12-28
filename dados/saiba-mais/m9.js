@@ -39,7 +39,7 @@
             '<text x="128" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#7F1D1D">Corpo 1</text>' +
             '<rect x="270" y="34" width="120" height="72" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/>' +
             '<text x="330" y="66" text-anchor="middle" font-size="15" font-weight="900" fill="#B45309">B (Termômetro)</text>' +
-            '<text x="330" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">T_B = T_A = T_C</text>' +
+            '<text x="330" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">T<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> = T</tspan><tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = T</tspan><tspan dy="2.4" font-size="74%">C</tspan></text>' +
             '<rect x="472" y="68" width="120" height="84" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>' +
             '<text x="532" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#15803D">C</text>' +
             '<text x="532" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">Corpo 2</text>' +
@@ -50,7 +50,7 @@
             '<line x1="188" y1="138" x2="472" y2="138" stroke="#15803D" stroke-width="3"/>' +
             '<rect x="242" y="126" width="176" height="24" rx="6" fill="#F0FDF4" stroke="#15803D"/>' +
             '<text x="330" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">⇒ A e C em equilíbrio!</text>' +
-            '<text x="330" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Sem contato direto entre A e C, o termômetro B garante T_A = T_C</text>' +
+            '<text x="330" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">Sem contato direto entre A e C, o termômetro B garante T<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = T</tspan><tspan dy="2.4" font-size="74%">C</tspan></text>' +
           '</svg>',
         legendaSvg: 'A Lei Zero garante que medir A e C separadamente com o mesmo termômetro B permite comparar suas temperaturas.',
         deducao: {
@@ -157,7 +157,7 @@
             '<text x="476" y="58" text-anchor="end" font-size="11.5" font-weight="800" fill="#B91C1C">373</text>' +
             '<text x="476" y="130" text-anchor="end" font-size="11.5" font-weight="800" fill="#243E6E">273</text>' +
             '<text x="476" y="190" text-anchor="end" font-size="11" font-weight="800" fill="#15803D">0</text>' +
-            '<text x="330" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">ΔT_C / 5 = ΔT_F / 9   •   ΔT_K = ΔT_C   •   100 divisões = 180 divisões</text>' +
+            '<text x="330" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#243E6E">ΔT<tspan dy="2.4" font-size="74%">C</tspan><tspan dy="-2.4"> / 5 = ΔT</tspan><tspan dy="2.4" font-size="74%">F</tspan><tspan dy="-2.4"> / 9   •   ΔT</tspan><tspan dy="2.4" font-size="74%">K</tspan><tspan dy="-2.4"> = ΔT</tspan><tspan dy="2.4" font-size="74%">C</tspan><tspan dy="-2.4">   •   100 divisões = 180 divisões</tspan></text>' +
           '</svg>',
         legendaSvg: 'Os mesmos pontos físicos recebem rótulos distintos nas três escalas; apenas Kelvin parte do zero absoluto real (0 K).',
         deducao: {

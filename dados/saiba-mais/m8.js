@@ -150,7 +150,7 @@
             '<rect x="60" y="34" width="130" height="152" fill="#FFFFFF" stroke="#334155" stroke-width="2.6"/>' +
             '<rect x="62" y="48" width="126" height="136" fill="#BAE6FD"/>' +
             '<line x1="62" y1="48" x2="188" y2="48" stroke="#0284C7" stroke-width="2.2"/>' +
-            '<text x="125" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">p₁ = p_atm • v₁ ≈ 0</text>' +
+            '<text x="125" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#243E6E">p₁ = p<tspan dy="2.4" font-size="74%">atm</tspan><tspan dy="-2.4"> • v₁ ≈ 0</tspan></text>' +
             '<line x1="40" y1="48" x2="40" y2="186" stroke="#243E6E" stroke-width="2"/><text x="26" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#243E6E">H</text>' +
             '<line x1="208" y1="48" x2="208" y2="116" stroke="#D97706" stroke-width="2.2"/><text x="220" y="84" font-size="11.5" font-weight="800" fill="#B45309">h = H/2</text>' +
             '<circle cx="190" cy="116" r="4.5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>' +
@@ -159,7 +159,7 @@
             '<path d="M190,150 Q268,150 342,186" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>' +
             '<line x1="46" y1="186" x2="620" y2="186" stroke="#334155" stroke-width="2.5"/>' +
             '<line x1="190" y1="198" x2="404" y2="198" stroke="#15803D" stroke-width="2.4"/><polygon points="409,198 399,193 399,203" fill="#15803D"/>' +
-            '<text x="300" y="210" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">x_max = H (quando h = H/2)</text>' +
+            '<text x="300" y="210" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">x<tspan dy="2.4" font-size="74%">max</tspan><tspan dy="-2.4"> = H (quando h = H/2)</tspan></text>' +
             '<text x="488" y="80" font-size="12.5" font-weight="800" fill="#243E6E">v = √(2gh)</text>' +
             '<text x="488" y="102" font-size="11.5" fill="#475569">Furos simétricos</text>' +
             '<text x="488" y="118" font-size="11.5" fill="#475569">atingem o mesmo x!</text>' +

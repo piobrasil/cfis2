@@ -263,7 +263,7 @@
         '<strong>TEC:</strong> $W_R = F_R\\cdot d = E_{c,f} - E_{c,0}$.'
       ],
       passos: [
-        { titulo: 'Compare aceleração e frenagem', subitens: ['Teste os presets <em>Acelerar</em> ($F_R &gt; 0$) e <em>Frenagem</em> ($F_R &lt; 0$).'] },
+        { titulo: 'Compare aceleração e frenagem', subitens: ['Teste os presets <em>Acelerar</em> ($F_R > 0$) e <em>Frenagem</em> ($F_R < 0$).'] },
         { titulo: 'Acompanhe o Teorema Trabalho–Energia', subitens: ['Observe a barra amarela ($W_R$) somando ou subtraindo energia de $E_{c,0}$ em tempo real.'] },
         { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Calcule $v_f = \\sqrt{v_0^2 + 2F_Rd/m}$ e confirme sua resposta.'] }
       ],
