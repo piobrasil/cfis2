@@ -50,6 +50,7 @@
     canvas.height = h * dpr;
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     return { ctx: ctx, w: w, h: h };
   }
 

@@ -36,6 +36,7 @@
     canvas.height = h * dpr;
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     return { ctx: ctx, w: w, h: h };
   }
 
@@ -511,6 +512,7 @@
 
     function tick(ts) {
       if (!playing) return;
+      if (document.hidden) { lastTs = ts; raf = requestAnimationFrame(tick); return; }
       var p = getParams();
       if (!lastTs) lastTs = ts;
       var dtFrame = Math.min(0.05, (ts - lastTs) / 1000);
@@ -721,6 +723,7 @@
 
     function tick(ts) {
       if (!playing) return;
+      if (document.hidden) { lastTs = ts; raf = requestAnimationFrame(tick); return; }
       var p = getParams();
       if (!p.escorrega) { playing = false; btnPlay.textContent = '▶ Soltar Bloco'; desenhar(); return; }
       if (!lastTs) lastTs = ts;
