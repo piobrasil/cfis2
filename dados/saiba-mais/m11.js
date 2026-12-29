@@ -208,6 +208,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Tensões Térmicas, Trilhos Soldados & Materiais Especiais",
+      "subtitulo": "O que acontece quando você impede uma barra de dilatar: forças equivalentes a dezenas de toneladas!",
+      "ondeQuebra": {
+        "resumo": "A equação $\\Delta L = L_0\\alpha\\Delta T$ supõe dilatação <em>livre</em> e coeficiente $\\alpha$ constante. Se a peça estiver engastada nas pontas, a restrição vira uma <strong>tensão térmica</strong> colossal — e em materiais avançados $\\alpha(T)$ pode até ser negativo!",
+        "eq": "$$\\sigma = E\\,\\alpha\\,\\Delta T \\qquad F = E\\,A\\,\\alpha\\,\\Delta T$$",
+        "pontos": [
+          "<strong>Por que trilhos entortam no calor (flambagem):</strong> no aço ($E \\approx 200\\,\\mathrm{GPa}$, $\\alpha \\approx 12\\times 10^{-6}\\,\\mathrm{K}^{-1}$), apenas $\\Delta T = 30^\\circ\\mathrm{C}$ trava $72\\,\\mathrm{MPa}$ de compressão!",
+          "<strong>Materiais de dilatação ultrabaixa:</strong> ligas como <em>Invar</em> e cerâmicas de espelhos astronômicos (Zerodur) têm $\\alpha \\approx 0$ para manter foco óptico perfeito no espaço.",
+          "<strong>Anisotropia e compósitos:</strong> fibra de carbono pode contrair numa direção e dilatar em outra — gerando empenamento térmico se não for laminada simetricamente."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Resistência dos Materiais",
+          "texto": "Tensões térmicas, flambagem de Euler e superposição de carregamentos mecânicos + térmicos."
+        },
+        {
+          "disciplina": "Engenharia Civil",
+          "texto": "Juntas de dilatação em pontes, viadutos e lajes; alinhamento de tubulações industriais com alças (<em>loops</em>) de expansão."
+        },
+        {
+          "disciplina": "Óptica & Eletrônica",
+          "texto": "Soldas de chips (descasamento de CTE entre silício e placa de circuito causa fadiga térmica!)."
+        }
+      ],
+      "desafio": {
+        "titulo": "Como evitar flambagem em uma tubulação de vapor de 100 m?",
+        "enunciado": "Uma linha de aço ($A = 20\\,\\mathrm{cm}^2$) opera entre $20^\\circ\\mathrm{C}$ (parada) e $140^\\circ\\mathrm{C}$ (em operação). Se você soldasse as duas extremidades firmemente em blocos de concreto rígidos, <strong>qual seria a ordem de grandeza da força axial</strong> sobre os blocos — e que solução de Engenharia alivia essa força?",
+        "criterios": [
+          "Estimar a dilatação livre ($\\Delta L \\approx 14{,}4\\,\\mathrm{cm}$ em $100\\,\\mathrm{m}$!) e a tensão travada ($\\sigma = E\\alpha\\Delta T \\approx 288\\,\\mathrm{MPa}$ — perto do limite de escoamento do aço comum!).",
+          "Calcular a força ($F = \\sigma A \\approx 576\\,\\mathrm{kN} \\approx 58$ toneladas-força!).",
+          "Propor soluções reais: liras/alças de expansão em U, juntas sanfonadas metálicas ou apoios deslizantes."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Dilatação Térmica (M11 - CFIS II): uma tubulação de aço de 100 m sobe de 20 °C para 140 °C travada nas pontas. Conduza com perguntas socráticas sobre a tensão gerada e as soluções práticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Beer & Johnston — Resistência dos Materiais (Cap. 2)",
+          "texto": "Problemas práticos de barras compostas, engastes e tensões térmicas."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 2 — Cap. 18",
+          "texto": "Dilatação linear, volumétrica e a anomalia da água (por que lagos congelam por cima)."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Medir α no Lab de Dados (preset Dilatação)",
+          "texto": "Carregue os dados de alumínio no Lab de Dados e verifique o efeito de uma incerteza de $\\pm 0{,}5^\\circ\\mathrm{C}$ sobre o erro $\\sigma_\\alpha$!",
+          "href": "lab-dados.html?preset=dilatacao",
+          "linkLabel": "Abrir preset Dilatação →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 10 — Dilatação térmica de sólidos e líquidos.' },

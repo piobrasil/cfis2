@@ -240,6 +240,40 @@
       }
     ],
 
+    paraIrAlem: {
+      titulo: 'Para ir Além — Da Equação de Bernoulli ao Escoamento Real',
+      subtitulo: 'Perdas de carga em tubulações, número de Reynolds, cavitação e dimensionamento preliminar de uma micro-PCH.',
+      ondeQuebra: {
+        resumo: 'A equação de Bernoulli ideal conserva energia mecânica ao longo da linha de corrente. Em tubulações e usinas reais, o atrito viscoso e a turbulência transformam parte da queda bruta $H_b$ em <strong>perda de carga</strong> ($h_f$), reduzindo a queda líquida útil:',
+        eq: '$$h_f = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g} \\qquad H_{\\text{útil}} = H_b - h_f - h_{\\text{localizadas}}$$',
+        pontos: [
+          '<strong>Dependência forte do diâmetro ($D^{-5}$!):</strong> como $v = 4Q/(\\pi D^2)$, dobrar o diâmetro da tubulação reduz a perda de carga distribuída em cerca de <strong>32×</strong> para a mesma vazão $Q$.',
+          '<strong>Regime laminar vs. turbulento:</strong> o fator de atrito $f$ muda conforme o número de Reynolds ($\\mathrm{Re} = \\rho v D / \\mu$) e a rugosidade relativa do tubo (Diagrama de Moody).',
+          '<strong>Cavitação:</strong> se a pressão local cair abaixo da pressão de vapor da água ($p_v$), formam-se bolhas que implodem nas pás da turbina/bomba, erodindo o rotor metálico.'
+        ]
+      },
+      conexoes: [
+        { disciplina: 'Fenômenos de Transportes', texto: 'Equação de Bernoulli estendida (com termos de bomba, turbina e perdas $h_f$), Diagrama de Moody e camadas-limite viscosas.' },
+        { disciplina: 'Máquinas de Fluxo & Energia', texto: 'Seleção entre turbinas Pelton, Francis e Kaplan, NPSH disponível/requerido para evitar cavitação e curvas características de bombas.' },
+        { disciplina: 'Sustentabilidade & Engenharia Civil', texto: 'Dimensionamento ótimo de adutoras equilibrando custo do tubo (CAPEX) versus perda energética ao longo de 30 anos (OPEX).' }
+      ],
+      desafio: {
+        titulo: 'Pré-dimensionamento de uma micro-PCH rural',
+        enunciado: 'Uma propriedade tem um córrego com desnível bruto $H_b = 20\\,\\mathrm{m}$, vazão $Q = 0{,}15\\,\\mathrm{m}^3/\\mathrm{s}$ e precisa de uma tubulação de $L = 180\\,\\mathrm{m}$. Um colega sugeriu um tubo fino (mais barato!) que gera velocidade $v = 4{,}5\\,\\mathrm{m/s}$. <strong>Por que isso pode destruir a viabilidade do projeto</strong> — e como você faria o balanço técnico entre diâmetro do tubo e potência elétrica gerada?',
+        criterios: [
+          'Estimar a ordem de grandeza da energia cinética ($v^2/2g \\approx 1\\,\\mathrm{m}$) e mostrar como $h_f$ cresce rapidamente com $v^2$ e com $L/D$.',
+          'Relacionar o aumento do diâmetro com a queda na velocidade, menor perda de carga e maior potência útil ($P = \\eta\\rho g Q H_{\\text{útil}}$).',
+          'Mencionar custos adicionais práticos (suportes, curvas/registros = perdas localizadas, manutenção e risco de golpe de aríete ao fechar a válvula).'
+        ],
+        promptGuru: 'Quero debater o desafio aberto "Para ir Além" de Hidrodinâmica (M8): pré-dimensionar uma micro-PCH com H_b = 20 m, Q = 0,15 m³/s e L = 180 m, analisando o trade-off de usar um tubo fino (v = 4,5 m/s) versus um tubo mais largo. Faça perguntas socráticas sem entregar a conta pronta!'
+      },
+      leiturasEProjetos: [
+        { tipo: 'Leitura', titulo: 'Çengel & Cimbala — Mecânica dos Fluidos', texto: 'Cap. 8 (Escoamento Interno): melhor visualização didática de perdas de carga, Reynolds e seleção prática de diâmetros.' },
+        { tipo: 'Leitura', titulo: 'Fox, McDonald & Pritchard — Introdução à Mecânica dos Fluidos', texto: 'Cap. 8: tratamento rigoroso de Darcy-Weisbach, perdas localizadas e problemas de engenharia de tubulações.' },
+        { tipo: 'Projeto', titulo: 'Comparar modelo ideal vs. real no Lab de Dados', texto: 'Monte uma planilha ou colete tempo de esvaziamento de uma garrafa (Torricelli) e ajuste $h(t)$ para medir o fator de perda do orifício.', href: 'lab-dados.html', linkLabel: 'Abrir Lab de Dados →' }
+      ]
+    },
+
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 7 — Hidrodinâmica (vazão, continuidade, Bernoulli e Torricelli).' },
       { autor: 'MACETI, H.', obra: 'Física Aplicada à Engenharia II (BAE165). 1. ed. Araras: FHO/CEMAD, 2024/2025.', onde: 'Aula 5 — A energia é fluida: usinas hidrelétricas e termelétricas.' },

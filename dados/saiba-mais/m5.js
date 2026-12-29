@@ -266,6 +266,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Transferência de Hohmann & Efeito Oberth",
+      "subtitulo": "Por que ir de uma órbita baixa até Marte não é uma linha reta — e como queimar combustível no ponto mais rápido rende mais.",
+      "ondeQuebra": {
+        "resumo": "A velocidade de escape $v_e = \\sqrt{2GM/R}$ assume um único empurrão instantâneo no vácuo, sem arrasto nem rotação do planeta. Em missões reais, usamos <strong>queimas graduais e órbitas de transferência</strong>:",
+        "eq": "$$\\Delta v = v_{\\text{ex}}\\ln\\!\\left(\\frac{m_0}{m_f}\\right) \\qquad E_{\\text{orb}} = -\\frac{GMm}{2a}$$",
+        "pontos": [
+          "<strong>Lançar para leste economiza $\\Delta v$:</strong> no equador, a rotação da Terra já entrega $\\sim 465\\,\\mathrm{m/s}$ grátis (por isso Alcântara é tão valiosa!).",
+          "<strong>Efeito Oberth:</strong> queimar propelente quando o foguete está <em>mais rápido</em> (perto do periastro) produz muito mais ganho de energia cinética ($\\Delta K \\approx v\\,\\Delta p$)!",
+          "<strong>Poço gravitacional e escape:</strong> a equação de Tsiolkovsky cresce em logaritmo — atingir $v_e$ exige descartar estágios vazios para não carregar peso morto."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Astrodinâmica",
+          "texto": "Orçamentos de $\\Delta v$, elipses de Hohmann e janelas sinódicas Terra–Marte (a cada ~26 meses)."
+        },
+        {
+          "disciplina": "Termodinâmica & Propulsão",
+          "texto": "Impulso específico ($I_{\\text{sp}}$), bocal de Laval (escoamento supersônico) e motores iônicos de altíssimo $I_{\\text{sp}}$."
+        },
+        {
+          "disciplina": "Astronomia & Física Moderna",
+          "texto": "Raio de Schwarzschild ($R_s = 2GM/c^2$) — curioso que a fórmula clássica de $v_e = c$ reproduz exatamente o raio do buraco negro!"
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que uma sonda que vai a Marte primeiro precisa \"escapar\" da Terra em órbita?",
+        "enunciado": "Comparando dois cenários para uma missão interplanetária: (A) acelerar tudo de uma vez e desligar o motor; (B) estacionar em órbita baixa ($200\\,\\mathrm{km}$), esperar a janela certa e ligar o motor no perigeu. <strong>Por que a opção (B) gasta menos combustível</strong> — e qual papel cumpre o efeito Oberth?",
+        "criterios": [
+          "Explicar a vantagem operacional de corrigir inclinação/janela de lançamento antes de sair do poço terrestre.",
+          "Usar $\\Delta K = m(v + \\Delta v)^2/2 - mv^2/2 = mv\\,\\Delta v + m\\Delta v^2/2$ para mostrar o ganho de energia extra proporcional à velocidade $v$ já presente.",
+          "Mencionar a redução de perdas gravitacionais (<em>gravity drag</em>) durante a subida vertical inicial."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Energia e Velocidade de Escape (M5 - CFIS II): entender por que queimar combustível em alta velocidade (efeito Oberth) em uma órbita baixa rende mais energia rumo a Marte. Conduza com perguntas socráticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Bate, Mueller & White — Fundamentals of Astrodynamics",
+          "texto": "Clássico acessível de Hohmann, vis-viva e planejamento real de órbitas."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 2 — Cap. 13",
+          "texto": "Energia potencial gravitacional com referência no infinito e demonstração de $v_e$."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Orçamento de escape dos planetas",
+          "texto": "Monte $v_e$ vs. $\\sqrt{M/R}$ para planetas e luas no Lab de Dados e veja como a atmosfera de cada astro depende de $v_e$ vs. velocidade térmica.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 5 — Gravitação Universal (Energia potencial gravitacional e velocidade de escape).' },

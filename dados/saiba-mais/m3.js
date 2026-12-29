@@ -200,6 +200,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Energia no Mundo Real, Armazenamento & Descarbonização",
+      "subtitulo": "Por que não basta gerar energia limpa: é preciso armazenar, despachar e reduzir perdas dissipativas.",
+      "ondeQuebra": {
+        "resumo": "Em problemas escolares, toda perda mecânica simplesmente \"vira calor e some\". Na Engenharia Energética, a dissipação precisa ser contabilizada, resfriada e mitigada — e a energia total de um sistema real inclui energia interna e fluxos de fronteira:",
+        "eq": "$$\\Delta E_{\\text{mec}} + \\Delta U_{\\text{int}} = Q - W_{\\text{eixo}} \\qquad \\text{LCOS / Round-trip } \\eta_{\\text{rt}} = \\frac{E_{\\text{out}}}{E_{\\text{in}}}$$",
+        "pontos": [
+          "<strong>Dissipação vira problema térmico:</strong> freios a disco atingem $>600^\\circ\\mathrm{C}$ e sofrem <em>fading</em>; data centers e baterias exigem gestão térmica ativa.",
+          "<strong>Intermitência renovável:</strong> sol e vento não coincidem com o pico de consumo — entram usinas reversíveis (bombeamento hidráulico), baterias e hidrogênio.",
+          "<strong>Eficiência de ida e volta (round-trip):</strong> bombear água para cima e depois turbinar recupera $\\sim 75\\text{–}80\\%$; eletrólise + célula a combustível fica em torno de $30\\text{–}40\\%$."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Termodinâmica & Transferência de Calor",
+          "texto": "1ª Lei (sistemas fechados e volumes de controle), irreversibilidades e 2ª Lei (entropia)."
+        },
+        {
+          "disciplina": "Engenharia Elétrica & Energia",
+          "texto": "Microrredes, fator de capacidade, armazenamento por bombeamento e bancos de baterias (BESS)."
+        },
+        {
+          "disciplina": "Economia da Engenharia",
+          "texto": "Custo nivelado de energia (LCOE) e análise de ciclo de vida ambiental."
+        }
+      ],
+      "desafio": {
+        "titulo": "Bateria gravitacional com blocos de concreto ou água?",
+        "enunciado": "Uma cidade quer armazenar $10\\,\\mathrm{MWh}$ de energia solar excedente usando uma torre gravitacional de $h = 100\\,\\mathrm{m}$ de altura útil (rendimento de ida e volta de $80\\%$). <strong>Qual ordem de grandeza de massa de água/concreto é necessária</strong> — e isso é realista comparado a uma usina reversível ou baterias de lítio?",
+        "criterios": [
+          "Converter $10\\,\\mathrm{MWh} = 3{,}6 \\times 10^{10}\\,\\mathrm{J}$ e levar em conta o rendimento ($E_{\\text{armazenada}} \\ge E_{\\text{saída}}/\\eta$).",
+          "Estimar a massa $m = E/(gh) \\approx 4{,}6 \\times 10^7\\,\\mathrm{kg}$ ($46.000$ toneladas — um cubo de água de $\\sim 36\\,\\mathrm{m}$ de lado!).",
+          "Concluir por que reservatórios naturais de grande volume (PCH reversível) dominam o armazenamento gravitacional em escala de rede."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Conservação e Crise Energética (M3 - CFIS II): estimar a massa necessária para armazenar 10 MWh em uma torre gravitacional de 100 m com 80% de eficiência. Conduza com perguntas socráticas sem entregar os cálculos!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "MacKay — Sustainable Energy without the Hot Air",
+          "texto": "Comparações quantitativas impecáveis sobre eólica, solar, armazenamento bombeado e perdas."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Nussenzveig Vol. 1 — Cap. 7",
+          "texto": "Análise profunda de forças conservativas, dissipativas e energia mecânica."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Medir a perda percentual por quique",
+          "texto": "Solte uma bola de alturas $h_0$ e meça a altura de rebote $h_1$: estime $\\Delta E/E_0$ e verifique se é constante no Lab de Dados.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 4 — Energia mecânica, sistemas conservativos e dissipativos.' },

@@ -1,7 +1,7 @@
 /* =========================================================================
    CFIS II — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis2-offline-v2026-12-28h';
+const CACHE_NAME = 'cfis2-offline-v2026-12-28n';
 
 const PRECACHE_URLS = [
   "./",
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   "./votar.html",
   "./pitch.html",
   "./pitch-lab-dados.html",
+  "./pitch-trilhas.html",
   "./saiba-mais.html",
   "./lab-dados.html",
   "./como-usar.html",
@@ -52,6 +53,7 @@ const PRECACHE_URLS = [
   "./assets/js/cfis-modulo-pratica.js",
   "./assets/js/cfis-pitch.js",
   "./assets/js/cfis-pitch-lab.js",
+  "./assets/js/cfis-pitch-trilhas.js",
   "./assets/js/cfis-progresso-ui.js",
   "./assets/js/cfis-qrcode.js",
   "./assets/js/cfis-simulado.js",
@@ -117,7 +119,7 @@ const PRECACHE_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.all(PRECACHE_URLS.map((u) => cache.add(u).catch(() => {}))))
+      .then((cache) => Promise.all(PRECACHE_URLS.map((u) => cache.add(u).catch((err) => { console.warn('[CFIS2 SW] Falha no precache:', u, err && err.message ? err.message : err); }))))
       .then(() => self.skipWaiting())
   );
 });

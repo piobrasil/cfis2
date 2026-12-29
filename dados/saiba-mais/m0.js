@@ -224,6 +224,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Escolhendo a Melhor Formulação da Mecânica",
+      "subtitulo": "Forças, Energia ou Momento: o mapa estratégico para resolver problemas difíceis com metade das contas.",
+      "ondeQuebra": {
+        "resumo": "Tentar resolver todo problema de Física II desenhando dezenas de vetores em $\\vec{F} = m\\vec{a}$ rapidamente vira um labirinto algébrico quando a trajetória é curva ou as forças variam com a posição:",
+        "eq": "$$\\text{Forças: } \\vec{F} = m\\vec{a} \\quad|\\quad \\text{Energia: } W = \\Delta K \\quad|\\quad \\text{Impulso: } \\vec{J} = \\Delta\\vec{p}$$",
+        "pontos": [
+          "<strong>Sem tempo explícito?</strong> Métodos de Energia (TEC e Conservação) costumam matar o problema em 2 linhas onde Newton exigiria integral.",
+          "<strong>Colisão rápida ou explosão?</strong> As forças internas são gigantescas e desconhecidas — Conservação de Momento resolve sem precisar saber $F(t)$.",
+          "<strong>Forças de vínculo desconhecidas ($N$, $T$):</strong> quando não atuam na direção do deslocamento, somem automaticamente da equação de energia!"
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Mecânica Analítica (Lagrange)",
+          "texto": "Unifica tudo em um escalar ($L = K - U$), base da robótica avançada e simulações multicorpos."
+        },
+        {
+          "disciplina": "Fenômenos de Transportes",
+          "texto": "Balanços globais de massa, quantidade de movimento e energia usam a mesma lógica em volumes de controle."
+        },
+        {
+          "disciplina": "Resistência dos Materiais",
+          "texto": "Energia de deformação (Teorema de Castigliano) calcula flechas em vigas complexas sem integrar equações diferenciais."
+        }
+      ],
+      "desafio": {
+        "titulo": "Diagnóstico rápido: qual ferramenta você saca primeiro?",
+        "enunciado": "Uma conta desliza num arame em forma de hélice sem atrito e desce $h = 2\\,\\mathrm{m}$ até colidir com outra conta parada. Você precisa achar a velocidade final após a colisão. <strong>Por que misturar Energia (antes da colisão) + Momento (na colisão)</strong> é muito superior a tentar aplicar $\\vec{F} = m\\vec{a}$ o tempo todo?",
+        "criterios": [
+          "Explicar por que a normal do arame não realiza trabalho ($\\vec{N} \\perp d\\vec{r}$), liberando Conservação da Energia na descida.",
+          "Explicar por que na colisão inelástica <em>não</em> se conserva energia cinética — só momento linear (se impulsos externos forem desprezíveis durante $\\Delta t$).",
+          "Destacar a mudança de mentalidade: escolher a lei de conservação antes de escrever equações."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' da revisão de Física I (M0 - CFIS II): quero treinar quando escolher Newton, Energia ou Momento em um problema misto de descida em arame curvo seguida de colisão. Faça perguntas socráticas sem resolver para mim!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 8 e 9",
+          "texto": "Excelente comparação lado a lado entre métodos vetoriais e leis de conservação."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Morin — Introduction to Classical Mechanics",
+          "texto": "Cap. 5: ensina a arte de escolher a lei certa antes de começar a álgebra."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Mapa mental pessoal de Física I → II",
+          "texto": "Pegue uma lista antiga e classifique 5 problemas não pela resposta, mas pela <em>formulação mais curta</em> possível.",
+          "href": "formulas.html",
+          "linkLabel": "Abrir Folha A4 →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 1 — Revisão e Formulário de Física Geral 1 (p. 7–11).' },

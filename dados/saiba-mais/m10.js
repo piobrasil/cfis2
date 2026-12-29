@@ -211,6 +211,61 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — c(T), Super-resfriamento & Armazenamento Latente (PCM)",
+      "subtitulo": "Como engenheiros armazenam enormes quantidades de calor em temperatura constante usando mudança de fase.",
+      "ondeQuebra": {
+        "resumo": "A conta $Q = mc\\Delta T$ supõe $c$ constante e equilíbrio térmico instantâneo em toda a massa. Na prática, o calor específico varia com a temperatura, o corpo não é isotérmico e mudanças de fase podem ocorrer fora da temperatura nominal:",
+        "eq": "$$Q = m\\int_{T_1}^{T_2} c(T)\\,dT \\qquad \\mathrm{Bi} = \\frac{h\\,L_c}{k}$$",
+        "pontos": [
+          "<strong>Número de Biot ($\\mathrm{Bi}$):</strong> só podemos falar em \"uma única temperatura $T(t)$ do bloco\" quando $\\mathrm{Bi} < 0{,}1$ — senão a superfície esfria muito antes do núcleo!",
+          "<strong>Super-resfriamento (nucleação):</strong> água puríssima pode permanecer líquida abaixo de $0^\\circ\\mathrm{C}$ até encontrar um núcleo de cristalização.",
+          "<strong>Materiais de mudança de fase (PCM):</strong> parafinas e sais hidratados aproveitam o alto calor latente ($L$) para estabilizar baterias, galpões e vacinas."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Termodinâmica & Processos Químicos",
+          "texto": "Entalpia, calorimetria diferencial de varredura (DSC), trocadores de calor com mudança de fase (caldeiras/condensadores)."
+        },
+        {
+          "disciplina": "Metalurgia & Tratamentos Térmicos",
+          "texto": "Têmpera do aço depende exatamente da velocidade de resfriamento interna vs. externa (curvas TTT)."
+        },
+        {
+          "disciplina": "Energia Solar Térmica & Edificações",
+          "texto": "Armazenamento térmico latente em telhados/paredes com PCM reduz picos de ar-condicionado."
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que uma pedra de gelo a 0 °C resfria muito melhor que água a 0 °C?",
+        "enunciado": "Um sistema de transporte médico precisa manter amostras abaixo de $8^\\circ\\mathrm{C}$ por $12\\,\\mathrm{h}$ usando o mínimo de massa possível dentro da caixa térmica. <strong>Compare quantitativamente</strong> usar $1\\,\\mathrm{kg}$ de gelo derretendo ($L_f = 334\\,\\mathrm{kJ/kg}$) versus $1\\,\\mathrm{kg}$ de água líquida subindo de $0^\\circ\\mathrm{C}$ a $8^\\circ\\mathrm{C}$ — e qual cuidado existe ao escolher um PCM comercial.",
+        "criterios": [
+          "Calcular $Q_{\\text{água}} = mc\\Delta T \\approx 33{,}5\\,\\mathrm{kJ}$ versus $Q_{\\text{gelo}} = mL_f = 334\\,\\mathrm{kJ}$ (~<strong>10× mais capacidade</strong> só na fusão!).",
+          "Lembrar que a fusão mantém a temperatura travada no patamar ($0^\\circ\\mathrm{C}$), evitando flutuações bruscas.",
+          "Citar critérios práticos de PCM: temperatura de transição correta, ausência de super-resfriamento, vedação e ciclos repetíveis sem degradação."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Calorimetria (M10 - CFIS II): comparar 1 kg de gelo fundindo vs 1 kg de água aquecendo de 0 a 8 °C em uma caixa térmica médica e discutir escolha de PCMs. Faça perguntas socráticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Çengel & Boles — Termodinâmica",
+          "texto": "Cap. 3–4: entalpia, calor específico variável $c_p(T)$ e diagramas de fase completos."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Incropera & DeWitt — Cap. 5",
+          "texto": "Método da capacitância global (número de Biot) para saber quando um corpo tem temperatura uniforme."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Calorímetro caseiro e balanço de perdas",
+          "texto": "Misture água quente e fria em garrafa térmica vs. copo aberto e quantifique a parcela perdida para o ambiente."
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 9 — Calorimetria e mudanças de estado.' },

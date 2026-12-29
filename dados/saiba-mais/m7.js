@@ -202,6 +202,61 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Estabilidade Naval, Metacentro & Fluidos Estratificados",
+      "subtitulo": "Flutuar não basta: um navio precisa não emborcar! Conheça o centro de empuxo, o metacentro e a física dos submarinos.",
+      "ondeQuebra": {
+        "resumo": "Arquimedes garante que o empuxo equilibra o peso ($E = P$). Mas um casco alto pode atender $E = P$ e ainda assim <strong>virar de cabeça para baixo</strong> com a primeira onda se o centro de gravidade $G$ ficar mal posicionado em relação ao <em>metacentro</em> $M$:",
+        "eq": "$$GM = BM - BG \\qquad GM > 0 \\implies \\text{estabilidade transversal}$$",
+        "pontos": [
+          "<strong>Torque restaurador:</strong> quando o navio inclina, o centro de empuxo $B$ se desloca para o lado afundado — se $M$ ficar acima de $G$, nasce um conjugado que endireita o casco!",
+          "<strong>Efeito superfície livre:</strong> tanques parcialmente cheios deslocam o líquido para o lado inclinado, derrubando drasticamente $GM$ (causa clássica de naufrágios).",
+          "<strong>Fluidos estratificados e salinidade:</strong> navios afundam mais em água doce (rio) do que em água salgada (mar) — por isso existe a <em>marca de Plimsoll</em> no casco."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Engenharia Naval & Offshore",
+          "texto": "Projeto de cascos, plataformas semissubmersíveis, lastro e equilíbrio de turbinas eólicas flutuantes."
+        },
+        {
+          "disciplina": "Oceanografia & Meteorologia",
+          "texto": "Ondas internas em camadas de densidade diferente, convecção térmica e balões estratosféricos."
+        },
+        {
+          "disciplina": "Dinâmica de Corpos Rígidos (CDIN)",
+          "texto": "Torque restaurador e período natural de balanço (<em>roll</em>) dependem de $GM$ e do momento de inércia."
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que carregar carga pesada no convés superior pode virar um navio?",
+        "enunciado": "Uma embarcação recebeu contêineres pesados no topo da pilha, mas continuou com o peso total abaixo do limite máximo. Mesmo flutuando com folga de borda livre, o comandante cancelou a viagem. <strong>Que grandeza física crítica piorou</strong> — e como você redistribuiria a carga ou o lastro?",
+        "criterios": [
+          "Explicar que subir a carga eleva o centro de gravidade $G$, encurtando (ou tornando negativa) a altura metacêntrica $GM$.",
+          "Distinguir claramente <em>flutuabilidade</em> ($E = P$) de <em>estabilidade angular</em> (torque restaurador).",
+          "Propor mitigação prática: contêineres mais pesados embaixo, lastro no fundo duplo e cuidado com água solta nos porões."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Empuxo (M7 - CFIS II): por que um navio abaixo do peso máximo ainda pode emborcar ao empilhar contêineres pesados no topo? Me guie com perguntas socráticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Çengel & Cimbala — Cap. 3 (Estabilidade)",
+          "texto": "Diagramas muito claros de centro de empuxo, metacentro e estabilidade de corpos flutuantes."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Nussenzveig Vol. 2 — Cap. 1",
+          "texto": "Discussão refinada do Princípio de Arquimedes em meios não homogêneos."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Teste de estabilidade com garrafa PET",
+          "texto": "Coloque água vs. areia no fundo de uma garrafa flutuante, incline e compare o retorno — relacione com a altura de $G$ vs. $B$."
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 6 — Princípio de Arquimedes, empuxo e flutuação.' },

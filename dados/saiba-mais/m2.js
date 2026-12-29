@@ -223,6 +223,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Energia Potencial, Gradiente & Equilíbrio Estável",
+      "subtitulo": "Como ler estabilidade de estruturas, pontes e moléculas diretamente da curva U(x).",
+      "ondeQuebra": {
+        "resumo": "Não são apenas peso ($mgh$) e mola ($\\frac{1}{2}kx^2$) que guardam energia. Qualquer força conservativa nasce como o negativo da derivada espacial da energia potencial — e a concavidade de $U(x)$ decide a estabilidade:",
+        "eq": "$$F_x(x) = -\\frac{dU}{dx} \\qquad U''(x_0) > 0 \\implies \\text{equilíbrio estável}$$",
+        "pontos": [
+          "<strong>Moléculas reais (Lennard-Jones):</strong> perto do mínimo de $U(r)$, toda ligação atômica parece uma mola harmônica — explicando por que a Lei de Hooke surge na macroescala!",
+          "<strong>Equilíbrio instável e metaestável:</strong> zerar $F(x)$ não garante segurança; um pico de $U(x)$ ($U'' < 0$) desaba com qualquer perturbação mínima.",
+          "<strong>Energia não se soma linearmente em alta velocidade:</strong> perto da luz, a energia cinética diverge segundo $(\\gamma - 1)mc^2$."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Vibrações & Oscilações",
+          "texto": "Expandir $U(x)$ em série de Taylor em torno do mínimo gera automaticamente $k_{\\text{ef}} = U''(x_0)$ e a frequência natural $\\omega_n = \\sqrt{k_{\\text{ef}}/m}$."
+        },
+        {
+          "disciplina": "Ciência dos Materiais",
+          "texto": "O poço de potencial interatômico explica rigidez (módulo de Young), resistência à ruptura e até dilatação térmica!"
+        },
+        {
+          "disciplina": "Cálculo III",
+          "texto": "Em 3D, a força aponta na direção de maior queda do potencial: $\\vec{F} = -\\nabla U$."
+        }
+      ],
+      "desafio": {
+        "titulo": "Ler uma curva de energia potencial como um engenheiro estrutural",
+        "enunciado": "Um sistema mecânico tem energia potencial $U(x) = x^4 - 4x^2$ (em joules). Ele começa parado em $x = 0$ com um empurrãozinho de $0{,}2\\,\\mathrm{J}$. <strong>Para onde ele vai, onde oscila e qual energia mínima seria necessária</strong> para escapar da região esquerda para a direita?",
+        "criterios": [
+          "Localizar os pontos críticos ($U'(x) = 4x^3 - 8x = 0 \\implies x = 0, \\pm\\sqrt{2}$) e classificar $x = 0$ como pico instável ($U''(0) < 0$).",
+          "Encontrar os dois vales simétricos em $x = \\pm\\sqrt{2}$ ($U = -4\\,\\mathrm{J}$).",
+          "Entender visualmente o conceito de <em>barreira de potencial</em> ($\\Delta U = 4\\,\\mathrm{J}$ para atravessar o centro!)."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Energia (M2 - CFIS II): analisar estabilidade e barreiras na curva U(x) = x^4 - 4x^2. Me faça perguntas socráticas sem entregar a solução pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 8 (Curvas de Energia Potencial)",
+          "texto": "Seção dedicada a pontos de retorno, equilíbrio neutro, estável e instável."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 14",
+          "texto": "Mostra a ligação profunda entre trabalho, forças conservativas e geometria de campos."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Medir a constante elástica de um conjunto",
+          "texto": "Teste molas em série vs. paralelo no Lab de Dados (preset Hooke) e compare $k_{\\text{eq}}$ medido com a teoria.",
+          "href": "lab-dados.html?preset=hooke",
+          "linkLabel": "Abrir preset Hooke →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 3 — Energia cinética, trabalho da força peso e elástica.' },

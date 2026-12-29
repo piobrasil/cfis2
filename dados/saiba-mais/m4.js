@@ -290,6 +290,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Órbitas Elípticas, Pontos de Lagrange & Precessão",
+      "subtitulo": "Como telescópios espaciais estacionam \"no nada\" (L2) e por que a órbita de Mercúrio quebrou Newton.",
+      "ondeQuebra": {
+        "resumo": "O problema de dois corpos newtoniano gera elipses perfeitas e fechadas. No Sistema Solar real, perturbações de outros planetas, achatamento da Terra ($J_2$) e Relatividade Geral alteram a órbita:",
+        "eq": "$$r(\\theta) = \\frac{p}{1 + e\\cos\\theta} \\qquad \\text{excentricidade } 0 \\le e < 1$$",
+        "pontos": [
+          "<strong>Pontos de Lagrange ($L_1$–$L_5$):</strong> no problema de 3 corpos (Sol–Terra–sonda), existem 5 pontos de equilíbrio no referencial girante — o telescópio James Webb opera próximo a $L_2$!",
+          "<strong>Perturbação $J_2$ da Terra:</strong> a Terra é levemente achatada nos polos; satélites hélio-síncronos aproveitam isso de propósito para manter o mesmo ângulo solar o ano todo.",
+          "<strong>Precessão de Mercúrio:</strong> Newton não conseguia explicar $43''$/século de desvio no periélio de Mercúrio — foi um dos primeiros triunfos da Relatividade Geral de Einstein."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Mecânica Celeste & Aeroespacial",
+          "texto": "Transferência de Hohmann, assistência gravitacional (<em>slingshot</em>) e constelações de satélites (GPS/Starlink)."
+        },
+        {
+          "disciplina": "Cálculo & Seções Cônicas",
+          "texto": "A energia total decide a forma da órbita: elipse ($E < 0$), parábola ($E = 0$) ou hipérbole ($E > 0$)."
+        },
+        {
+          "disciplina": "Física Moderna",
+          "texto": "Curvatura do espaço-tempo, lentes gravitacionais e dilatação temporal em satélites."
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que satélites em órbita baixa (LEO) precisam religar motores?",
+        "enunciado": "A Estação Espacial Internacional orbita a $\\sim 400\\,\\mathrm{km}$ de altitude e sofre um leve arrasto da atmosfera residual. Intuitivamente, o arrasto deveria deixá-la mais lenta — <strong>então por que ela acaba se movendo MAIS RÁPIDO</strong> conforme perde altitude?",
+        "criterios": [
+          "Lembrar que em órbita circular $v = \\sqrt{GM/r}$: diminuir $r$ aumenta a velocidade orbital!",
+          "Mostrar o paradoxo energético: a energia total $E = -GMm/(2r)$ fica <em>mais negativa</em> porque a energia potencial cai o dobro ($-\\Delta U$) do que a cinética sobe ($+\\Delta K$).",
+          "Relacionar ao risco de lixo espacial e ao planejamento de combustível de manutenção orbital."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Gravitação (M4 - CFIS II): o paradoxo do satélite em LEO que acelera ao sofrer arrasto atmosférico! Faça perguntas socráticas sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 2 — Cap. 13 (Gravitação)",
+          "texto": "Seções finais sobre órbitas elípticas, energia orbital e princípio de equivalência."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 7 e 9",
+          "texto": "Análise brilhante da Lei da Gravitação Universal e simulação geométrica das órbitas."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Testar a 3ª Lei de Kepler no Lab de Dados",
+          "texto": "Pegue $(a, T)$ dos 8 planetas, linearize $\\ln T$ vs. $\\ln a$ e confira se o coeficiente angular bate com $1{,}5$!",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 5 — Gravitação Universal (Leis de Kepler, Lei de Newton, aceleração da gravidade e órbitas).' },

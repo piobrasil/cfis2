@@ -292,116 +292,123 @@
   var REVISAO_POR_MODULO = {
     m0: {
       sintese: [
-        'Base de Física I: $\\vec{F}_R = m\\vec{a}$, $v = \\Delta s / \\Delta t$, MUV ($v = v_0 + at$, $v^2 = v_0^2 + 2a\\Delta s$) e conversão $\\text{km/h} \\div 3{,}6 = \\text{m/s}$.',
-        'Forças essenciais: Peso $P = mg$, Normal em rampa $N = mg\\cos\\theta$ e Atrito $f_{at} = \\mu N$.',
-        'Conversões SI críticas: $1\\,\\text{m}^2 = 10^4\\,\\text{cm}^2$, $1\\,\\text{m}^3 = 1.000\\,\\text{L}$, $1\\,\\text{g/cm}^3 = 1.000\\,\\text{kg/m}^3$.'
+        '<strong>Ponte Física I:</strong> $\\vec{F}_R = m\\vec{a}$, $\\;P = mg$, $\\;\\rho = m/V$ ($\\text{kg/m}^3$), MRUV ($v^2=v_0^2+2a\\Delta s$).',
+        '<strong>Vetores & plano inclinado:</strong> $P_x = mg\\sin\\theta$, $\\;N = mg\\cos\\theta$, $\\;f_c = \\mu_c N$.'
       ],
       resgate: [
-        '<strong>Trigonometria rápida:</strong> $\\sin 30^\\circ = \\cos 60^\\circ = 0{,}5$; $\\sin 60^\\circ = \\cos 30^\\circ \\approx 0{,}87$; $\\sin 45^\\circ = \\cos 45^\\circ \\approx 0{,}71$.',
-        '<strong>Álgebra &amp; gráficos:</strong> isolar incógnitas em frações e calcular área de triângulo ($\\frac{bh}{2}$) e trapézio ($\\frac{(B+b)h}{2}$).',
-        '<strong>Unidades no SI:</strong> massa em $\\text{kg}$, comprimento em $\\text{m}$, tempo em $\\text{s}$ e força em $\\text{N} = \\text{kg}\\cdot\\text{m/s}^2$.'
+        '<strong>Conversões SI:</strong> $\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s}$; $\\;1\\,\\text{m}^3 = 1.000\\,\\text{L}$; $\\;1\\,\\text{g/cm}^3 = 1.000\\,\\text{kg/m}^3$.',
+        '<strong>Água pura:</strong> $\\rho \\approx 1.000\\,\\text{kg/m}^3$ e $g \\approx 9{,}81\\,\\text{m/s}^2$ (ou $10$ quando indicado).'
       ]
     },
     m1: {
       sintese: [
-        'Força constante: $W = F\\cdot d\\cdot\\cos\\theta$ ($W > 0$ motor, $W < 0$ resistente, $W = 0$ perpendicular ou sem deslocamento).',
-        'Força variável: $W = \\text{Área}(F \\times d)$. Equivalência de Joule: $1\\,\\text{cal} = 4{,}184\\,\\text{J}$.',
-        'Potência e rendimento: $P = W/\\Delta t = F\\cdot v_m$ ($1\\,\\text{W} = 1\\,\\text{J/s}$) e $\\eta = P_{\\text{útil}}/P_{\\text{total}}$.'
+        '<strong>Trabalho:</strong> $W = Fd\\cos\\theta$ ($\\text{J}$); força variável: $W = \\int F(x)\\,dx$ (área sob $F\\text{–}d$).',
+        '<strong>Potência & rendimento:</strong> $P = \\frac{W}{\\Delta t} = Fv$ ($\\text{W}$); $\\;\\eta = \\frac{P_{\\text{útil}}}{P_{\\text{total}}}$.'
       ],
       resgate: [
-        '<strong>Pré-requisito de M0 (vetores):</strong> decomposição $F_t = F\\cos\\theta$ e $F_y = F\\sin\\theta$; saber quando $\\cos\\theta$ é $+$, $0$ ou $-$.',
-        '<strong>Conversões de potência e energia:</strong> $1\\,\\text{cv} \\approx 735{,}5\\,\\text{W}$, $1\\,\\text{hp} \\approx 745{,}7\\,\\text{W}$, $1\\,\\text{kWh} = 3{,}6\\times 10^6\\,\\text{J}$ e $1\\,\\text{cal} = 4{,}184\\,\\text{J}$.',
-        '<strong>Área de figuras:</strong> retângulo ($b\\cdot h$), triângulo ($\\tfrac{b\\cdot h}{2}$) e trapézio ($\\tfrac{(B+b)\\cdot h}{2}$).'
+        '<strong>Conversões:</strong> $1\\,\\text{kWh} = 3{,}6\\times 10^6\\,\\text{J}$; $\\;1\\,\\text{cv} \\approx 735{,}5\\,\\text{W}$; $\\;1\\,\\text{hp} \\approx 745{,}7\\,\\text{W}$.',
+        '<strong>Força perpendicular ($\\theta=90^\\circ$):</strong> trabalho sempre nulo ($W = 0$).'
       ]
     },
     m2: {
       sintese: [
-        'Teorema da Energia Cinética (TEC): $W_R = \\Delta E_c = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2$.',
-        'Peso: $W_P = \\pm mgh$ (independe da trajetória). Elástica: $W_{el} = \\pm \\tfrac{1}{2}kx^2$.'
+        '<strong>Energias:</strong> $K = \\frac{1}{2}mv^2$, $\\;U_g = mgh$, $\\;E_{\\text{el}} = \\frac{1}{2}kx^2$ (todas em $\\text{J}$).',
+        '<strong>TEC:</strong> $W_{\\text{res}} = \\Delta K = K_f - K_i$. Peso: $W_P = -\\Delta U_g = mg(h_i - h_f)$.'
       ],
       resgate: [
-        '<strong>Quadrado da velocidade:</strong> dobrar $v$ multiplica $E_c$ por $4$!'
+        '<strong>Escala quadrática:</strong> dobrar $v$ ou $x$ <em>quadruplica</em> $K$ ou $E_{\\text{el}}$.',
+        '<strong>Trajeto fechado:</strong> trabalho de força conservativa (peso, mola) é sempre zero.'
       ]
     },
     m3: {
       sintese: [
-        'Sistema conservativo: $E_{m,i} = E_{m,f}$ ($E_c + E_p = \\text{cte}$).',
-        'Sistema dissipativo: $E_{m,f} - E_{m,i} = W_{\\text{dissip}}$ (geralmente $W_{at} < 0$).'
+        '<strong>Conservativo ($W_{\\text{nc}}=0$):</strong> $E_m = K + U = \\text{cte}$ ($mgh = \\frac{1}{2}mv^2 \\implies v=\\sqrt{2gh}$).',
+        '<strong>Dissipativo:</strong> $E_{m,f} = E_{m,i} + W_{\\text{at}} = E_{m,i} - |f_c d|$. Looping: $h_{\\min} = \\frac{5}{2}R$.'
       ],
       resgate: [
-        '<strong>Referencial de altura:</strong> defina $h = 0$ no ponto mais baixo para eliminar sinais negativos de $mgh$.'
+        '<strong>Rendimento real:</strong> motor elétrico $\\approx 85\\%\\text{–}90\\%$; combustão interna $\\approx 25\\%\\text{–}35\\%$.',
+        '<strong>Independência de massa:</strong> sem atrito, $v = \\sqrt{2gh}$ independe da massa do corpo.'
       ]
     },
     m4: {
       sintese: [
-        'Lei da Gravitação Universal: $F = G\\frac{Mm}{r^2}$; campo gravitacional: $g(r) = \\frac{GM}{r^2}$.',
-        'Órbita circular: $v = \\sqrt{GM/r}$ e $T^2 = \\frac{4\\pi^2}{GM}r^3$ (3ª Lei de Kepler).'
+        '<strong>Gravitação Universal:</strong> $F = G\\frac{Mm}{r^2}$, $\\;g(r) = \\frac{GM}{r^2}$, $\\;v_{\\text{orb}} = \\sqrt{\\frac{GM}{r}}$.',
+        '<strong>Leis de Kepler:</strong> (1ª) elipse, Sol no foco; (2ª) áreas iguais em tempos iguais ($v_p r_p = v_a r_a$); (3ª) $\\frac{T^2}{r^3} = \\frac{4\\pi^2}{GM}$.'
       ],
       resgate: [
-        '<strong>Raio orbital:</strong> use sempre $r = R_{\\text{planeta}} + h$ (medido a partir do <em>centro</em> do astro).'
+        '<strong>Lei do inverso do quadrado:</strong> dobrar $r$ reduz $F$ e $g$ para $1/4$; triplicar reduz para $1/9$.',
+        '<strong>Satélite geoestacionário:</strong> órbita equatorial com $T \\approx 24\\,\\text{h}$ ($23\\text{ h }56\\text{ min}$).'
       ]
     },
     m5: {
       sintese: [
-        'Energia potencial gravitacional geral: $U = -\\frac{GMm}{r}$.',
-        'Velocidade de escape: $v_{esc} = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}$.'
+        '<strong>Potencial geral:</strong> $U(r) = -\\frac{GMm}{r}$ ($U(\\infty)=0$). Órbita circular: $K = -\\frac{U}{2}$ e $E = -\\frac{GMm}{2r}$.',
+        '<strong>Velocidade de escape:</strong> $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}\\,v_{\\text{orb}}$ (Terra: $\\approx 11{,}2\\,\\text{km/s}$).'
       ],
       resgate: [
-        '<strong>Referência no infinito:</strong> em grandes distâncias, adota-se $U(\\infty) = 0$; por isso $U < 0$ para corpos ligados.'
+        '<strong>Classificação pela energia $E$:</strong> $E<0$ ligada (elíptica/circular); $E=0$ parabólica; $E>0$ hiperbólica.',
+        '<strong>Independe de $m$:</strong> a massa da nave não altera $v_{\\text{esc}}$ nem $v_{\\text{orb}}$.'
       ]
     },
     m6: {
       sintese: [
-        'Densidade $\\rho = m/V$, pressão $p = F/A$ e Teorema de Stevin: $p = p_0 + \\rho g h$.',
-        'Prensa hidráulica (Pascal): $F_1/A_1 = F_2/A_2$. Pressão atmosférica: $1\\,\\text{atm} \\approx 1{,}013\\times 10^5\\,\\text{Pa} = 760\\,\\text{mmHg}$.'
+        '<strong>Pressão & Stevin:</strong> $p = \\frac{F}{A}$ ($\\text{Pa}=\\text{N/m}^2$); $\\;p = p_0 + \\rho gh$ ($p_{\\text{abs}} = p_{\\text{atm}} + p_{\\text{man}}$).',
+        '<strong>Pascal (prensa hidráulica):</strong> $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ e $A_1 d_1 = A_2 d_2$ (conserva volume e trabalho).'
       ],
       resgate: [
-        '<strong>Conversão de área e volume:</strong> $1\\,\\text{m}^3 = 10^3\\,\\text{L} = 10^6\\,\\text{cm}^3$ e $1\\,\\text{g/cm}^3 = 1000\\,\\text{kg/m}^3$.'
+        '<strong>Conversões:</strong> $1\\,\\text{atm} \\approx 101{,}3\\,\\text{kPa} = 760\\,\\text{mmHg}$; $\\;1\\,\\text{bar} = 100\\,\\text{kPa}$.',
+        '<strong>Atenção ao raio:</strong> $A_2/A_1 = (r_2/r_1)^2$ — dobrar o diâmetro quadruplica a força!'
       ]
     },
     m7: {
       sintese: [
-        'Empuxo (Arquimedes): $E = \\rho_{\\text{fluido}}\\,V_{\\text{sub}}\\,g$; peso aparente $P_{ap} = P - E$.',
-        'Equilíbrio em flutuação: $\\frac{V_{\\text{sub}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{corpo}}}{\\rho_{\\text{fluido}}}$.'
+        '<strong>Arquimedes:</strong> $E = \\rho_f V_{\\text{sub}} g$ ($\\text{N}$, vertical p/ cima). Peso aparente: $P_{\\text{ap}} = P - E$.',
+        '<strong>Flutuação ($E=P$):</strong> $\\frac{V_{\\text{sub}}}{V_{\\text{total}}} = \\frac{\\rho_c}{\\rho_f}$ (se $\\rho_c < \\rho_f$ flutua; $\\rho_c > \\rho_f$ afunda).'
       ],
       resgate: [
-        '<strong>Volume submerso:</strong> só entra no cálculo a parte do corpo que está efetivamente imersa no fluido.'
+        '<strong>Erro clássico:</strong> usar $\\rho_c$ em vez de $\\rho_f$ na fórmula do empuxo!',
+        '<strong>Gelo derretendo no copo:</strong> o nível de água permanece igual (mesmo volume deslocado).'
       ]
     },
     m8: {
       sintese: [
-        'Continuidade: $Q = A_1 v_1 = A_2 v_2$. Bernoulli: $p + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{cte}$.',
-        'Torricelli (orifício): $v = \\sqrt{2gh}$. Potência hidráulica: $P = \\eta\\,\\rho g Q H$.'
+        '<strong>Continuidade:</strong> $Q = Av = \\text{cte}$ ($\\text{m}^3/\\text{s}$) $\\implies A_1v_1 = A_2v_2$.',
+        '<strong>Bernoulli & Torricelli:</strong> $p + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{cte}$; furo livre: $v = \\sqrt{2gh}$ (alcance máx. em $h=H/2$).',
+        '<strong>Potência hidrelétrica:</strong> $P = \\eta\\rho g Q H$ ($\\text{W}$).'
       ],
       resgate: [
-        '<strong>Vazão no SI:</strong> $Q$ em $\\text{m}^3/\\text{s}$ ($1\\,\\text{L/s} = 10^{-3}\\,\\text{m}^3/\\text{s}$).'
+        '<strong>Tubo horizontal (Venturi):</strong> seção mais estreita $\\implies v$ maior e $p$ <em>menor</em>!',
+        '<strong>Unidades:</strong> $1\\,\\text{m}^3/\\text{s} = 1.000\\,\\text{L/s}$. Converta sempre $D$ e $v$ para SI.'
       ]
     },
     m9: {
       sintese: [
-        'Escalas: $\\frac{T_C}{5} = \\frac{T_F - 32}{9} = \\frac{T_K - 273}{5}$; variações: $\\frac{\\Delta T_C}{5} = \\frac{\\Delta T_F}{9}$ e $\\Delta T_K = \\Delta T_C$.',
-        'Lei Zero da Termodinâmica define equilíbrio térmico ($T_A = T_B = T_C$). Propagação: condução, convecção e irradiação.'
+        '<strong>Escalas termométricas:</strong> $\\frac{T_C}{5} = \\frac{T_F-32}{9} = \\frac{T_K-273{,}15}{5}$; variações: $\\Delta T_K = \\Delta T_C = \\frac{\\Delta T_F}{1{,}8}$.',
+        '<strong>Condução (Fourier):</strong> $\\Phi = \\frac{kA\\Delta T}{e}$ ($\\text{W}$); resistência térmica $R_t = \\frac{e}{kA}$ ($\\text{K/W}$).'
       ],
       resgate: [
-        '<strong>Não confunda leitura com variação:</strong> $0\\,\\text{°C} = 273\\,\\text{K}$, mas $\\Delta T = 10\\,\\text{°C}$ equivale a $\\Delta T = 10\\,\\text{K}$!'
+        '<strong>Propagação de calor:</strong> só a <em>irradiação</em> atravessa o vácuo; condução e convecção exigem meio material.',
+        '<strong>Stefan-Boltzmann:</strong> $P \\propto T^4$ (com $T$ obrigatoriamente em Kelvin!).'
       ]
     },
     m10: {
       sintese: [
-        'Calor sensível: $Q = mc\\Delta T$ ($C = mc$). Calor latente: $Q = mL$.',
-        'Sistema isolado: $\\sum Q_i = 0$ (calor cedido + calor recebido = 0).'
+        '<strong>Calor sensível & latente:</strong> $Q = mc\\Delta T = C\\Delta T$ e $Q = mL$ (trocas isoladas: $\\sum Q_i = 0$).',
+        '<strong>Água ($1\\,\\text{atm}$):</strong> $c = 1\\,\\text{cal/(g}\\cdot^\\circ\\text{C)} = 4.184\\,\\text{J/(kg}\\cdot\\text{K)}$; $L_f = 80\\,\\text{cal/g}$; $L_v = 540\\,\\text{cal/g}$.'
       ],
       resgate: [
-        '<strong>Atenção à fase:</strong> antes de somar, verifique se há mudança de estado (patamar horizontal na curva $T \\times Q$).'
+        '<strong>Curva $T\\times Q$:</strong> rampas inclinadas = calor sensível; patamares horizontais = mudança de fase ($T$ constante).',
+        '<strong>Conversão:</strong> $1\\,\\text{cal} \\approx 4{,}184\\,\\text{J}$ ($1\\,\\text{kcal} \\approx 4{,}184\\,\\text{kJ}$).'
       ]
     },
     m11: {
       sintese: [
-        'Sólidos: $\\Delta L = L_0\\alpha\\Delta T$, $\\Delta A = A_0\\beta\\Delta T$ ($\\beta \\approx 2\\alpha$), $\\Delta V = V_0\\gamma\\Delta T$ ($\\gamma \\approx 3\\alpha$).',
-        'Líquidos: $\\Delta V_{\\text{real}} = \\Delta V_{\\text{aparente}} + \\Delta V_{\\text{recipiente}}$; anomalia da água entre $0\\,\\text{°C}$ e $4\\,\\text{°C}$.'
+        '<strong>Dilatação de sólidos:</strong> $\\Delta L = L_0\\alpha\\Delta T$; $\\;\\Delta A = A_0\\beta\\Delta T$ ($\\beta=2\\alpha$); $\\;\\Delta V = V_0\\gamma\\Delta T$ ($\\gamma=3\\alpha$).',
+        '<strong>Líquidos (aparente):</strong> $\\gamma_{\\text{real}} = \\gamma_{\\text{ap}} + \\gamma_{\\text{recip}}$ e $\\Delta V_{\\text{ap}} = V_0\\gamma_{\\text{ap}}\\Delta T$.'
       ],
       resgate: [
-        '<strong>Furos dilatam junto:</strong> ao aquecer uma chapa com furo, o diâmetro do furo <em>aumenta</em> na mesma proporção.'
+        '<strong>Chapa com furo:</strong> ao aquecer, o furo <em>aumenta</em> (expande como o próprio material); ao resfriar, diminui.',
+        '<strong>Água anômala ($0\\text{–}4\\,\\text{°C}$):</strong> contrai ao aquecer; densidade máxima em $\\approx 4\\,\\text{°C}$.'
       ]
     }
   };

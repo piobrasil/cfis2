@@ -246,6 +246,61 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Integral de Linha, Rendimento em Cascata & Motores",
+      "subtitulo": "Como calcular trabalho ao longo de caminhos curvos e entender por que o rendimento real nunca é 100%.",
+      "ondeQuebra": {
+        "resumo": "A fórmula $W = F\\,d\\cos\\theta$ vale apenas para força constante e deslocamento reto. Para forças variáveis em trajetórias curvas no espaço, o trabalho vira uma <strong>integral de linha</strong>:",
+        "eq": "$$W_{A\\to B} = \\int_A^B \\vec{F}(\\vec{r}) \\cdot d\\vec{r} \\qquad \\eta_{\\text{global}} = \\eta_1 \\cdot \\eta_2 \\cdots \\eta_k$$",
+        "pontos": [
+          "<strong>Dependência do caminho:</strong> se o trabalho depender da rota escolhida, a força é não conservativa (ex.: atrito) — o produto escalar importa em cada pedacinho $d\\vec{r}$.",
+          "<strong>Rendimento em cadeia:</strong> três estágios de $80\\%$ não dão $80\\%$ — dão $0{,}8^3 = 51{,}2\\%$! Quase metade vira calor.",
+          "<strong>Potência instantânea vs. média:</strong> em arranques, motores e sistemas elétricos suportam picos bem maiores que a potência nominal contínua."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Cálculo Vetorial (Cálculo III)",
+          "texto": "Integrais de linha, campos conservativos, gradiente ($\\vec{F} = -\\nabla U$) e Teorema de Green/Stokes."
+        },
+        {
+          "disciplina": "Termodinâmica",
+          "texto": "O rendimento de máquinas térmicas é limitado fundamentalmente pelo Ciclo de Carnot — nem sem atrito chegaria a 100%!"
+        },
+        {
+          "disciplina": "Conversão Eletromecânica",
+          "texto": "Curvas de eficiência (mapas de rendimento) de motores elétricos, inversores e carros híbridos."
+        }
+      ],
+      "desafio": {
+        "titulo": "Onde sumiram os outros 70% da gasolina?",
+        "enunciado": "Um motor a combustão típico tem eficiência térmica de $30\\%$ e o conjunto câmbio + diferencial + pneus desperdiça mais $15\\%$ do que sai do eixo. <strong>Qual é o rendimento global até as rodas</strong> — e por que um pequeno ganho no motor vale mais em combustível do que reduzir $10\\,\\mathrm{kg}$ no porta-malas?",
+        "criterios": [
+          "Calcular o produto $\\eta_{\\text{global}} = 0{,}30 \\times 0{,}85 = 25{,}5\\%$ (e explicar para onde vão os outros $74{,}5\\%$!).",
+          "Analisar o efeito multiplicativo: cada $1\\,\\mathrm{J}$ poupado na roda economiza quase $4\\,\\mathrm{J}$ de combustível no tanque.",
+          "Conectar com frenagem regenerativa e por que o motor elétrico (85–92%) transforma a equação energética."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Trabalho e Potência (M1 - CFIS II): analisar o rendimento em cascata de um carro a combustão (30% térmico, 85% transmissão) e comparar com alternativas elétricas. Me conduza com perguntas socráticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 7 (Energia Cinética e Trabalho)",
+          "texto": "Seção de trabalho de força variável em 1D e 3D com exemplos gráficos claros."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "MacKay — Sustainable Energy without the Hot Air",
+          "texto": "Livro gratuito clássico que ensina a estimar energia e potência em escala real com números honestos."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Auditoria energética doméstica",
+          "texto": "Estime a potência média (kWh/mês) de 3 aparelhos da sua casa e compare com a conta de luz real."
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'MACETI, H.', obra: 'Física Aplicada à Engenharia II (BAE165). 1. ed. Araras: FHO/CEMAD, 2024/2025.', onde: 'Aula 1 — Trabalho e potência: quando o tempo importa, mas a trajetória não! (p. 7–25).' },

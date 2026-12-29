@@ -261,6 +261,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Atmosfera Exponencial, Tensão Superficial & Hidráulica Real",
+      "subtitulo": "Quando ρ deixa de ser constante (gases), a água sobe sozinha em capilares e o óleo comprime sob alta pressão.",
+      "ondeQuebra": {
+        "resumo": "Stevin ($p = p_0 + \\rho g h$) exige fluido <strong>incompressível</strong> ($\\rho$ constante). Na atmosfera terrestre ou no fundo extremo dos oceanos, $\\rho$ varia com a pressão — e na microescala surge a tensão superficial $\\gamma$:",
+        "eq": "$$p(z) = p_0\\,e^{-Mgz/(RT)} \\qquad \\Delta p_{\\text{gota}} = \\frac{2\\gamma}{R}$$",
+        "pontos": [
+          "<strong>Atmosfera real:</strong> a pressão cai exponencialmente — no pico do Everest ($8,8\\,\\mathrm{km}$), resta cerca de $1/3$ da pressão ao nível do mar.",
+          "<strong>Prensas hidráulicas reais:</strong> embora líquidos sejam quase incompressíveis, em $300\\,\\mathrm{bar}$ existe compressibilidade finita (módulo volumétrico $B$) e vazamento interno em retentores.",
+          "<strong>Capilaridade:</strong> em tubos muito finos, forças de adesão/coesão superam o peso da coluna e alteram a leitura do manômetro."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Fenômenos de Transportes",
+          "texto": "Equação hidrostática diferencial $dp/dz = -\\rho(z)g$, forças em comportas submersas (centro de pressão $\\ne$ centroide)."
+        },
+        {
+          "disciplina": "Engenharia Hidráulica & Automação",
+          "texto": "Atuadores oleohidráulicos, válvulas aliviadoras, acumuladores de nitrogênio e segurança de vasos de pressão."
+        },
+        {
+          "disciplina": "Engenharia de Materiais / Bioengenharia",
+          "texto": "Molhabilidade (ângulo de contato), microfluídica e circulação de seiva em árvores altas."
+        }
+      ],
+      "desafio": {
+        "titulo": "Onde colocar os tirantes de reforço de uma barragem?",
+        "enunciado": "Uma comporta vertical retangular de $4\\,\\mathrm{m}$ de altura segura água até a borda. Um colega disse para colocar o suporte principal exatamente no <em>meio</em> da altura ($2\\,\\mathrm{m}$), onde fica o centroide geométrico. <strong>Por que isso é um erro perigoso</strong> — e a qual profundidade está o ponto de aplicação real da força resultante?",
+        "criterios": [
+          "Perceber que o diagrama de pressão cresce linearmente com $h$ (é um <em>triângulo</em>, não um retângulo!).",
+          "Concluir que o centro de pressão fica no centroide do triângulo de pressão: $2/3$ da profundidade ($\\approx 2{,}67\\,\\mathrm{m}$ abaixo da superfície).",
+          "Relacionar com o formato real das represas de concreto: base muito mais larga que a crista."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Hidrostática (M6 - CFIS II): decidir onde posicionar o suporte principal de uma comporta vertical de 4 m de altura cheia de água. Me faça perguntas socráticas sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Çengel & Cimbala — Cap. 3 (Estática dos Fluidos)",
+          "texto": "Tratamento completo de comportas planas e curvas, manômetros diferenciais e centro de pressão."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Nussenzveig Vol. 2 — Cap. 1",
+          "texto": "Elegante dedução da fórmula barométrica e da tensão superficial."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Ajuste linear de Stevin com incertezas",
+          "texto": "Analise o preset Stevin no Lab de Dados e verifique se o erro em $b$ (intercepto) recupera corretamente a pressão atmosférica local.",
+          "href": "lab-dados.html?preset=stevin",
+          "linkLabel": "Abrir preset Stevin →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 6 — Hidrostática: densidade, pressão, Stevin, Torricelli e Pascal.' },

@@ -331,7 +331,7 @@
     var url = off.toDataURL('image/png');
     var a = document.createElement('a');
     a.href = url;
-    a.download = nomeArquivo || 'cfis-grafico-experimental.png';
+    a.download = nomeArquivo || 'cfis2-grafico-experimental.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

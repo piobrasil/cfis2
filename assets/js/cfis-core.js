@@ -511,7 +511,7 @@
     var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
     var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
     var profAuth = professorAutenticado();
-    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'pitch-lab-dados.html' || pagina === 'aula-inaugural.html');
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'pitch-lab-dados.html' || pagina === 'pitch-trilhas.html' || pagina === 'aula-inaugural.html');
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
@@ -538,6 +538,10 @@
           '<a class="nav-item' + (pagina === 'pitch-lab-dados.html' ? ' ativo' : '') + '" href="' + base + 'pitch-lab-dados.html">' +
             '<span class="nav-item-top">Pitch: Lab de Dados</span>' +
             '<span class="nav-item-sub">Slides &amp; exemplos completos MMQ</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'pitch-trilhas.html' ? ' ativo' : '') + '" href="' + base + 'pitch-trilhas.html">' +
+            '<span class="nav-item-top">Pitch: 5 Pontos de Partida</span>' +
+            '<span class="nav-item-sub">Como usar por perfil e nível</span>' +
           '</a>' +
           '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
             '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
@@ -1111,6 +1115,7 @@
       { tipo: 'Ferramenta', titulo: 'Simulado Cronometrado (Quiz)', desc: 'Quiz interativo com timer, autocorreção e revisão no Saiba Mais', href: base + 'simulado.html', tags: 'simulado quiz cronometrado treino prova revisao' },
       { tipo: 'Apresentação', titulo: 'Pitch / Apresentação da CFIS II', desc: 'Recursos, diferenciais e guia completo para instalar como app (PWA)', href: base + 'pitch.html', tags: 'pitch apresentacao instalar app pwa offline android ios' },
       { tipo: 'Apresentação', titulo: 'Pitch: Laboratório de Dados', desc: 'Guia em slides do Lab de Dados com 2 exemplos completos (Stevin e Dilatação)', href: base + 'pitch-lab-dados.html', tags: 'pitch lab dados slides stevin dilatacao linearizacao mmq exemplos' },
+      { tipo: 'Apresentação', titulo: 'Pitch: 5 Pontos de Partida', desc: 'Como usar a CFIS II por perfil — do resgate da base ao modo avançado', href: base + 'pitch-trilhas.html', tags: 'pitch trilhas perfis nivel base resgate formula cega avancado expansao como usar' },
       { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];
@@ -1373,6 +1378,47 @@
         exportarCanvasSimuladorPNG(cv, titulo);
       });
       bar.appendChild(btn);
+      var btnMmq = document.createElement('button');
+      btnMmq.type = 'button';
+      btnMmq.className = 'btn btn-outline btn-sm';
+      btnMmq.setAttribute('data-open-mmq', 'true');
+      btnMmq.style.marginLeft = '0.45rem';
+      btnMmq.title = 'Enviar série experimental desta bancada para regressão linear no Lab de Dados (MMQ)';
+      btnMmq.innerHTML = '↗ Lab de Dados (MMQ)';
+      btnMmq.addEventListener('click', function () {
+        var modLow = (cod || 'M0').toLowerCase();
+        var ru = function (amp, i) { return amp * Math.sin((i + 1) * 2.31 + 0.5); };
+        var pt = function (x, y, dy) { return { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), dy: Number(dy.toFixed(3)) }; };
+        var tit = cod + ' — Série Experimental', rx = 'x', ry = 'y', nota = 'Dados gerados a partir da bancada ' + cod + '.', lin = [];
+        if (modLow === 'm1') {
+          tit = 'M1 — Trabalho (W × d)'; rx = 'd (m)'; ry = 'W (J)'; nota = 'Inclinação esperada = força F·cosθ.';
+          for (var i1 = 1; i1 <= 7; i1++) lin.push(pt(i1 * 2, 35 * (i1 * 2) + ru(1.5, i1), 2.0));
+        } else if (modLow === 'm2' || modLow === 'm3') {
+          tit = cod + ' — Energia Cinética (K × v²)'; rx = 'v² (m²/s²)'; ry = 'K (J)'; nota = 'Inclinação esperada = m/2.';
+          for (var i2 = 1; i2 <= 7; i2++) { var v2 = i2 * i2 * 4; lin.push(pt(v2, 1.5 * v2 + ru(1.2, i2), 1.8)); }
+        } else if (modLow === 'm4') {
+          tit = 'M4 — 3ª Lei de Kepler (T² × r³)'; rx = 'r³ (UA³)'; ry = 'T² (anos²)'; nota = 'Inclinação esperada ≈ 1,00 ano²/UA³.';
+          for (var i4 = 1; i4 <= 6; i4++) { var r3 = Math.pow(i4 * 0.7, 3); lin.push(pt(r3, r3 + ru(0.08, i4), 0.12)); }
+        } else if (modLow === 'm6' || modLow === 'm7') {
+          tit = cod + ' — Stevin (p × h)'; rx = 'h (m)'; ry = 'p_man (kPa)'; nota = 'Inclinação esperada = ρ·g (≈ 9,81 kPa/m p/ água).';
+          for (var i6 = 0; i6 < 7; i6++) lin.push(pt(i6 * 0.5, 9.81 * (i6 * 0.5) + ru(0.25, i6), 0.35));
+        } else if (modLow === 'm10') {
+          tit = 'M10 — Calor Sensível (Q × ΔT)'; rx = 'ΔT (°C)'; ry = 'Q (cal)'; nota = 'Inclinação esperada = capacidade térmica C = m·c.';
+          for (var i10 = 1; i10 <= 7; i10++) lin.push(pt(i10 * 5, 100 * (i10 * 5) + ru(15, i10), 20));
+        } else if (modLow === 'm11') {
+          tit = 'M11 — Dilatação Linear (ΔL × ΔT)'; rx = 'ΔT (°C)'; ry = 'ΔL (mm)'; nota = 'Inclinação esperada = L₀·α (mm/°C).';
+          for (var i11 = 1; i11 <= 7; i11++) lin.push(pt(i11 * 15, 0.024 * (i11 * 15) + ru(0.03, i11), 0.04));
+        } else {
+          tit = cod + ' — Regressão Linear (y × x)'; rx = 'x'; ry = 'y'; nota = 'Ajuste linear por MMQ a partir de ' + cod + '.';
+          for (var ik = 0; ik < 7; ik++) lin.push(pt(ik, 2.5 * ik + 1.0 + ru(0.25, ik), 0.3));
+        }
+        var payload = { titulo: tit, rotuloX: rx, rotuloY: ry, modelo: 'linear', forcarOrigem: false, nota: nota, linhas: lin };
+        try { window.sessionStorage.setItem('cfis2_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        try { window.localStorage.setItem('cfis2_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        window.location.href = getBase() + 'lab-dados.html?import=1';
+      });
+      bar.appendChild(btnMmq);
+
 
       if (cv.nextSibling) cv.parentNode.insertBefore(bar, cv.nextSibling);
       else cv.parentNode.appendChild(bar);
@@ -1393,7 +1439,18 @@
     if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
     if (!('serviceWorker' in navigator)) return;
     try {
-      navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
+      navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
+        if (!reg) return;
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              mostrarAviso('Nova versão da CFIS II disponível! Recarregue a página para atualizar.');
+            }
+          });
+        });
+      }).catch(function () {});
     } catch (e) {}
   }
 

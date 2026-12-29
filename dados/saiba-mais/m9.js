@@ -234,6 +234,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Circuitos Térmicos, Convecção & Radiação de Corpo Negro",
+      "subtitulo": "Por que paredes multicamada funcionam como resistores em série — e por que a radiação dispara com T⁴.",
+      "ondeQuebra": {
+        "resumo": "A lei de Fourier $q = kA\\Delta T/L$ descreve condução em regime permanente numa placa homogênea. No mundo real, o calor atravessa camadas em série/paralelo com <strong>convecção</strong> e <strong>radiação não linear</strong>:",
+        "eq": "$$R_{\\text{cond}} = \\frac{L}{kA} \\qquad q_{\\text{rad}} = \\varepsilon\\,\\sigma\\,A\\,(T^4 - T_{\\text{amb}}^4)$$",
+        "pontos": [
+          "<strong>Analogia elétrica:</strong> isolantes em série somam resistências térmicas ($\\sum R_i$); já pontes térmicas (parafusos metálicos atravessando a parede!) funcionam como curto-circuitos em paralelo!",
+          "<strong>Camada-limite convectiva:</strong> o coeficiente $h$ depende fortemente se há vento (convecção forçada) ou apenas ar parado (convecção natural).",
+          "<strong>Transiente (não permanente):</strong> ao ligar um forno, $T(x,t)$ obedece à equação do calor (EDP de difusão) antes de atingir regime permanente."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Transferência de Calor",
+          "texto": "Condução transiente, aletas de resfriamento (dissipadores de CPU), trocadores de calor e emissividade espectral."
+        },
+        {
+          "disciplina": "Engenharia Civil & Arquitetura",
+          "texto": "Conforto térmico predial, janelas duplas com argônio, pontes térmicas e norma NBR 15220."
+        },
+        {
+          "disciplina": "Eletrônica & Potência",
+          "texto": "Orçamento térmico de LEDs, CPUs e baterias — cada $10^\\circ\\mathrm{C}$ extra acima do limite reduz drasticamente a vida útil."
+        }
+      ],
+      "desafio": {
+        "titulo": "O mito do “ar é mau condutor, então parede oca isola sempre”",
+        "enunciado": "Um projetista trocou o enchimento de lã de vidro ($k = 0{,}04\\,\\mathrm{W/m\\cdot K}$) de uma parede dupla por um <em>vão de ar vazio</em> ($k_{\\text{ar}} = 0{,}026\\,\\mathrm{W/m\\cdot K}$!), achando que isolaria melhor. <strong>Por que na prática o isolamento PIOROU</strong> — e qual o papel exato das fibras da lã de vidro?",
+        "criterios": [
+          "Reconhecer que embora $k_{\\text{ar}}$ parado seja menor, um vão largo permite <strong>convecção natural</strong> e <strong>radiação</strong> entre as faces!",
+          "Explicar que a lã de vidro/isopor aprisiona o ar em microcélulas minúsculas, impedindo a circulação convectiva e bloqueando a radiação.",
+          "Citar a solução em garrafas térmicas (vácuo mata condução+convecção; espelho prateado mata radiação!)."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Propagação de Calor (M9 - CFIS II): por que uma parede com vão de ar vazio isola pior do que preenchida com lã de vidro se o k do ar parado é menor? Me guie com perguntas socráticas!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Incropera & DeWitt — Fundamentos de Transferência de Calor",
+          "texto": "A bíblia de Engenharia para resistências térmicas, aletas, convecção e radiação."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Nussenzveig Vol. 2 — Cap. 7–8",
+          "texto": "Ponte clara entre termometria, calor e difusão térmica."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Curva de resfriamento de Newton no Lab de Dados",
+          "texto": "Meça a temperatura de uma xícara de água quente ao longo do tempo, linearize $\\ln(T - T_{\\text{amb}})$ vs. $t$ e obtenha a constante de resfriamento!",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'SAGGIORO, B. Z.', obra: 'Física Geral II. 1. ed. Araras: FHO/CEMAD, 2019.', onde: 'Capítulo 8 — Física Térmica (termometria, escalas e propagação de calor).' },
