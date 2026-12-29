@@ -17,6 +17,7 @@
   <title>M8 — Hidrodinâmica &amp; Usinas de Energia • CFIS II</title>
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="stylesheet" href="../assets/css/cfis-arena.css?v=2026-12-28o" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 </head>
 <body data-base="../" data-pagina="modulos/m8-hidrodinamica-usinas.html" data-aba-inicial="conceito">
@@ -600,12 +601,14 @@
       <section class="tab-panel" data-panel="pratica">
         <div class="ex-subtabs" role="tablist">
           <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor 🔒</button>
+          <button type="button" class="ex-subtab" data-ex-tab="arena" data-requer-senha="true" data-auth-titulo="Arena ao Vivo (Estilo Kahoot) • M8">🔒 Kahoot CFIS II</button>
           <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
           <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema</button>
           <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Nível</button>
         </div>
 
         <div id="ex-panel-professor" class="ex-subpanel ativo" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div id="ex-panel-arena" class="ex-subpanel"></div>
         <div id="ex-panel-aluno" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
         <div id="ex-panel-sp" class="ex-subpanel" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
         <div id="ex-panel-banco" class="ex-subpanel">
@@ -654,6 +657,8 @@
   <script src="../dados/lab-saibamais/m8.js"></script>
   <script src="../assets/js/m8-labs.js"></script>
   <script src="../assets/js/cfis-eleicao.js"></script>
+  <script src="../assets/js/cfis-avatares.js?v=2026-12-28o"></script>
+  <script src="../assets/js/cfis-arena.js?v=2026-12-28o"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.CFIS_PRATICA) {
