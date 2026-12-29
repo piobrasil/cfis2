@@ -128,8 +128,8 @@
             '<text x="614" y="180" text-anchor="end" font-size="10" font-weight="800" fill="#334155">r</text>' +
             '<path d="M 426 68 Q 446 132 476 144 T 602 160" fill="none" stroke="#B91C1C" stroke-width="3"/>' +
             '<circle cx="426" cy="68" r="4" fill="#B91C1C"/><text x="438" y="70" font-size="9.5" font-weight="800" fill="#B91C1C">F₀</text>' +
-            '<circle cx="484" cy="140" r="4" fill="#D97706"/><text x="484" y="130" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">F₀/4</text>' +
-            '<circle cx="542" cy="154" r="4" fill="#243E6E"/><text x="542" y="144" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">F₀/9</text>' +
+            '<circle cx="484" cy="146.72" r="4" fill="#D97706"/><text x="484" y="136" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">F₀/4</text>' +
+            '<circle cx="542" cy="156.14" r="4" fill="#243E6E"/><text x="542" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#243E6E">F₀/9</text>' +
             '<text x="426" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">r₀</text>' +
             '<text x="484" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">2r₀</text>' +
             '<text x="542" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">3r₀</text>' +
@@ -188,11 +188,11 @@
             '<path d="M 222 54 Q 290 120 366 142 T 588 164" fill="none" stroke="#15803D" stroke-width="3.2"/>' +
             '<text x="415" y="110" font-size="11" font-weight="800" fill="#15803D">Exterior: g(r) = g₀ (R/r)²</text>' +
             '<!-- Pontos de referência -->' +
-            '<circle cx="234" cy="69" r="4.5" fill="#B91C1C"/>' +
+            '<circle cx="234" cy="65.25" r="4.5" fill="#B91C1C"/>' +
             '<text x="275" y="70" font-size="9.5" font-weight="800" fill="#B91C1C">ISS (88% g₀)</text>' +
             '<circle cx="366" cy="142" r="4.5" fill="#15803D"/>' +
             '<text x="366" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">2R → g₀/4</text>' +
-            '<circle cx="510" cy="159" r="4.5" fill="#15803D"/>' +
+            '<circle cx="510" cy="162.19" r="4.5" fill="#15803D"/>' +
             '<text x="510" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">3R → g₀/9</text>' +
             '<!-- Eixos -->' +
             '<text x="68" y="58" text-anchor="end" font-size="10.5" font-weight="800" fill="#334155">g₀</text>' +
